@@ -1,0 +1,287 @@
+'use client'
+
+import { useEffect, useState, useMemo, useRef } from 'react'
+import { useCurriculumStore, CurriculumSubject, Grade } from '@/store/useCurriculumStore'
+import { calculateQPI, getSemestralHonors, getGraduationHonors, calculateAnnualQPI } from '@/lib/qpi'
+import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useSession } from 'next-auth/react'
+
+export function CurriculumTracker({ initialData }: { initialData: any }) {
+  const store = useCurriculumStore()
+  const { data: session } = useSession()
+  const [activeYear, setActiveYear] = useState<number>(1)
+  const [activeSem, setActiveSem] = useState<number>(1)
+  const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
+  const [isYearOpen, setIsYearOpen] = useState(false)
+  const yearRef = useRef<HTMLDivElement>(null)
+  
+  // Hydration fix
+  const [mounted, setMounted] = useState(false)
+  
+  useEffect(() => {
+    setMounted(true)
+    if (initialData && store.presetId !== initialData.presetId) {
+      store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
+    }
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (yearRef.current && !yearRef.current.contains(event.target as Node)) {
+        setIsYearOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [initialData])
+
+  if (!mounted) return null
+
+  const subjects = store.subjects
+  
+  const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a,b) => a-b)
+  if (years.length === 0) years.push(1)
+
+  const sems = [1, 2, 3] // 1st, 2nd, Summer
+
+  const currentSubjects = subjects.filter(s => s.yearLevel === activeYear && s.semester === activeSem)
+  
+  // Calculate specific semester QPI
+  const currentSemQpiData = calculateQPI(currentSubjects)
+  const semHonors = getSemestralHonors(currentSemQpiData.qpi, currentSemQpiData.hasFailingGrade)
+
+  // Calculate Cumulative QPI
+  const cumulativeQpiData = calculateQPI(subjects)
+  const gradHonors = getGraduationHonors(cumulativeQpiData.qpi)
+
+  const handleGradeChange = (id: string, grade: Grade) => {
+    store.updateSubject(id, { grade })
+  }
+
+  const handleAddSubject = () => {
+    store.addSubject({
+      id: Math.random().toString(36).substring(7),
+      yearLevel: activeYear,
+      semester: activeSem,
+      name: 'New Subject',
+      units: 3,
+      grade: ''
+    })
+  }
+
+  const handleSaveProgress = async () => {
+    if (!session) {
+      alert("Please sign in to save your progress!")
+      return
+    }
+    
+    try {
+      const res = await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          presetId: store.presetId,
+          programName: store.programName,
+          subjects: store.subjects
+        })
+      })
+      
+      if (res.ok) {
+        alert("Progress saved successfully!")
+      } else {
+        alert("Failed to save progress.")
+      }
+    } catch (e) {
+      console.error(e)
+      alert("An error occurred while saving.")
+    }
+  }
+
+  return (
+    <div className="flex-1 flex flex-col w-full relative">
+      {/* Sticky Header */}
+      <div className="bg-white/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-6">
+        <div className="container mx-auto max-w-4xl">
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6">
+            <div className="text-center md:text-left">
+              <h1 className="text-2xl font-bold text-foreground tracking-tight leading-tight">{store.programName}</h1>
+              <p className="text-sm text-neutral-500 mt-1">Track your grades and calculate your QPI</p>
+            </div>
+            
+            {/* Year & Sem Selector */}
+            <div className="flex flex-row flex-wrap gap-3 items-center justify-center md:justify-end w-full md:w-auto">
+              <div className="relative" ref={yearRef}>
+                <button 
+                  onClick={() => setIsYearOpen(!isYearOpen)}
+                  className="flex items-center gap-3 px-4 py-2 bg-muted hover:bg-muted/80 rounded-xl border border-border transition-all min-w-[120px] justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-bold text-foreground">Year {activeYear}</span>
+                  </div>
+                  <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${isYearOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <AnimatePresence>
+                  {isYearOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 4, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                      className="absolute top-full left-0 right-0 mt-1 bg-white border border-border rounded-xl shadow-xl z-50 overflow-hidden p-1 min-w-[120px]"
+                    >
+                      {[1,2,3,4,5].filter(y => years.includes(y) || y === activeYear).map(y => (
+                        <button 
+                          key={y}
+                          onClick={() => {
+                            setActiveYear(y)
+                            setIsYearOpen(false)
+                          }}
+                          className={`w-full px-3 py-2 text-sm font-bold rounded-lg transition-all text-left flex items-center justify-between ${activeYear === y ? 'bg-primary/5 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
+                        >
+                          Year {y}
+                          {activeYear === y && <Check className="h-3 w-3" />}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              
+              <div className="flex bg-muted p-1 rounded-xl">
+                <button onClick={() => setActiveSem(1)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st Sem</button>
+                <button onClick={() => setActiveSem(2)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd Sem</button>
+                <button onClick={() => setActiveSem(3)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Summer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Subjects List */}
+      <div className="container mx-auto max-w-4xl px-4 py-8 flex-1">
+        <div className="space-y-4">
+          <AnimatePresence>
+            {currentSubjects.map((sub) => (
+              <motion.div 
+                key={sub.id}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className="bg-white p-6 rounded-xl border border-neutral-200 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-neutral-300 transition-colors group"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    {sub.code && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-primary/10 text-primary rounded uppercase tracking-wider shrink-0">
+                        {sub.code}
+                      </span>
+                    )}
+                    <input 
+                      type="text" 
+                      value={sub.name}
+                      onChange={(e) => store.updateSubject(sub.id, { name: e.target.value })}
+                      className="font-bold text-foreground bg-transparent border-none p-0 focus:ring-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    {isEditingUnits === sub.id ? (
+                      <div className="flex items-center gap-1">
+                        <input 
+                          type="number" 
+                          step="0.5"
+                          value={sub.units} 
+                          onChange={(e) => store.updateSubject(sub.id, { units: parseFloat(e.target.value) || 0 })}
+                          className="w-16 p-1 border border-border rounded-lg text-sm bg-white font-bold"
+                        />
+                        <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4"/></button>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors px-2 -ml-2" onClick={() => setIsEditingUnits(sub.id)}>
+                        <span>{sub.units} Units</span>
+                        <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-3 justify-between sm:justify-end">
+                  <select 
+                    value={sub.grade}
+                    onChange={(e) => handleGradeChange(sub.id, e.target.value as Grade)}
+                    className={`p-2 rounded-xl border-2 ${sub.grade ? 'bg-white border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32`}
+                  >
+                    <option value="">Grade...</option>
+                    <option value="A">A (4.0)</option>
+                    <option value="B+">B+ (3.5)</option>
+                    <option value="B">B (3.0)</option>
+                    <option value="C+">C+ (2.5)</option>
+                    <option value="C">C (2.0)</option>
+                    <option value="D">D (1.0)</option>
+                    <option value="F">F (0.0)</option>
+                    <option value="FD">FD (0.0)</option>
+                    <option value="WP">WP</option>
+                    <option value="No Grade">No Grade</option>
+                  </select>
+                  
+                  <button 
+                    onClick={() => store.removeSubject(sub.id)}
+                    className="text-red-400 hover:text-red-600 p-2 opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100"
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          <button 
+            onClick={handleAddSubject}
+            className="w-full py-4 border-2 border-dashed border-border rounded-2xl text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all flex items-center justify-center gap-2 font-bold"
+          >
+            <Plus className="h-5 w-5" />
+            Add Subject to this Semester
+          </button>
+        </div>
+      </div>
+
+      {/* Fixed Bottom Bar Dashboard */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div className="container mx-auto px-4 py-3 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex gap-4 sm:gap-8 w-full sm:w-auto justify-between sm:justify-start overflow-x-auto pb-1 sm:pb-0">
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semestral</p>
+              <div className="flex items-baseline gap-1 mt-0.5">
+                <p className="text-xl sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
+                {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full">{semHonors}</span>}
+              </div>
+            </div>
+            <div className="w-px bg-border h-8 sm:h-10"></div>
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Annual</p>
+              <p className="text-xl sm:text-3xl font-black text-foreground mt-0.5">
+                {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(2)}
+              </p>
+            </div>
+            <div className="w-px bg-border h-8 sm:h-10"></div>
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
+              <div className="flex items-baseline gap-1 mt-0.5">
+                <p className="text-xl sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
+                {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full">{gradHonors}</span>}
+              </div>
+            </div>
+          </div>
+          
+          <button 
+            onClick={handleSaveProgress}
+            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2"
+          >
+            <Save className="h-5 w-5" />
+            Save Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
