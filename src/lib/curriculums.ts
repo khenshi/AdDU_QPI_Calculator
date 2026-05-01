@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { cache } from 'react'
 
 export interface CurriculumPreset {
   id: string
@@ -10,7 +11,7 @@ export interface CurriculumPreset {
 
 const DATA_DIR = path.join(process.cwd(), 'src/data/curriculums')
 
-export async function getAllPresets(): Promise<CurriculumPreset[]> {
+export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
   if (!fs.existsSync(DATA_DIR)) return []
   
   const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json'))
@@ -27,9 +28,9 @@ export async function getAllPresets(): Promise<CurriculumPreset[]> {
   })
   
   return presets.sort((a, b) => a.programName.localeCompare(b.programName))
-}
+})
 
-export async function getPresetById(id: string): Promise<CurriculumPreset | null> {
+export const getPresetById = cache(async (id: string): Promise<CurriculumPreset | null> => {
   const filePath = path.join(DATA_DIR, `${id}.json`)
   
   if (!fs.existsSync(filePath)) return null
@@ -41,4 +42,4 @@ export async function getPresetById(id: string): Promise<CurriculumPreset | null
     yearVersion: content.yearVersion,
     subjects: content.subjects
   }
-}
+})

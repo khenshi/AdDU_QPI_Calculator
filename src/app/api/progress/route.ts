@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '../auth/[...nextauth]/route'
 import { prisma } from '@/lib/prisma'
+import { rateLimit } from '@/lib/rate-limit'
+import { handleApiError } from '@/lib/errors'
 
 export async function POST(req: Request) {
   try {
@@ -9,6 +11,12 @@ export async function POST(req: Request) {
     
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    // Rate Limiting
+    const { success } = await rateLimit.limit(session.user.id)
+    if (!success) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
     }
 
     const body = await req.json()
@@ -45,8 +53,7 @@ export async function POST(req: Request) {
       return NextResponse.json(created)
     }
   } catch (error) {
-    console.error('Error saving progress:', error)
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    return handleApiError(error, 'POST /api/progress')
   }
 }
 
@@ -65,7 +72,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ progress })
   } catch (error) {
-    console.error('Error fetching progress:', error)
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    return handleApiError(error, 'GET /api/progress')
   }
 }

@@ -24,8 +24,8 @@ export default async function DashboardPage() {
           <h1 className="text-4xl font-black text-foreground tracking-tight">Your Dashboard</h1>
           <p className="text-muted-foreground mt-2 font-medium">Manage your saved academic journeys</p>
         </div>
-        
-        <Link 
+
+        <Link
           href="/"
           className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
         >
@@ -41,7 +41,7 @@ export default async function DashboardPage() {
           </div>
           <h3 className="text-xl font-bold text-foreground">No saved courses yet</h3>
           <p className="text-muted-foreground mt-2 max-w-xs mx-auto text-sm">Start a new calculation and save your progress to see it here.</p>
-          <Link 
+          <Link
             href="/"
             className="inline-flex items-center gap-2 mt-8 text-primary font-bold hover:underline"
           >
@@ -53,7 +53,7 @@ export default async function DashboardPage() {
           {savedProgress.map((progress) => {
             const data = progress.data as any
             return (
-              <Link 
+              <Link
                 key={progress.id}
                 href={`/calculator?presetId=${progress.coursePresetId || ''}`}
                 className="group relative bg-background border border-border rounded-[2rem] p-8 hover:border-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/5 cursor-pointer"
@@ -67,11 +67,11 @@ export default async function DashboardPage() {
                     {new Date(progress.updatedAt).toLocaleDateString()}
                   </div>
                 </div>
-                
+
                 <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
                   {data.programName || 'Custom Program'}
                 </h3>
-                
+
                 <div className="flex items-center gap-4 mt-6">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subjects</span>

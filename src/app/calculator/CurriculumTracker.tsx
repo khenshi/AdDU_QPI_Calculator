@@ -23,6 +23,39 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   // Hydration fix
   const [mounted, setMounted] = useState(false)
 
+  const handleSaveProgress = async () => {
+    if (!session) {
+      // Save state to local storage to resume after login
+      localStorage.setItem('pending_save', 'true')
+      signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
+      return
+    }
+
+    setIsSaving(true)
+    try {
+      const res = await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          presetId: store.presetId,
+          programName: store.programName,
+          subjects: store.subjects
+        })
+      })
+
+      if (res.ok) {
+        // You could add a toast here instead of alert
+      } else {
+        alert("Failed to save progress.")
+      }
+    } catch (e) {
+      console.error(e)
+      alert("An error occurred while saving.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
   useEffect(() => {
     setMounted(true)
     if (initialData && store.presetId !== initialData.presetId) {
@@ -83,38 +116,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     })
   }
 
-  const handleSaveProgress = async () => {
-    if (!session) {
-      // Save state to local storage to resume after login
-      localStorage.setItem('pending_save', 'true')
-      signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
-      return
-    }
 
-    setIsSaving(true)
-    try {
-      const res = await fetch('/api/progress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          presetId: store.presetId,
-          programName: store.programName,
-          subjects: store.subjects
-        })
-      })
-
-      if (res.ok) {
-        // You could add a toast here instead of alert
-      } else {
-        alert("Failed to save progress.")
-      }
-    } catch (e) {
-      console.error(e)
-      alert("An error occurred while saving.")
-    } finally {
-      setIsSaving(false)
-    }
-  }
 
   return (
     <div className="flex-1 flex flex-col w-full relative">
@@ -296,10 +298,18 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
           <button
             onClick={handleSaveProgress}
             disabled={isSaving}
-            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-14 rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
           >
-            {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save className="h-5 w-5" />}
-            {isSaving ? 'Saving...' : 'Save Progress'}
+            <div className="flex items-center justify-center gap-3">
+              {isSaving ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <Save className="h-5 w-5 group-hover:scale-110 transition-transform" />
+              )}
+              <span className="tracking-wide">
+                {isSaving ? 'Saving Academic Journey...' : 'Save Progress'}
+              </span>
+            </div>
           </button>
         </div>
       </div>

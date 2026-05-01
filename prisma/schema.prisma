@@ -34,6 +34,7 @@ model Account {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
+  @@index([userId])
 }
 
 model Session {
@@ -42,6 +43,8 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model VerificationToken {
@@ -52,29 +55,27 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-// ADDU QPI Specific Models
-
 model CoursePreset {
   id           String           @id @default(cuid())
-  programName  String           // e.g. "BS Computer Science"
-  yearVersion  String           // e.g. "2019"
+  programName  String           
+  yearVersion  String           
   subjects     SubjectPreset[]
 }
 
 model Subject {
   id        String          @id @default(cuid())
-  code      String          @unique // e.g. "CS 111"
-  name      String          // e.g. "Introduction to Computing"
+  code      String          @unique 
+  name      String          
   units     Float
-  presets   SubjectPreset[] // Links to which curriculums use this subject
+  presets   SubjectPreset[] 
 }
 
 model SubjectPreset {
   id             String       @id @default(cuid())
   coursePresetId String
   subjectId      String
-  yearLevel      Int          // 1, 2, 3, 4, 5
-  semester       Int          // 1 (1st Sem), 2 (2nd Sem), 3 (Summer)
+  yearLevel      Int          
+  semester       Int          
   
   coursePreset   CoursePreset @relation(fields: [coursePresetId], references: [id], onDelete: Cascade)
   subject        Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
@@ -84,15 +85,16 @@ model UserProgress {
   id             String        @id @default(cuid())
   userId         String?       
   coursePresetId String?       
-  
-  // JSON field containing the user's customized curriculum, subjects, grades, and units
   data           Json
-  
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
   user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([coursePresetId])
 }
+
 model Feedback {
   id        String   @id @default(cuid())
   content   String   @db.Text
