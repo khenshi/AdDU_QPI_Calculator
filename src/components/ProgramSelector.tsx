@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Search, ChevronDown, Check, GraduationCap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, Variants } from 'framer-motion'
 
 interface Preset {
   id: string
@@ -62,7 +62,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
 
   const selectedPreset = presets.find(p => p.id === selectedId)
 
-  const dropdownVariants = {
+  const dropdownVariants: Variants = {
     hidden: { 
       opacity: 0, 
       y: -8,
