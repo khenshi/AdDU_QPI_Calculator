@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { getPresetById } from '@/lib/curriculums'
 import { CurriculumTracker } from './CurriculumTracker'
 
 export const dynamic = 'force-dynamic'
@@ -13,32 +13,19 @@ export default async function CalculatorPage({
   let initialData = null
 
   if (presetId) {
-    const preset = await prisma.coursePreset.findUnique({
-      where: { id: presetId },
-      include: {
-        subjects: {
-          include: {
-            subject: true // Fetch the details from the Library
-          },
-          orderBy: [
-            { yearLevel: 'asc' },
-            { semester: 'asc' }
-          ]
-        }
-      }
-    })
+    const preset = await getPresetById(presetId)
 
     if (preset) {
       initialData = {
         presetId: preset.id,
         programName: preset.programName,
-        subjects: preset.subjects.map(s => ({
-          id: s.id,
+        subjects: preset.subjects.map((s, index) => ({
+          id: `${preset.id}-${index}`, // Unique ID for state
           yearLevel: s.yearLevel,
           semester: s.semester,
-          code: s.subject.code,
-          name: s.subject.name,
-          units: s.subject.units,
+          code: s.code,
+          name: s.name,
+          units: s.units,
           grade: '' as any
         }))
       }

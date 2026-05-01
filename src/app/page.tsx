@@ -1,17 +1,14 @@
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
 import { Sparkles, Upload, Edit3, Heart, MessageSquare, Disc as Discord } from 'lucide-react'
 import { ProgramSelector } from '@/components/ProgramSelector'
 import { RecentActivity } from '@/components/RecentActivity'
-
 import { LandingFooter } from '@/components/LandingFooter'
+import { getAllPresets } from '@/lib/curriculums'
 
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const presets = await prisma.coursePreset.findMany({
-    orderBy: { programName: 'asc' }
-  })
+  const presets = await getAllPresets()
 
   return (
     <div className="flex-1 flex flex-col items-center justify-start px-4 pt-32 pb-6 bg-background text-foreground relative overflow-hidden">
