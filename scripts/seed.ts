@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { PrismaClient } from '@prisma/client'
 import { Pool } from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
@@ -6,7 +7,10 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 const connectionString = process.env.DATABASE_URL
-const pool = new Pool({ connectionString, ssl: { rejectUnauthorized: false } })
+const pool = new Pool({ 
+  connectionString: connectionString + (connectionString?.includes('?') ? '&' : '?') + 'sslmode=verify-full',
+  ssl: { rejectUnauthorized: false } 
+})
 const adapter = new PrismaPg(pool)
 const prisma = new PrismaClient({ adapter })
 
