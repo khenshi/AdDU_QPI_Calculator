@@ -22,7 +22,7 @@ export const calculateQPI = (subjects: CurriculumSubject[]) => {
   let hasFailingGrade = false
 
   subjects.forEach(subject => {
-    if (!subject.grade || subject.grade === '') return
+    if (!subject.grade) return
     
     const qp = getQualityPoints(subject.grade)
     
