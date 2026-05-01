@@ -50,7 +50,7 @@ export function FeedbackModal({ isOpen, onClose }: { isOpen: boolean, onClose: (
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-3xl shadow-2xl z-[201] p-10 overflow-hidden"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-background border border-border rounded-3xl shadow-2xl z-[201] p-10 overflow-hidden"
           >
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
@@ -72,7 +72,7 @@ export function FeedbackModal({ isOpen, onClose }: { isOpen: boolean, onClose: (
                     animate={{ opacity: 1, scale: 1 }}
                     className="h-32 flex flex-col items-center justify-center text-center space-y-2"
                   >
-                    <div className="bg-green-100 p-3 rounded-full text-green-600">
+                    <div className="bg-green-500/10 p-3 rounded-full text-green-500">
                       <CheckCircle2 className="h-8 w-8" />
                     </div>
                     <p className="font-bold text-foreground">Feedback Received!</p>
@@ -91,14 +91,14 @@ export function FeedbackModal({ isOpen, onClose }: { isOpen: boolean, onClose: (
                       placeholder="What can we improve? Or just say hi!"
                       value={feedback}
                       onChange={(e) => setFeedback(e.target.value)}
-                      className={`w-full h-32 p-4 bg-muted/30 border ${error ? 'border-red-300' : 'border-border'} rounded-2xl text-sm focus:outline-none focus:border-primary transition-all resize-none shadow-inner`}
+                      className={`w-full h-32 p-4 bg-muted/30 border ${error ? 'border-red-500/50' : 'border-border'} rounded-2xl text-sm focus:outline-none focus:border-primary transition-all resize-none shadow-inner`}
                     />
 
                     {error && (
                       <motion.div 
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl text-xs font-bold border border-red-100"
+                        className="flex items-center gap-2 p-3 bg-red-500/10 text-red-500 rounded-xl text-xs font-bold border border-red-500/20"
                       >
                         <AlertCircle className="h-4 w-4 shrink-0" />
                         {error}

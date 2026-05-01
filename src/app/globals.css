@@ -12,6 +12,18 @@
   --border: #E2E8F0;
 }
 
+.dark {
+  --background: #020617;
+  --foreground: #F8FAFC;
+  --primary: #38BDF8;
+  --primary-foreground: #001F3F;
+  --accent: #0EA5E9;
+  --accent-foreground: #FFFFFF;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --border: #1E293B;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

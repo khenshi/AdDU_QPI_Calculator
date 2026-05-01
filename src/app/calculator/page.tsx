@@ -1,5 +1,8 @@
 import { getPresetById } from '@/lib/curriculums'
 import { CurriculumTracker } from './CurriculumTracker'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,25 +12,49 @@ export default async function CalculatorPage({
   searchParams: { presetId?: string }
 }) {
   const { presetId } = await searchParams
+  const session = await getServerSession(authOptions)
 
   let initialData = null
 
   if (presetId) {
-    const preset = await getPresetById(presetId)
+    // 1. Try to find saved progress first if logged in
+    if (session?.user?.id) {
+      const savedProgress = await prisma.userProgress.findFirst({
+        where: { 
+          userId: session.user.id,
+          coursePresetId: presetId
+        },
+        orderBy: { updatedAt: 'desc' }
+      })
 
-    if (preset) {
-      initialData = {
-        presetId: preset.id,
-        programName: preset.programName,
-        subjects: preset.subjects.map((s, index) => ({
-          id: `${preset.id}-${index}`, // Unique ID for state
-          yearLevel: s.yearLevel,
-          semester: s.semester,
-          code: s.code,
-          name: s.name,
-          units: s.units,
-          grade: '' as any
-        }))
+      if (savedProgress) {
+        const data = savedProgress.data as any
+        initialData = {
+          presetId: savedProgress.coursePresetId,
+          programName: data.programName,
+          subjects: data.subjects
+        }
+      }
+    }
+
+    // 2. Fallback to default preset if no saved progress or not logged in
+    if (!initialData) {
+      const preset = await getPresetById(presetId)
+
+      if (preset) {
+        initialData = {
+          presetId: preset.id,
+          programName: preset.programName,
+          subjects: preset.subjects.map((s, index) => ({
+            id: `${preset.id}-${index}`, // Unique ID for state
+            yearLevel: s.yearLevel,
+            semester: s.semester,
+            code: s.code,
+            name: s.name,
+            units: s.units,
+            grade: '' as any
+          }))
+        }
       }
     }
   }

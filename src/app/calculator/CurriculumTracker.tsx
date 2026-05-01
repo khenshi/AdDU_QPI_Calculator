@@ -3,26 +3,41 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { useCurriculumStore, CurriculumSubject, Grade } from '@/store/useCurriculumStore'
 import { calculateQPI, getSemestralHonors, getGraduationHonors, calculateAnnualQPI } from '@/lib/qpi'
-import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown } from 'lucide-react'
+import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown, Loader2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useSession } from 'next-auth/react'
+import { useSession, signIn } from 'next-auth/react'
+import { useSearchParams, useRouter } from 'next/navigation'
 
 export function CurriculumTracker({ initialData }: { initialData: any }) {
   const store = useCurriculumStore()
   const { data: session } = useSession()
+  const searchParams = useSearchParams()
+  const router = useRouter()
   const [activeYear, setActiveYear] = useState<number>(1)
   const [activeSem, setActiveSem] = useState<number>(1)
   const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
   const yearRef = useRef<HTMLDivElement>(null)
-  
+
   // Hydration fix
   const [mounted, setMounted] = useState(false)
-  
+
   useEffect(() => {
     setMounted(true)
     if (initialData && store.presetId !== initialData.presetId) {
       store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
+    }
+
+    // Handle auto-save after login
+    if (session && searchParams.get('save') === 'true') {
+      const pendingSave = localStorage.getItem('pending_save')
+      if (pendingSave) {
+        handleSaveProgress()
+        localStorage.removeItem('pending_save')
+        // Clean up URL
+        router.replace('/calculator' + (store.presetId ? `?presetId=${store.presetId}` : ''))
+      }
     }
 
     const handleClickOutside = (event: MouseEvent) => {
@@ -32,19 +47,19 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [initialData])
+  }, [initialData, session, searchParams])
 
   if (!mounted) return null
 
   const subjects = store.subjects
-  
-  const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a,b) => a-b)
+
+  const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a, b) => a - b)
   if (years.length === 0) years.push(1)
 
   const sems = [1, 2, 3] // 1st, 2nd, Summer
 
   const currentSubjects = subjects.filter(s => s.yearLevel === activeYear && s.semester === activeSem)
-  
+
   // Calculate specific semester QPI
   const currentSemQpiData = calculateQPI(currentSubjects)
   const semHonors = getSemestralHonors(currentSemQpiData.qpi, currentSemQpiData.hasFailingGrade)
@@ -70,10 +85,13 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
 
   const handleSaveProgress = async () => {
     if (!session) {
-      alert("Please sign in to save your progress!")
+      // Save state to local storage to resume after login
+      localStorage.setItem('pending_save', 'true')
+      signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
       return
     }
-    
+
+    setIsSaving(true)
     try {
       const res = await fetch('/api/progress', {
         method: 'POST',
@@ -84,33 +102,35 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
           subjects: store.subjects
         })
       })
-      
+
       if (res.ok) {
-        alert("Progress saved successfully!")
+        // You could add a toast here instead of alert
       } else {
         alert("Failed to save progress.")
       }
     } catch (e) {
       console.error(e)
       alert("An error occurred while saving.")
+    } finally {
+      setIsSaving(false)
     }
   }
 
   return (
     <div className="flex-1 flex flex-col w-full relative">
       {/* Sticky Header */}
-      <div className="bg-white/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-6">
+      <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-6">
         <div className="container mx-auto max-w-4xl">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6">
             <div className="text-center md:text-left">
               <h1 className="text-2xl font-bold text-foreground tracking-tight leading-tight">{store.programName}</h1>
               <p className="text-sm text-neutral-500 mt-1">Track your grades and calculate your QPI</p>
             </div>
-            
+
             {/* Year & Sem Selector */}
             <div className="flex flex-row flex-wrap gap-3 items-center justify-center md:justify-end w-full md:w-auto">
               <div className="relative" ref={yearRef}>
-                <button 
+                <button
                   onClick={() => setIsYearOpen(!isYearOpen)}
                   className="flex items-center gap-3 px-4 py-2 bg-muted hover:bg-muted/80 rounded-xl border border-border transition-all min-w-[120px] justify-between"
                 >
@@ -129,8 +149,8 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
                       className="absolute top-full left-0 right-0 mt-1 bg-white border border-border rounded-xl shadow-xl z-50 overflow-hidden p-1 min-w-[120px]"
                     >
-                      {[1,2,3,4,5].filter(y => years.includes(y) || y === activeYear).map(y => (
-                        <button 
+                      {[1, 2, 3, 4, 5].filter(y => years.includes(y) || y === activeYear).map(y => (
+                        <button
                           key={y}
                           onClick={() => {
                             setActiveYear(y)
@@ -146,11 +166,11 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                   )}
                 </AnimatePresence>
               </div>
-              
+
               <div className="flex bg-muted p-1 rounded-xl">
-                <button onClick={() => setActiveSem(1)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st Sem</button>
-                <button onClick={() => setActiveSem(2)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd Sem</button>
-                <button onClick={() => setActiveSem(3)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-white shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Summer</button>
+                <button onClick={() => setActiveSem(1)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st Sem</button>
+                <button onClick={() => setActiveSem(2)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd Sem</button>
+                <button onClick={() => setActiveSem(3)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Summer</button>
               </div>
             </div>
           </div>
@@ -162,13 +182,13 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
         <div className="space-y-4">
           <AnimatePresence>
             {currentSubjects.map((sub) => (
-              <motion.div 
+              <motion.div
                 key={sub.id}
                 layout
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white p-6 rounded-xl border border-neutral-200 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-neutral-300 transition-colors group"
+                className="bg-background p-6 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary/30 transition-colors group"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
@@ -177,8 +197,8 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                         {sub.code}
                       </span>
                     )}
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={sub.name}
                       onChange={(e) => store.updateSubject(sub.id, { name: e.target.value })}
                       className="font-bold text-foreground bg-transparent border-none p-0 focus:ring-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate"
@@ -187,14 +207,14 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     {isEditingUnits === sub.id ? (
                       <div className="flex items-center gap-1">
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           step="0.5"
-                          value={sub.units} 
+                          value={sub.units}
                           onChange={(e) => store.updateSubject(sub.id, { units: parseFloat(e.target.value) || 0 })}
-                          className="w-16 p-1 border border-border rounded-lg text-sm bg-white font-bold"
+                          className="w-16 p-1 border border-border rounded-lg text-sm bg-background font-bold"
                         />
-                        <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4"/></button>
+                        <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4" /></button>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors px-2 -ml-2" onClick={() => setIsEditingUnits(sub.id)}>
@@ -204,12 +224,12 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                     )}
                   </div>
                 </div>
-                
+
                 <div className="flex items-center gap-3 justify-between sm:justify-end">
-                  <select 
+                  <select
                     value={sub.grade}
                     onChange={(e) => handleGradeChange(sub.id, e.target.value as Grade)}
-                    className={`p-2 rounded-xl border-2 ${sub.grade ? 'bg-white border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32`}
+                    className={`p-2 rounded-xl border-2 ${sub.grade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32`}
                   >
                     <option value="">Grade...</option>
                     <option value="A">A (4.0)</option>
@@ -223,10 +243,10 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                     <option value="WP">WP</option>
                     <option value="No Grade">No Grade</option>
                   </select>
-                  
-                  <button 
+
+                  <button
                     onClick={() => store.removeSubject(sub.id)}
-                    className="text-red-400 hover:text-red-600 p-2 opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100"
+                    className="text-red-400 text-red-600 p-2 opacity-0 opacity-100 focus:opacity-100"
                   >
                     <Trash2 className="h-5 w-5" />
                   </button>
@@ -235,7 +255,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
             ))}
           </AnimatePresence>
 
-          <button 
+          <button
             onClick={handleAddSubject}
             className="w-full py-4 border-2 border-dashed border-border rounded-2xl text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all flex items-center justify-center gap-2 font-bold"
           >
@@ -246,7 +266,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       </div>
 
       {/* Fixed Bottom Bar Dashboard */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-border z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
         <div className="container mx-auto px-4 py-3 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex gap-4 sm:gap-8 w-full sm:w-auto justify-between sm:justify-start overflow-x-auto pb-1 sm:pb-0">
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
@@ -272,13 +292,14 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
               </div>
             </div>
           </div>
-          
-          <button 
+
+          <button
             onClick={handleSaveProgress}
-            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2"
+            disabled={isSaving}
+            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            <Save className="h-5 w-5" />
-            Save Progress
+            {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : <Save className="h-5 w-5" />}
+            {isSaving ? 'Saving...' : 'Save Progress'}
           </button>
         </div>
       </div>

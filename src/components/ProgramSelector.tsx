@@ -70,7 +70,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
       <button
         onClick={() => setIsOpen(v => !v)}
         className={`
-          w-full h-16 px-5 bg-white border rounded-2xl flex items-center justify-between shadow-sm
+          w-full h-16 px-5 bg-background border rounded-2xl flex items-center justify-between shadow-sm
           transition-colors duration-150
           border-border
           ${isOpen ? 'border-primary ring-2 ring-primary/20' : ''}
@@ -107,7 +107,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
             : 'opacity-0 scale-95 pointer-events-none'
           }`}
       >
-        <div className="bg-white border border-border rounded-2xl shadow-md overflow-hidden">
+        <div className="bg-background border border-border rounded-2xl shadow-md overflow-hidden">
 
           {/* Search */}
           <div className="p-4 border-b border-border bg-muted/20">
@@ -118,7 +118,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search programs..."
-                className="w-full h-10 pl-10 pr-3 border border-border rounded-lg text-sm focus:outline-none focus:border-primary transition-colors"
+                className="w-full h-10 pl-10 pr-3 border border-border bg-background rounded-lg text-sm focus:outline-none focus:border-primary transition-colors"
               />
             </div>
           </div>
