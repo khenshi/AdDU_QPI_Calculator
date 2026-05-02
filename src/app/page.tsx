@@ -5,10 +5,32 @@ import { RecentActivity } from '@/components/RecentActivity'
 import { LandingFooter } from '@/components/LandingFooter'
 import { getAllPresets } from '@/lib/curriculums'
 
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { prisma } from '@/lib/prisma'
+
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
+  const session = await getServerSession(authOptions)
   const presets = await getAllPresets()
+  
+  let serverRecent = null
+  if (session?.user?.id) {
+    const latest = await prisma.userProgress.findFirst({
+      where: { userId: session.user.id },
+      orderBy: { updatedAt: 'desc' }
+    })
+    
+    if (latest) {
+      const data = latest.data as any
+      serverRecent = {
+        id: latest.coursePresetId || '',
+        name: data.programName || 'Custom Program',
+        updatedAt: latest.updatedAt.toISOString()
+      }
+    }
+  }
 
   return (
     <div className="flex-1 flex flex-col items-center justify-start px-4 pt-32 pb-6 bg-background text-foreground relative overflow-hidden">
@@ -30,7 +52,7 @@ export default async function Home() {
         </div>
 
         {/* Resume Card (Dynamic) */}
-        <RecentActivity />
+        <RecentActivity serverRecent={serverRecent} />
 
         {/* Program Selector */}
         <div className="w-full">
@@ -43,7 +65,7 @@ export default async function Home() {
             <Upload className="h-4 w-4 text-primary" />
             Import from SIS
           </button>
-          <Link href="/calculator" className="flex items-center justify-center gap-2 h-14 bg-muted/20 border border-border rounded-xl text-sm font-semibold text-foreground hover:bg-muted/30 hover:border-primary/30 transition-all">
+          <Link href="/calculator?new=true" className="flex items-center justify-center gap-2 h-14 bg-muted/20 border border-border rounded-xl text-sm font-semibold text-foreground hover:bg-muted/30 hover:border-primary/30 transition-all">
             <Edit3 className="h-4 w-4 text-primary" />
             Custom Program
           </Link>

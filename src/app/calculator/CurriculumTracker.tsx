@@ -58,7 +58,13 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
 
   useEffect(() => {
     setMounted(true)
-    if (initialData && store.presetId !== initialData.presetId) {
+    const isNew = searchParams.get('new') === 'true'
+
+    if (isNew) {
+      store.reset()
+      // Clean up URL to avoid constant resetting
+      router.replace('/calculator')
+    } else if (initialData && store.presetId !== initialData.presetId) {
       store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
     }
 
@@ -124,8 +130,14 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-6">
         <div className="container mx-auto max-w-4xl">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6">
-            <div className="text-center md:text-left">
-              <h1 className="text-2xl font-bold text-foreground tracking-tight leading-tight">{store.programName}</h1>
+            <div className="text-center md:text-left flex-1 min-w-0">
+              <input
+                type="text"
+                value={store.programName}
+                onChange={(e) => store.updateProgramName(e.target.value)}
+                placeholder="Name your academic journey..."
+                className="w-full text-2xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate"
+              />
               <p className="text-sm text-neutral-500 mt-1">Track your grades and calculate your QPI</p>
             </div>
 

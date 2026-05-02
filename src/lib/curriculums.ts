@@ -10,20 +10,38 @@ export interface CurriculumPreset {
 }
 
 const DATA_DIR = path.join(process.cwd(), 'src/data/curriculums')
+const SUBJECTS_FILE = path.join(process.cwd(), 'src/data/subjects.json')
+
+const getMasterSubjects = cache(() => {
+  if (!fs.existsSync(SUBJECTS_FILE)) return {}
+  return JSON.parse(fs.readFileSync(SUBJECTS_FILE, 'utf8'))
+})
 
 export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
   if (!fs.existsSync(DATA_DIR)) return []
   
+  const subjectsMaster = getMasterSubjects()
   const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json'))
   
   const presets = files.map(file => {
     const filePath = path.join(DATA_DIR, file)
     const content = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+    
+    // Join subject data
+    const enrichedSubjects = content.subjects.map((s: any) => {
+      const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
+      return {
+        ...s,
+        name: details.name,
+        units: details.units
+      }
+    })
+
     return {
       id: file.replace('.json', ''),
       programName: content.programName,
       yearVersion: content.yearVersion,
-      subjects: content.subjects
+      subjects: enrichedSubjects
     }
   })
   
@@ -35,11 +53,23 @@ export const getPresetById = cache(async (id: string): Promise<CurriculumPreset 
   
   if (!fs.existsSync(filePath)) return null
   
+  const subjectsMaster = getMasterSubjects()
   const content = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+
+  // Join subject data
+  const enrichedSubjects = content.subjects.map((s: any) => {
+    const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
+    return {
+      ...s,
+      name: details.name,
+      units: details.units
+    }
+  })
+
   return {
     id,
     programName: content.programName,
     yearVersion: content.yearVersion,
-    subjects: content.subjects
+    subjects: enrichedSubjects
   }
 })

@@ -1,0 +1,394 @@
+{
+  "Theo 1000": {
+    "name": "THEOLOGY",
+    "units": 3
+  },
+  "ASF 1102": {
+    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE TRAINING SERVICE 1",
+    "units": 3
+  },
+  "ASF 1000": {
+    "name": "ARRUPE SOCIAL FORMATION 0",
+    "units": 2
+  },
+  "ASF 1101": {
+    "name": "ARRUPE SOCIAL FORMATION 1",
+    "units": 2
+  },
+  "PE 1114": {
+    "name": "PATH-FIT I",
+    "units": 2
+  },
+  "GE 1210": {
+    "name": "READINGS IN PHILIPPINE HISTORY",
+    "units": 3
+  },
+  "GE 1211": {
+    "name": "THE CONTEMPORARY WORLD",
+    "units": 3
+  },
+  "GE 1213": {
+    "name": "LIFE AND WORKS OF RIZAL",
+    "units": 3
+  },
+  "GE 1212": {
+    "name": "SCIENCE, TECHNOLOGY AND SOCIETY",
+    "units": 3
+  },
+  "ACFAR 1130": {
+    "name": "FINANCIAL ACCOUNTING AND REPORTING",
+    "units": 6
+  },
+  "GE 1105": {
+    "name": "UNDERSTANDING THE SELF",
+    "units": 3
+  },
+  "GE 1106": {
+    "name": "PURPOSIVE COMMUNICATION",
+    "units": 3
+  },
+  "GE 1107": {
+    "name": "ART APPRECIATION",
+    "units": 3
+  },
+  "GE 1108": {
+    "name": "MATHEMATICS IN THE MODERN WORLD",
+    "units": 3
+  },
+  "GE 1109": {
+    "name": "ETHICS",
+    "units": 3
+  },
+  "ACFAR 1231": {
+    "name": "CONCEPTUAL FRAMEWORK AND ACCOUNTING",
+    "units": 3
+  },
+  "ASF 1203": {
+    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE TRAINING SERVICE 2",
+    "units": 3
+  },
+  "PE 1215": {
+    "name": "PATH-FIT II",
+    "units": 2
+  },
+  "Philo 1000": {
+    "name": "PHILOSOPHY",
+    "units": 3
+  },
+  "GE 4120": {
+    "name": "ELECTIVE 3",
+    "units": 3
+  },
+  "GE 3118": {
+    "name": "ELECTIVE 1",
+    "units": 3
+  },
+  "GE 3219": {
+    "name": "ELECTIVE 2",
+    "units": 3
+  },
+  "PE 2116": {
+    "name": "PATH-FIT III",
+    "units": 2
+  },
+  "FIN 3152": {
+    "name": "MANAGERIAL ECONOMICS",
+    "units": 3
+  },
+  "ACMAS 2137": {
+    "name": "COST ACCOUNTING AND CONTROL",
+    "units": 3
+  },
+  "ACFAR 2132": {
+    "name": "INTERMEDIATE ACCOUNTING 1",
+    "units": 6
+  },
+  "FIN 3153": {
+    "name": "FINANCIAL MARKETS",
+    "units": 3
+  },
+  "ACIT 3141": {
+    "name": "IT APPLICATION TOOLS IN BUSINESS",
+    "units": 3
+  },
+  "FIN 3154": {
+    "name": "STATISTICAL ANALYSIS WITH SOFTWARE APPLICATION",
+    "units": 3
+  },
+  "FIN 3255": {
+    "name": "ECONOMIC DEVELOPMENT",
+    "units": 3
+  },
+  "ACIT 3242": {
+    "name": "ACCOUNTING INFORMATION SYSTEM",
+    "units": 3
+  },
+  "PE 2217": {
+    "name": "PATH-FIT IV",
+    "units": 2
+  },
+  "ACRF 2244": {
+    "name": "LAW ON OBLIGATIONS AND CONTRACTS",
+    "units": 3
+  },
+  "ACFAR 2233": {
+    "name": "INTERMEDIATE ACCOUNTING 2",
+    "units": 6
+  },
+  "ACAUD 2247": {
+    "name": "AUDITING AND ASSURANCE PRINCIPLES",
+    "units": 3
+  },
+  "FIN 3256": {
+    "name": "APPLIED MANAGEMENT SCIENCE",
+    "units": 3
+  },
+  "ACMAS 2338": {
+    "name": "FINANCIAL MANAGEMENT FUNDAMENTALS",
+    "units": 3
+  },
+  "ACAUD 2348": {
+    "name": "GOVERNANCE, BUSINESS ETHICS, RISK MANAGEMENT",
+    "units": 3
+  },
+  "ACFAR 3134": {
+    "name": "INTERMEDIATE ACCOUNTING 3",
+    "units": 6
+  },
+  "ACRF 3145": {
+    "name": "BUSINESS LAWS AND REGULATIONS",
+    "units": 3
+  },
+  "ACMAS 3139": {
+    "name": "STRATEGIC COST MANAGEMENT",
+    "units": 3
+  },
+  "ACTAX 3153": {
+    "name": "INCOME TAXATION",
+    "units": 3
+  },
+  "ACAUD 3149": {
+    "name": "AUDITING AND ASSURANCE: CONCEPTS AND",
+    "units": 3
+  },
+  "MGT 3156": {
+    "name": "OPERATIONS MANAGEMENT AND TOTAL QUALITY",
+    "units": 3
+  },
+  "HRM 2131": {
+    "name": "HUMAN BEHAVIOR IN ORGANIZATION",
+    "units": 3
+  },
+  "ACRF 3246": {
+    "name": "REGULATORY FRAMEWORK AND LEGAL ISSUES IN",
+    "units": 3
+  },
+  "ACMAS 3240": {
+    "name": "STRATEGIC BUSINESS ANALYSIS",
+    "units": 3
+  },
+  "ACRES 3255": {
+    "name": "ACCOUNTING RESEARCH AND METHODS",
+    "units": 3
+  },
+  "ACAFA 3257": {
+    "name": "ACCOUNTING FOR SPECIAL TRANSACTIONS",
+    "units": 3
+  },
+  "ACTAX 3254": {
+    "name": "BUSINESS TAXATION",
+    "units": 3
+  },
+  "ACAUD 3250": {
+    "name": "AUDITING AND ASSURANCE: CONCEPTS AND",
+    "units": 3
+  },
+  "ACAFA 3358": {
+    "name": "ACCOUNTING FOR BUSINESS COMBINATIONS",
+    "units": 3
+  },
+  "ACFAR 3335": {
+    "name": "VALUATION CONCEPTS AND METHODS",
+    "units": 3
+  },
+  "ACINT 4160": {
+    "name": "ACCOUNTING INTERNSHIP",
+    "units": 6
+  },
+  "ACRES 4156": {
+    "name": "ACCOUNTANCY RESEARCH",
+    "units": 3
+  },
+  "ACIT 4143": {
+    "name": "AUDITING IN A CIS ENVIRONMENT",
+    "units": 3
+  },
+  "MGT 4259": {
+    "name": "STRATEGIC MANAGEMENT",
+    "units": 3
+  },
+  "FIN 4145": {
+    "name": "INTERNATIONAL BUSINESS AND TRADE",
+    "units": 3
+  },
+  "ACAFA 4259": {
+    "name": "ACCOUNTING FOR GOVERNMENT AND NON-PROFIT",
+    "units": 3
+  },
+  "ACFAR 4236": {
+    "name": "UPDATES IN FINANCIAL REPORTING STANDARDS",
+    "units": 3
+  },
+  "ACAUD 4252": {
+    "name": "OPERATIONS AUDITING",
+    "units": 3
+  },
+  "ACAUD 4251": {
+    "name": "AUDITING AND ASSURANCE: SPECIALIZED INDUSTRIES",
+    "units": 3
+  },
+  "ASF 4204": {
+    "name": "SENIORS' INTEGRATION PROGRAM",
+    "units": 2
+  },
+  "CS 1130": {
+    "name": "INTRODUCTION TO COMPUTING",
+    "units": 3
+  },
+  "CS 1131": {
+    "name": "COMPUTER PROGRAMMING 1",
+    "units": 3
+  },
+  "CS 1232": {
+    "name": "DISCRETE STRUCTURES 1",
+    "units": 3
+  },
+  "CS 1233": {
+    "name": "COMPUTER PROGRAMMING 2",
+    "units": 3
+  },
+  "CS 1334": {
+    "name": "DISCRETE STRUCTURES 2",
+    "units": 3
+  },
+  "MATH 1368": {
+    "name": "COLLEGE TRIGONOMETRY",
+    "units": 3
+  },
+  "CS 2136": {
+    "name": "OBJECT-ORIENTED PROGRAMMING",
+    "units": 3
+  },
+  "CS 2135": {
+    "name": "DATA STRUCTURES AND ALGORITHMS",
+    "units": 3
+  },
+  "CS 2137": {
+    "name": "INFORMATION MANAGEMENT",
+    "units": 3
+  },
+  "MATH 2171": {
+    "name": "DIFFERENTIAL CALCULUS",
+    "units": 5
+  },
+  "CS 2238": {
+    "name": "BASIC ELECTRONICS",
+    "units": 5
+  },
+  "CS 2239": {
+    "name": "SOFTWARE ENGINEERING 1",
+    "units": 3
+  },
+  "MATH 2272": {
+    "name": "INTEGRAL CALCULUS",
+    "units": 5
+  },
+  "CS 2240": {
+    "name": "APPLICATIONS DEVELOPMENT AND EMERGING TECHNOLOGIES",
+    "units": 3
+  },
+  "IT 2241": {
+    "name": "EVENT-DRIVEN PROGRAMMING",
+    "units": 3
+  },
+  "MATH 2138": {
+    "name": "LINEAR ALGEBRA",
+    "units": 3
+  },
+  "CS 3142": {
+    "name": "ALGORITHMS AND COMPLEXITY",
+    "units": 3
+  },
+  "CS 3143": {
+    "name": "AUTOMATA THEORY AND FORMAL LANGUAGES",
+    "units": 3
+  },
+  "CS 3144": {
+    "name": "HUMAN COMPUTER INTERACTION",
+    "units": 3
+  },
+  "CS 3145": {
+    "name": "SOFTWARE ENGINEERING 2",
+    "units": 3
+  },
+  "CS 3247": {
+    "name": "NETWORKS AND COMMUNICATIONS",
+    "units": 3
+  },
+  "CS 3246": {
+    "name": "ELECTIVE MATH/CS ELECTIVE 1",
+    "units": 3
+  },
+  "CS 3248": {
+    "name": "CS THESIS WRITING 1",
+    "units": 3
+  },
+  "CS 3249": {
+    "name": "PROGRAMMING LANGUAGES",
+    "units": 3
+  },
+  "MATH 3274": {
+    "name": "PROBABILITY AND STATISTICS",
+    "units": 3
+  },
+  "CS 3350": {
+    "name": "CS PRACTICUM",
+    "units": 3
+  },
+  "CS 4151": {
+    "name": "CS ELECTIVE 2",
+    "units": 3
+  },
+  "CS 4152": {
+    "name": "DIGITAL DESIGN",
+    "units": 3
+  },
+  "CS 4153": {
+    "name": "OPERATING SYSTEMS",
+    "units": 3
+  },
+  "CS 4155": {
+    "name": "CS ELECTIVE 3",
+    "units": 3
+  },
+  "CS 4154": {
+    "name": "CS THESIS WRITING 2",
+    "units": 3
+  },
+  "CS 4256": {
+    "name": "CS ELECTIVE 4",
+    "units": 3
+  },
+  "CS 4257": {
+    "name": "ARCHITECTURE AND ORGANIZATION",
+    "units": 3
+  },
+  "IT 4258": {
+    "name": "INFORMATION ASSURANCE AND SECURITY 1",
+    "units": 3
+  },
+  "CS 4253": {
+    "name": "SOCIAL ISSUES AND PROFESSIONAL PRACTICE",
+    "units": 3
+  }
+}

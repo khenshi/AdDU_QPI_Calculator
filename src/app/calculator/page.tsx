@@ -9,14 +9,21 @@ export const dynamic = 'force-dynamic'
 export default async function CalculatorPage({
   searchParams,
 }: {
-  searchParams: { presetId?: string }
+  searchParams: { presetId?: string; new?: string }
 }) {
-  const { presetId } = await searchParams
+  const { presetId, new: isNew } = await searchParams
   const session = await getServerSession(authOptions)
 
   let initialData = null
 
-  if (presetId) {
+  // If "new=true" is passed, we force a clean slate for a custom program
+  if (isNew === 'true') {
+    initialData = {
+      presetId: null,
+      programName: '',
+      subjects: []
+    }
+  } else if (presetId) {
     // 1. Try to find saved progress first if logged in
     if (session?.user?.id) {
       const savedProgress = await prisma.userProgress.findFirst({

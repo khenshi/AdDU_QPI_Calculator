@@ -21,6 +21,7 @@ export interface CurriculumState {
   addSubject: (subject: CurriculumSubject) => void
   updateSubject: (id: string, updates: Partial<CurriculumSubject>) => void
   removeSubject: (id: string) => void
+  updateProgramName: (name: string) => void
   reset: () => void
 }
 
@@ -28,7 +29,7 @@ export const useCurriculumStore = create<CurriculumState>()(
   persist(
     (set) => ({
       presetId: null,
-      programName: 'Custom Curriculum',
+      programName: '',
       subjects: [],
       setPreset: (presetId, programName, subjects) =>
         set({ presetId, programName, subjects }),
@@ -44,8 +45,10 @@ export const useCurriculumStore = create<CurriculumState>()(
         set((state) => ({
           subjects: state.subjects.filter((sub) => sub.id !== id),
         })),
+      updateProgramName: (name) =>
+        set({ programName: name }),
       reset: () =>
-        set({ presetId: null, programName: 'Custom Curriculum', subjects: [] }),
+        set({ presetId: null, programName: '', subjects: [] }),
     }),
     {
       name: 'addu-qpi-storage', // saves to local storage so progress isn't lost on refresh for unauthenticated users
