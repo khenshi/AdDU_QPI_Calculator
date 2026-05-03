@@ -127,18 +127,18 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   return (
     <div className="flex-1 flex flex-col w-full relative">
       {/* Sticky Header */}
-      <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-6">
+      <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-3 sm:py-6">
         <div className="container mx-auto max-w-4xl">
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6">
-            <div className="text-center md:text-left flex-1 min-w-0">
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-4 sm:gap-6">
+            <div className="text-center md:text-left flex-1 min-w-0 w-full">
               <input
                 type="text"
                 value={store.programName}
                 onChange={(e) => store.updateProgramName(e.target.value)}
                 placeholder="Name your academic journey..."
-                className="w-full text-2xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate"
+                className="w-full text-lg sm:text-2xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate text-center md:text-left"
               />
-              <p className="text-sm text-neutral-500 mt-1">Track your grades and calculate your QPI</p>
+              <p className="text-[10px] sm:text-sm text-neutral-500 mt-0.5 sm:mt-1">Track your grades and calculate your QPI</p>
             </div>
 
             {/* Year & Sem Selector */}
@@ -280,29 +280,29 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       </div>
 
       {/* Fixed Bottom Bar Dashboard */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-        <div className="container mx-auto px-4 py-3 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
+        <div className="container mx-auto px-4 py-2 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
           <div className="flex gap-4 sm:gap-8 w-full sm:w-auto justify-between sm:justify-start overflow-x-auto pb-1 sm:pb-0">
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semestral</p>
+              <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <p className="text-xl sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
-                {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full">{semHonors}</span>}
+                <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
+                {semHonors && <span className="text-[7px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
               </div>
             </div>
-            <div className="w-px bg-border h-8 sm:h-10"></div>
+            <div className="w-px bg-border h-6 sm:h-10"></div>
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Annual</p>
-              <p className="text-xl sm:text-3xl font-black text-foreground mt-0.5">
+              <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Yearly</p>
+              <p className="text-lg sm:text-3xl font-black text-foreground mt-0.5">
                 {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(2)}
               </p>
             </div>
-            <div className="w-px bg-border h-8 sm:h-10"></div>
+            <div className="w-px bg-border h-6 sm:h-10"></div>
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
+              <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <p className="text-xl sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
-                {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full">{gradHonors}</span>}
+                <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
+                {gradHonors && <span className="text-[7px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
               </div>
             </div>
           </div>
@@ -310,16 +310,16 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
           <button
             onClick={handleSaveProgress}
             disabled={isSaving}
-            className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-14 rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
+            className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-10 sm:h-14 rounded-xl sm:rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
           >
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">
               {isSaving ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
+                <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
               ) : (
-                <Save className="h-5 w-5 group-hover:scale-110 transition-transform" />
+                <Save className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
               )}
               <span className="tracking-wide">
-                {isSaving ? 'Saving Academic Journey...' : 'Save Progress'}
+                {isSaving ? 'Saving...' : 'Save Progress'}
               </span>
             </div>
           </button>
