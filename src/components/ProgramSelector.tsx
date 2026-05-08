@@ -72,12 +72,12 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
         className={`
           w-full h-16 px-5 bg-background border rounded-2xl flex items-center justify-between shadow-sm
           transition-colors duration-150
-          border-border
+          border-border group hover:bg-muted/40 hover:border-primary/30
           ${isOpen ? 'border-primary ring-2 ring-primary/20' : ''}
         `}
       >
         <div className="flex items-center gap-4">
-          <div className={`p-2 rounded-lg ${isOpen ? 'bg-primary text-white' : 'bg-primary/5 text-primary'
+          <div className={`p-2 rounded-lg transition-all duration-300 ${isOpen ? 'bg-primary text-white' : 'bg-primary/5 text-primary'
             }`}>
             <GraduationCap className="h-5 w-5" />
           </div>
@@ -95,16 +95,16 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
         </div>
 
         <ChevronDown
-          className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''
+          className={`h-5 w-5 text-muted-foreground transition-transform duration-300 ease-in-out ${isOpen ? 'rotate-180 text-primary' : ''
             }`}
         />
       </button>
 
       {/* Dropdown */}
       <div
-        className={`absolute top-full left-0 w-full z-[100] mt-2 transform-gpu origin-top transition-transform transition-opacity duration-150 ease-out ${isOpen
-            ? 'opacity-100 scale-100 pointer-events-auto'
-            : 'opacity-0 scale-95 pointer-events-none'
+        className={`absolute top-full left-0 w-full z-[100] mt-2 transform-gpu origin-top transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${isOpen
+          ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 scale-[0.98] -translate-y-2 pointer-events-none'
           }`}
       >
         <div className="bg-background border border-border rounded-2xl shadow-md overflow-hidden">
@@ -130,7 +130,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
                 <button
                   key={preset.id}
                   onClick={() => handleSelect(preset)}
-                  className="w-full px-4 py-3 rounded-lg flex items-center justify-between hover:bg-primary/5 transition-colors text-left"
+                  className="w-full px-4 py-3 rounded-xl flex items-center justify-between hover:bg-primary/5 hover:translate-x-0.5 transition-all duration-200 text-left group/item"
                 >
                   <div className="truncate pr-3">
                     <p className="text-sm font-semibold truncate">

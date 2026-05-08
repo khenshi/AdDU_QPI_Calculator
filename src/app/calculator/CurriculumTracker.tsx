@@ -142,17 +142,17 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
             </div>
 
             {/* Year & Sem Selector */}
-            <div className="flex flex-row flex-wrap gap-3 items-center justify-center md:justify-end w-full md:w-auto">
+            <div className="flex flex-row items-center justify-center md:justify-end w-full md:w-auto gap-2 sm:gap-3">
               <div className="relative" ref={yearRef}>
                 <button
                   onClick={() => setIsYearOpen(!isYearOpen)}
-                  className="flex items-center gap-3 px-4 py-2 bg-muted hover:bg-muted/80 rounded-xl border border-border transition-all min-w-[120px] justify-between"
+                  className="flex items-center gap-2 px-3 py-2 bg-muted hover:bg-muted/80 rounded-xl border border-border transition-all min-w-[90px] sm:min-w-[120px] justify-between"
                 >
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-bold text-foreground">Year {activeYear}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5 text-primary" />
+                    <span className="text-xs sm:text-sm font-bold text-foreground">Y{activeYear}</span>
                   </div>
-                  <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${isYearOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground transition-transform ${isYearOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 <AnimatePresence>
@@ -161,7 +161,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                       initial={{ opacity: 0, y: 8, scale: 0.95 }}
                       animate={{ opacity: 1, y: 4, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                      className="absolute top-full left-0 right-0 mt-1 bg-white border border-border rounded-xl shadow-xl z-50 overflow-hidden p-1 min-w-[120px]"
+                      className="absolute top-full left-0 right-0 mt-1 bg-white border border-border rounded-xl shadow-xl z-50 overflow-hidden p-1 min-w-[90px]"
                     >
                       {[1, 2, 3, 4, 5].filter(y => years.includes(y) || y === activeYear).map(y => (
                         <button
@@ -170,7 +170,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                             setActiveYear(y)
                             setIsYearOpen(false)
                           }}
-                          className={`w-full px-3 py-2 text-sm font-bold rounded-lg transition-all text-left flex items-center justify-between ${activeYear === y ? 'bg-primary/5 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
+                          className={`w-full px-3 py-2 text-xs font-bold rounded-lg transition-all text-left flex items-center justify-between ${activeYear === y ? 'bg-primary/5 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}
                         >
                           Year {y}
                           {activeYear === y && <Check className="h-3 w-3" />}
@@ -181,10 +181,10 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 </AnimatePresence>
               </div>
 
-              <div className="flex bg-muted p-1 rounded-xl">
-                <button onClick={() => setActiveSem(1)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st Sem</button>
-                <button onClick={() => setActiveSem(2)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd Sem</button>
-                <button onClick={() => setActiveSem(3)} className={`px-3 py-1.5 text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Summer</button>
+              <div className="flex bg-muted p-0.5 sm:p-1 rounded-xl">
+                <button onClick={() => setActiveSem(1)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st</button>
+                <button onClick={() => setActiveSem(2)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd</button>
+                <button onClick={() => setActiveSem(3)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Sum</button>
               </div>
             </div>
           </div>
@@ -282,27 +282,27 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       {/* Fixed Bottom Bar Dashboard */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
         <div className="container mx-auto px-4 py-2 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
-          <div className="flex gap-4 sm:gap-8 w-full sm:w-auto justify-between sm:justify-start overflow-x-auto pb-1 sm:pb-0">
+          <div className="grid grid-cols-3 w-full sm:flex sm:w-auto gap-2 sm:gap-8 items-center pb-1 sm:pb-0">
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
-              <div className="flex items-baseline gap-1 mt-0.5">
+              <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
-                {semHonors && <span className="text-[7px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
+                {semHonors && <span className="text-[6px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
               </div>
             </div>
-            <div className="w-px bg-border h-6 sm:h-10"></div>
-            <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left border-x border-border sm:border-none px-2">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Yearly</p>
               <p className="text-lg sm:text-3xl font-black text-foreground mt-0.5">
                 {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(2)}
               </p>
             </div>
-            <div className="w-px bg-border h-6 sm:h-10"></div>
+
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
-              <div className="flex items-baseline gap-1 mt-0.5">
+              <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
-                {gradHonors && <span className="text-[7px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
+                {gradHonors && <span className="text-[6px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
               </div>
             </div>
           </div>

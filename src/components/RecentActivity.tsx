@@ -49,8 +49,9 @@ export function RecentActivity({ serverRecent }: { serverRecent: any }) {
           <p className="text-xs text-muted-foreground font-medium mt-0.5">{recent.name || 'Untitled Journey'}</p>
         </div>
       </div>
-      <div className="flex items-center gap-2 text-primary font-bold text-sm group-hover:translate-x-1 transition-transform">
-        Resume 
+      <div className="relative flex items-center gap-2 text-primary font-bold text-sm">
+        Resume
+        <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-hover:w-full"></span>
       </div>
     </Link>
   )
