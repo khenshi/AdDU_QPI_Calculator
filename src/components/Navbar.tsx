@@ -93,7 +93,7 @@ export function Navbar() {
                         <div className="absolute right-0 top-full mt-2 w-52 bg-background border border-border rounded-xl shadow-lg z-50 overflow-hidden">
                           <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
                             {theme === 'dark' ? <Sun className="h-4 w-4 text-primary" /> : <Moon className="h-4 w-4 text-primary" />}
-                            <span className="truncate">Night mode</span>
+                            <span className="truncate">{theme === 'dark' ? 'Light Mode' : 'Night Mode'}</span>
                           </button>
                           <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
                             <LayoutDashboard className="h-4 w-4 text-primary" />
@@ -147,7 +147,7 @@ export function Navbar() {
                             className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden"
                           >
                             {theme === 'dark' ? <Sun className="h-4 w-4 text-primary" /> : <Moon className="h-4 w-4 text-primary" />}
-                            <span className="truncate">Night mode</span>
+                            <span className="truncate">{theme === 'dark' ? 'Light Mode' : 'Night Mode'}</span>
                           </button>
                           <button
                             onClick={() => {

@@ -18,6 +18,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [isMobileView, setIsMobileView] = useState(false)
   const yearRef = useRef<HTMLDivElement>(null)
 
   // Hydration fix
@@ -55,6 +56,15 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       setIsSaving(false)
     }
   }
+
+  useEffect(() => {
+    // Viewport detection for responsive text rendering
+    const mediaQuery = window.matchMedia('(max-width: 639px)')
+    setIsMobileView(mediaQuery.matches)
+    const handler = (e: MediaQueryListEvent) => setIsMobileView(e.matches)
+    mediaQuery.addEventListener('change', handler)
+    return () => mediaQuery.removeEventListener('change', handler)
+  }, [])
 
   useEffect(() => {
     setMounted(true)
@@ -151,8 +161,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                   <div className="flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-primary" />
                     <span className="text-xs sm:text-sm font-bold text-foreground">
-                      <span className="sm:hidden">Y{activeYear}</span>
-                      <span className="hidden sm:inline">Year {activeYear}</span>
+                      {isMobileView ? `Y${activeYear}` : `Year ${activeYear}`}
                     </span>
                   </div>
                   <ChevronDown className={`h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground transition-transform ${isYearOpen ? 'rotate-180' : ''}`} />
@@ -185,9 +194,15 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
               </div>
 
               <div className="flex bg-muted p-0.5 sm:p-1 rounded-xl">
-                <button onClick={() => setActiveSem(1)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">1st</span><span className="hidden sm:inline">1st Sem</span></button>
-                <button onClick={() => setActiveSem(2)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">2nd</span><span className="hidden sm:inline">2nd Sem</span></button>
-                <button onClick={() => setActiveSem(3)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">Sum</span><span className="hidden sm:inline">Summer</span></button>
+                <button onClick={() => setActiveSem(1)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>
+                  {isMobileView ? '1st' : '1st Sem'}
+                </button>
+                <button onClick={() => setActiveSem(2)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>
+                  {isMobileView ? '2nd' : '2nd Sem'}
+                </button>
+                <button onClick={() => setActiveSem(3)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>
+                  {isMobileView ? 'Sum' : 'Summer'}
+                </button>
               </div>
             </div>
           </div>
