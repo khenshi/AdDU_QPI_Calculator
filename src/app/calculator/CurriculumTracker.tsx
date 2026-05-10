@@ -150,7 +150,10 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 >
                   <div className="flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-primary" />
-                    <span className="text-xs sm:text-sm font-bold text-foreground">Y{activeYear}</span>
+                    <span className="text-xs sm:text-sm font-bold text-foreground">
+                      <span className="sm:hidden">Y{activeYear}</span>
+                      <span className="hidden sm:inline">Year {activeYear}</span>
+                    </span>
                   </div>
                   <ChevronDown className={`h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground transition-transform ${isYearOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -182,9 +185,9 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
               </div>
 
               <div className="flex bg-muted p-0.5 sm:p-1 rounded-xl">
-                <button onClick={() => setActiveSem(1)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>1st</button>
-                <button onClick={() => setActiveSem(2)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>2nd</button>
-                <button onClick={() => setActiveSem(3)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}>Sum</button>
+                <button onClick={() => setActiveSem(1)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 1 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">1st</span><span className="hidden sm:inline">1st Sem</span></button>
+                <button onClick={() => setActiveSem(2)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 2 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">2nd</span><span className="hidden sm:inline">2nd Sem</span></button>
+                <button onClick={() => setActiveSem(3)} className={`px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-sm font-bold rounded-lg transition-all ${activeSem === 3 ? 'bg-background shadow-sm text-primary border border-border' : 'text-muted-foreground hover:text-primary'}`}><span className="sm:hidden">Sum</span><span className="hidden sm:inline">Summer</span></button>
               </div>
             </div>
           </div>
@@ -192,7 +195,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       </div>
 
       {/* Subjects List */}
-      <div className="container mx-auto max-w-4xl px-4 py-8 flex-1">
+      <div className="container mx-auto max-w-4xl px-4 max-[390px]:px-3 py-8 flex-1">
         <div className="space-y-4">
           <AnimatePresence>
             {currentSubjects.map((sub) => (
@@ -202,12 +205,12 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-background p-6 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary/30 transition-colors group"
+                className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
                     {sub.code && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-primary/10 text-primary rounded uppercase tracking-wider shrink-0">
+                      <span className="text-[10px] max-[390px]:text-[9px] font-bold px-1.5 py-0.5 bg-primary/10 text-primary rounded uppercase tracking-wider shrink-0">
                         {sub.code}
                       </span>
                     )}
@@ -218,7 +221,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                       className="font-bold text-foreground bg-transparent border-none p-0 focus:ring-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate"
                     />
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm max-[390px]:text-xs text-muted-foreground">
                     {isEditingUnits === sub.id ? (
                       <div className="flex items-center gap-1">
                         <input
@@ -226,7 +229,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                           step="0.5"
                           value={sub.units}
                           onChange={(e) => store.updateSubject(sub.id, { units: parseFloat(e.target.value) || 0 })}
-                          className="w-16 p-1 border border-border rounded-lg text-sm bg-background font-bold"
+                          className="w-16 p-1 border border-border rounded-lg text-sm max-[390px]:text-xs bg-background font-bold"
                         />
                         <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4" /></button>
                       </div>
@@ -239,11 +242,11 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 justify-between sm:justify-end">
+                <div className="flex items-center gap-3 max-[390px]:gap-2 justify-between sm:justify-end">
                   <select
                     value={sub.grade}
                     onChange={(e) => handleGradeChange(sub.id, e.target.value as Grade)}
-                    className={`p-2 rounded-xl border-2 ${sub.grade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32`}
+                    className={`p-2 max-[390px]:p-1.5 rounded-xl border-2 ${sub.grade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32 max-[390px]:w-28 text-sm max-[390px]:text-xs`}
                   >
                     <option value="">Grade...</option>
                     <option value="A">A (4.0)</option>

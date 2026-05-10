@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { Sparkles, Upload, Edit3, Heart, MessageSquare, Disc as Discord } from 'lucide-react'
+import { Sparkles, Edit3, Heart, MessageSquare, Disc as Discord } from 'lucide-react'
 import { ProgramSelector } from '@/components/ProgramSelector'
 import { RecentActivity } from '@/components/RecentActivity'
 import { LandingFooter } from '@/components/LandingFooter'
+import { ImportFeatureButton } from '@/components/ImportFeatureButton'
 import { getAllPresets } from '@/lib/curriculums'
 
 import { getServerSession } from 'next-auth'
@@ -35,7 +36,7 @@ export default async function Home() {
   return (
     <div className="flex-1 flex flex-col items-center justify-start px-4 pt-32 pb-6 bg-background text-foreground relative overflow-hidden">
       {/* Background Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-primary/5 rounded-full blur-[120px] -z-10" />
 
       {/* Hero Content */}
       <div className="w-full max-w-2xl flex flex-col items-center text-center space-y-4">
@@ -61,10 +62,7 @@ export default async function Home() {
 
         {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-          <button className="flex items-center justify-center gap-2 h-14 bg-muted/20 border border-border rounded-xl text-sm font-semibold text-foreground hover:bg-muted/30 hover:border-primary/30 transition-all">
-            <Upload className="h-4 w-4 text-primary" />
-            Import from SIS
-          </button>
+          <ImportFeatureButton />
           <Link href="/calculator?new=true" className="flex items-center justify-center gap-2 h-14 bg-muted/20 border border-border rounded-xl text-sm font-semibold text-foreground hover:bg-muted/30 hover:border-primary/30 transition-all">
             <Edit3 className="h-4 w-4 text-primary" />
             Custom Program

@@ -33,25 +33,19 @@ export function RecentActivity({ serverRecent }: { serverRecent: any }) {
   return (
     <Link
       href={`/calculator?presetId=${recent.id}`}
-      className="w-full bg-muted/20 border border-border rounded-2xl p-5 flex items-center justify-between group hover:bg-muted/40 hover:border-primary/30 transition-all cursor-pointer shadow-sm"
+      className="w-full h-16 px-5 bg-muted/20 border border-border rounded-2xl flex items-center justify-between group hover:bg-muted/40 hover:border-primary/30 transition-all cursor-pointer shadow-sm"
     >
-      <div className="flex items-center gap-5">
-        <div className="bg-primary/10 p-3 rounded-xl">
-          <Sparkles className="h-6 w-6 text-primary" />
+      <div className="flex items-center gap-4">
+        <div className="bg-primary/10 p-2 rounded-lg">
+          <Sparkles className="h-5 w-5 text-primary" />
         </div>
         <div className="text-left">
-          <div className="flex items-center gap-2">
-            <p className="text-sm font-bold text-foreground">Continue where you left off</p>
-            <span className={`text-[9px] font-black uppercase tracking-tighter px-1.5 py-0.5 rounded-md ${recent.isServer !== false ? 'bg-green-500/10 text-green-500' : 'bg-orange-500/10 text-orange-500'}`}>
-              {recent.isServer !== false ? 'Cloud' : 'Local'}
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground font-medium mt-0.5">{recent.name || 'Untitled Journey'}</p>
+          <p className="text-sm font-bold text-foreground">Continue where you left off</p>
+          <p className="text-xs text-muted-foreground font-medium mt-0.5 truncate max-w-55">{recent.name || 'Untitled Journey'}</p>
         </div>
       </div>
-      <div className="relative flex items-center gap-2 text-primary font-bold text-sm">
-        Resume
-        <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-hover:w-full"></span>
+      <div className={`text-[9px] font-black uppercase tracking-tighter px-1.5 py-0.5 rounded-md ${recent.isServer !== false ? 'bg-green-500/10 text-green-500' : 'bg-orange-500/10 text-orange-500'}`}>
+        {recent.isServer !== false ? 'Cloud' : 'Local'}
       </div>
     </Link>
   )
