@@ -146,9 +146,9 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 value={store.programName}
                 onChange={(e) => store.updateProgramName(e.target.value)}
                 placeholder="Name your academic journey..."
-                className="w-full text-lg sm:text-2xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate text-center md:text-left"
+                className="w-full text-2xl sm:text-3xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate text-center md:text-left"
               />
-              <p className="text-[10px] sm:text-sm text-neutral-500 mt-0.5 sm:mt-1">Track your grades and calculate your QPI</p>
+              <p className="text-[12px] sm:text-sm text-neutral-500 mt-0.5 sm:mt-1">Track your grades and calculate your QPI</p>
             </div>
 
             {/* Year & Sem Selector */}
@@ -220,15 +220,15 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group"
+                className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
               >
+                {sub.code && (
+                  <span className="absolute -top-3 left-6 text-[10px] max-[390px]:text-[9px] font-bold px-2 py-0.5 bg-background text-primary uppercase tracking-wider border border-border rounded-full">
+                    {sub.code}
+                  </span>
+                )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
-                    {sub.code && (
-                      <span className="text-[10px] max-[390px]:text-[9px] font-bold px-1.5 py-0.5 bg-primary/10 text-primary rounded uppercase tracking-wider shrink-0">
-                        {sub.code}
-                      </span>
-                    )}
                     <input
                       type="text"
                       value={sub.name}
@@ -305,7 +305,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
-                {semHonors && <span className="text-[6px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
+                {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
               </div>
             </div>
 
@@ -320,7 +320,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
-                {gradHonors && <span className="text-[6px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
+                {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
               </div>
             </div>
           </div>

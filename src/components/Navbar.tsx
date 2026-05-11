@@ -5,6 +5,7 @@ import { GraduationCap, Moon, Sun, LayoutDashboard, LogOut, LogIn, User as UserI
 import { useState, useEffect } from 'react'
 import { useTheme } from 'next-themes'
 import { useSession, signIn, signOut } from 'next-auth/react'
+import { ConfirmationModal } from './ConfirmationModal'
 
 export function Navbar() {
   const { theme, setTheme } = useTheme()
@@ -12,6 +13,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isMobileView, setIsMobileView] = useState(false)
+  const [showSignOutConfirm, setShowSignOutConfirm] = useState(false)
 
   useEffect(() => setMounted(true), [])
 
@@ -31,7 +33,18 @@ export function Navbar() {
     }
   }, [isMobileView, status])
 
+  const handleSignOut = () => {
+    setShowSignOutConfirm(true)
+  }
+
+  const confirmSignOut = () => {
+    setShowSignOutConfirm(false)
+    setMobileMenuOpen(false)
+    signOut()
+  }
+
   return (
+    <>
     <nav className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-7xl">
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -64,7 +77,7 @@ export function Navbar() {
                     </Link>
                     
                     <button
-                      onClick={() => signOut()}
+                      onClick={handleSignOut}
                       className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-500 hover:bg-red-500/10 rounded-xl transition-all border border-transparent hover:border-red-500/20"
                     >
                       <LogOut className="h-4 w-4" />
@@ -99,7 +112,7 @@ export function Navbar() {
                             <LayoutDashboard className="h-4 w-4 text-primary" />
                             <span className="truncate">Dashboard</span>
                           </Link>
-                          <button onClick={() => { setMobileMenuOpen(false); signOut(); }} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-red-500 hover:bg-red-500/10 transition-colors whitespace-nowrap overflow-hidden">
+                          <button onClick={() => { setMobileMenuOpen(false); handleSignOut(); }} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-red-500 hover:bg-red-500/10 transition-colors whitespace-nowrap overflow-hidden">
                             <LogOut className="h-4 w-4" />
                             <span className="truncate">Logout</span>
                           </button>
@@ -170,5 +183,16 @@ export function Navbar() {
         </div>
       </div>
     </nav>
+    <ConfirmationModal
+        isOpen={showSignOutConfirm}
+        title="Sign Out?"
+        message="Are you sure you want to sign out? You'll need to log in again to access your progress."
+        confirmText="Sign Out"
+        cancelText="Cancel"
+        isDangerous={true}
+        onConfirm={confirmSignOut}
+        onCancel={() => setShowSignOutConfirm(false)}
+      />
+      </>
   )
 }
