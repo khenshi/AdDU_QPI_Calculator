@@ -146,7 +146,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 value={store.programName}
                 onChange={(e) => store.updateProgramName(e.target.value)}
                 placeholder="Name your academic journey..."
-                className="w-full text-2xl sm:text-3xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate text-center md:text-left"
+                className="w-full text-xl sm:text-3xl font-bold bg-transparent border-none focus:ring-0 text-foreground placeholder:text-muted-foreground/30 tracking-tight leading-tight p-0 outline-none truncate text-center md:text-left"
               />
               <p className="text-[12px] sm:text-sm text-neutral-500 mt-0.5 sm:mt-1">Track your grades and calculate your QPI</p>
             </div>

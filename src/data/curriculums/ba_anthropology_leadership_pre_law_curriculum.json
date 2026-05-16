@@ -1,0 +1,231 @@
+{
+  "programName": "BA Anthropology - Leadership/Pre-Law",
+  "yearVersion": "2020-2021",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ANTHRO 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ANTHRO 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ANTHRO 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ANTHRO 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ANTHRO 2143"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ANTHCOG 211"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ANTHCOG 221"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ANTHCOG 222"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ANTHRO 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ANTHRO 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ANTHRO 2244"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ANTHRO 3136"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ANTHCOG 311"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ANTHCOG 312"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ANTHRO 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ANTHCOG 321"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ANTHCOG 322"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ANTHRO 3239"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ANTHRO 3238"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "ANTHRO 3240"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ANTHRO 4141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ANTHRO 4242"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

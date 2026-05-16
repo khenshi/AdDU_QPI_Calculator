@@ -1,0 +1,356 @@
+{
+  "programName": "Bachelor of Science in Biology (General Biology)",
+  "yearVersion": "Curriculum Effective 2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Bio 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Bio 1131"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Bio 1132"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Bio 1133"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "CHEM 1041"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "CHEM 1042"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "MATH 1275"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Chem 1051"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Chem 1052"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "BIO 1234"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "BIO 1235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2165"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2065"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2066"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "BIO 2138"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "BIO 2139"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MATH 2176"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2240"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2241"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2242"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2243"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2246"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2247"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3144"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELEC 3150"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3136"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3145"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3148"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3149"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "BIO 3251"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "BIO 3252"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "BIO SP 3253"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "BIO SC 3265"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "BIO SC 3266"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ELEC 3250"
+    },
+    {
+      "yearLevel": 3,
+      "semester": "Summer",
+      "code": "PRAC 3356"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BIO SP 4161"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BIO SC 4163"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BIO SC 4164"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BIO SC 4167"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BIO SC 4168"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BIO SC 4266"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BIO SC 4267"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BIO SC 4268"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BIO SC 4265"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BIO SP 4262"
+    }
+  ]
+}

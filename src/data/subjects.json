@@ -4,7 +4,7 @@
     "units": 3
   },
   "ASF 1102": {
-    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE TRAINING SERVICE 1",
+    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE",
     "units": 3
   },
   "ASF 1000": {
@@ -64,7 +64,7 @@
     "units": 3
   },
   "ASF 1203": {
-    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE TRAINING SERVICE 2",
+    "name": "NATIONAL SERVICE TRAINING PROGRAM - CIVIC WELFARE",
     "units": 3
   },
   "PE 1215": {
@@ -304,11 +304,11 @@
     "units": 5
   },
   "CS 2240": {
-    "name": "APPLICATIONS DEVELOPMENT AND EMERGING TECHNOLOGIES",
+    "name": "APPLICATIONS DEVELOPMENT AND EMERGING",
     "units": 3
   },
   "IT 2241": {
-    "name": "EVENT-DRIVEN PROGRAMMING",
+    "name": "OBJECT ORIENTED PROGRAMMING",
     "units": 3
   },
   "MATH 2138": {
@@ -389,6 +389,2454 @@
   },
   "CS 4253": {
     "name": "SOCIAL ISSUES AND PROFESSIONAL PRACTICE",
+    "units": 3
+  },
+  "ANTHRO 1130": {
+    "name": "GENERAL ANTHROPOLOGY",
+    "units": 3
+  },
+  "ANTHRO 1231": {
+    "name": "PEOPLES AND CULTURES OF THE PHILIPPINES",
+    "units": 3
+  },
+  "ANTHRO 2132": {
+    "name": "SOCIAL CULTURAL ANTHROPOLOGY",
+    "units": 3
+  },
+  "ANTHCOG 211": {
+    "name": "ANTHROPOLOGY COGNATE 1",
+    "units": 3
+  },
+  "ANTHRO 2133": {
+    "name": "ANTHROPOLOGICAL THEORY 1",
+    "units": 3
+  },
+  "ANTHRO 2143": {
+    "name": "LANGUAGE ELECTIVE 1",
+    "units": 3
+  },
+  "ANTHRO 2234": {
+    "name": "ANTHROPOLOGICAL THEORY 2",
+    "units": 3
+  },
+  "ANTHRO 2235": {
+    "name": "ANTHROPOLOGICAL LINGUISTICS",
+    "units": 3
+  },
+  "ANTHRO 2244": {
+    "name": "LANGUAGE ELECTIVE 2",
+    "units": 3
+  },
+  "ANTHCOG 221": {
+    "name": "ANTHROPOLOGY COGNATE 2",
+    "units": 3
+  },
+  "ANTHCOG 222": {
+    "name": "ANTHROPOLOGY COGNATE 3",
+    "units": 3
+  },
+  "ANTHCOG 311": {
+    "name": "ANTHROPOLOGY COGNATE 4",
+    "units": 3
+  },
+  "ANTHCOG 312": {
+    "name": "ANTHROPOLOGY COGNATE 5",
+    "units": 3
+  },
+  "ANTHRO 3136": {
+    "name": "RESEARCH METHODS IN ANTHROPOLOGY",
+    "units": 3
+  },
+  "ANTHRO 3137": {
+    "name": "RESEARCH METHODS ELECTIVE 1 ETHNOGRAPHIC",
+    "units": 3
+  },
+  "ANTHRO 3239": {
+    "name": "APPLIED ANTHROPOLOGY",
+    "units": 3
+  },
+  "ANTHCOG 321": {
+    "name": "ANTHROPOLOGY COGNATE 6",
+    "units": 3
+  },
+  "ANTHCOG 322": {
+    "name": "ANTHROPOLOGY COGNATE 7",
+    "units": 3
+  },
+  "ANTHRO 3238": {
+    "name": "RESEARCH METHODS ELECTIVE 2 QUANTITATIVE",
+    "units": 3
+  },
+  "ANTHRO 3240": {
+    "name": "FREE ELECTIVE FIELD SCHOOL IN SOCIAL",
+    "units": 6
+  },
+  "ANTHRO 4141": {
+    "name": "RESEARCH METHODS ELECTIVE 3 SUPERVISED",
+    "units": 6
+  },
+  "ANTHRO 4242": {
+    "name": "DIRECTED RESEARCH THESIS",
+    "units": 3
+  },
+  "DS 1130": {
+    "name": "INTRODUCTION TO SOCIOLOGY ANTHROPOLOGY",
+    "units": 3
+  },
+  "DS 1231": {
+    "name": "INTRODUCTION TO DEVELOPMENT STUDIES",
+    "units": 3
+  },
+  "DS 1232": {
+    "name": "THEORIES OF DEVELOPMENT",
+    "units": 3
+  },
+  "DS 2133": {
+    "name": "PHILOSOPHY OF DEVELOPMENT",
+    "units": 3
+  },
+  "DS 2134": {
+    "name": "DEVELOPMENT ECONOMICS",
+    "units": 3
+  },
+  "DS 2135": {
+    "name": "MUSLIMS AND THEIR RELATIONS IN THE PHILIPPINES",
+    "units": 3
+  },
+  "DS 2136": {
+    "name": "SOCIAL PSYCHOLOGY",
+    "units": 3
+  },
+  "DS 2137": {
+    "name": "RELIGION SOCIETY AND DEVELOPMENT",
+    "units": 3
+  },
+  "DS 2238": {
+    "name": "SOCIOLOGY OF DEVELOPMENT",
+    "units": 3
+  },
+  "DS 2239": {
+    "name": "MINDANAO PEOPLES AND CULTURE",
+    "units": 3
+  },
+  "DS 2240": {
+    "name": "POLITICAL ECONOMY",
+    "units": 3
+  },
+  "DS 2241": {
+    "name": "DEVELOPMENT RESEARCH 1 QUANTITATIVE RESEARCH",
+    "units": 5
+  },
+  "DS 2242": {
+    "name": "GENDER PEACE AND DEVELOPMENT",
+    "units": 3
+  },
+  "DS 3143": {
+    "name": "PHILIPPINE PUBLIC ADMINISTRATION",
+    "units": 3
+  },
+  "DS 3144": {
+    "name": "RURAL URBAN SOCIOLOGY",
+    "units": 3
+  },
+  "DS 3145": {
+    "name": "POPULATION AND DEVELOPMENT",
+    "units": 3
+  },
+  "DS 3146": {
+    "name": "DEVELOPMENT RESEARCH 2 QUALITATIVE RESEARCH",
+    "units": 5
+  },
+  "DS 3247": {
+    "name": "DEVELOPMENT ADMINISTRATION",
+    "units": 3
+  },
+  "DS 3248": {
+    "name": "COMMUNITY DEVELOPMENT",
+    "units": 3
+  },
+  "DS 3249": {
+    "name": "INTRODUCTION TO INTERNATIONAL RELATIONS",
+    "units": 3
+  },
+  "DS 3250": {
+    "name": "THESIS WRITING 1",
+    "units": 3
+  },
+  "DS 3251": {
+    "name": "ENVIRONMENTAL SOCIOLOGY",
+    "units": 3
+  },
+  "DS 4152": {
+    "name": "SEMINAR IN MINDANAO DEVELOPMENT",
+    "units": 3
+  },
+  "DS 4153": {
+    "name": "INTERNATIONAL DEVELOPMENT",
+    "units": 3
+  },
+  "DS 4154": {
+    "name": "SECURITY AND PEACE",
+    "units": 3
+  },
+  "DS 4155": {
+    "name": "THESIS WRITING 2",
+    "units": 3
+  },
+  "DS 4256": {
+    "name": "NATURAL RESOURCE MANAGEMENT AND GOVERNANCE",
+    "units": 3
+  },
+  "DS 4257": {
+    "name": "DEVELOPMENT COMMUNICATION WITH FS",
+    "units": 3
+  },
+  "DS 4258": {
+    "name": "PROGRAM DEVELOPMENT AND MANAGEMENT WITH FS",
+    "units": 3
+  },
+  "DS 4259": {
+    "name": "ASIAN POST COLONIAL DEVELOPMENT STUDIES",
+    "units": 3
+  },
+  "ELS 1130": {
+    "name": "HISTORY OF THE ENGLISH LANGUAGE",
+    "units": 3
+  },
+  "ELS 1231": {
+    "name": "INTRODUCTION TO THE ENGLISH LANGUAGE SYSTEM",
+    "units": 3
+  },
+  "ELS 1232": {
+    "name": "THEORIES OF LANGUAGE & LANGUAGE ACQUISITION",
+    "units": 3
+  },
+  "FL 1232": {
+    "name": "FOREIGN LANGUAGE 1",
+    "units": 3
+  },
+  "ELS 2133": {
+    "name": "ENGLISH PHONOLOGY AND MORPHOLOGY",
+    "units": 3
+  },
+  "ELS 2134": {
+    "name": "ENGLISH SYNTAX",
+    "units": 3
+  },
+  "ELS 2135": {
+    "name": "SEMANTICS OF ENGLISH",
+    "units": 3
+  },
+  "ELS 2136": {
+    "name": "ENGLISH DISCOURSE",
+    "units": 3
+  },
+  "ELS 2137": {
+    "name": "INTRODUCTION TO PRAGMATICS",
+    "units": 3
+  },
+  "ELS 2238": {
+    "name": "STYLISTICS",
+    "units": 3
+  },
+  "ELS 2239": {
+    "name": "INTRODUCTION TO LANGUAGE,SOCIETY &CULTURE",
+    "units": 3
+  },
+  "ELS 2240": {
+    "name": "LANGUAGE OF LITERARY TEXTS",
+    "units": 3
+  },
+  "FL 1333": {
+    "name": "FOREIGN LANGUAGE 2",
+    "units": 3
+  },
+  "LIT 2241": {
+    "name": "LITERATURES OF THE AMERICAS",
+    "units": 3
+  },
+  "ELS 4255": {
+    "name": "TRANSLATION STUDIES",
+    "units": 3
+  },
+  "ELS 3142": {
+    "name": "TECHNICAL WRITING IN THE PROFESSIONS",
+    "units": 3
+  },
+  "ELS 3143": {
+    "name": "LANGUAGE OF NON-LITERARY TEXTS",
+    "units": 3
+  },
+  "ELS 3144": {
+    "name": "FOUNDATIONS OF ENGLISH LANGUAGE TEACHING AND LEARNING",
+    "units": 3
+  },
+  "ELS 3145": {
+    "name": "COMPUTER MEDIATED COMMUNICATION",
+    "units": 3
+  },
+  "LIT 3146": {
+    "name": "LITERATURES OF ASIA",
+    "units": 3
+  },
+  "FL 3160": {
+    "name": "FOREIGN LANGUAGE 3",
+    "units": 3
+  },
+  "ELS 3247": {
+    "name": "INSTRUCTIONAL MATERIALS DEVELOPMENT AND EVALUATION",
+    "units": 3
+  },
+  "LIT ELEC 3248": {
+    "name": "LITERATURE ELECTIVE",
+    "units": 3
+  },
+  "FL 3161": {
+    "name": "FOREIGN LANGUAGE 4",
+    "units": 3
+  },
+  "ELS 3249": {
+    "name": "LANGUAGE RESEARCH 1: METHODOLOGY",
+    "units": 3
+  },
+  "ELS 4256": {
+    "name": "LANGUAGE AND MEDIA",
+    "units": 3
+  },
+  "ELS 4150": {
+    "name": "LANGUAGE OF LAW",
+    "units": 3
+  },
+  "ELS 4151": {
+    "name": "INTERCULTURAL COMMUNICATION",
+    "units": 3
+  },
+  "ELS 4152": {
+    "name": "MULTIMODAL COMMUNICATION",
+    "units": 3
+  },
+  "ELS 4153": {
+    "name": "LANGUAGE RESEARCH 2: THESIS",
+    "units": 3
+  },
+  "ELS 4254": {
+    "name": "SPECIAL TOPICS IN ENGLISH LANGUAGE STUDIES",
+    "units": 3
+  },
+  "ELS 4257": {
+    "name": "PRACTICUM FOR ABEL",
+    "units": 3
+  },
+  "LIT 1230": {
+    "name": "INTRODUCTION TO LITERARY THEORY",
+    "units": 3
+  },
+  "LANG ELEC": {
+    "name": "LANGUAGE ELECTIVE",
+    "units": 3
+  },
+  "IDS 2136": {
+    "name": "ASIAN DRAMA, ART AND FILM",
+    "units": 3
+  },
+  "IDS 2137": {
+    "name": "GREAT BOOKS 1",
+    "units": 3
+  },
+  "IDS 1334": {
+    "name": "MINDANAO CULTURE AND HISTORY",
+    "units": 3
+  },
+  "IDS 2243": {
+    "name": "GREAT BOOKS 2",
+    "units": 3
+  },
+  "LIT 2239": {
+    "name": "PHILIPPINE LIT: THE REGION & THE NATION",
+    "units": 3
+  },
+  "LIT 2242": {
+    "name": "LITERARY AND CULTURAL STUDIES",
+    "units": 3
+  },
+  "LIT 2244": {
+    "name": "CREATIVE WRITING",
+    "units": 3
+  },
+  "IDS 2345": {
+    "name": "IDS PRACTUM",
+    "units": 3
+  },
+  "IDS 3146": {
+    "name": "WESTERN DRAMA, ART AND FILM",
+    "units": 3
+  },
+  "IDS 3147": {
+    "name": "PHILOSOPHY AND SOCIAL MEDIA",
+    "units": 3
+  },
+  "IDS 3148": {
+    "name": "IDS THESIS 1",
+    "units": 3
+  },
+  "IDS 3249": {
+    "name": "IDS THESIS 2",
+    "units": 3
+  },
+  "IDS 3250": {
+    "name": "TECHNICAL AND VISUAL COMMUNICATION",
+    "units": 3
+  },
+  "IDS 3252": {
+    "name": "PROJECT MANAGEMENT",
+    "units": 3
+  },
+  "COMM 2130": {
+    "name": "INTRODUCTION TO COMMUNICATION MEDIA",
+    "units": 3
+  },
+  "ACC 3260": {
+    "name": "ACCOUNTING FOR NON-ACCOUNTANTS",
+    "units": 3
+  },
+  "COMM 2235": {
+    "name": "JOURNALISM PRINCIPLES AND PRACTICES",
+    "units": 3
+  },
+  "COMM 3141": {
+    "name": "INTEGRATED MARKETING COMMUNICATION",
+    "units": 3
+  },
+  "COMM 3142": {
+    "name": "NONLINEAR VIDEO EDITING",
+    "units": 3
+  },
+  "MGT 2132": {
+    "name": "MANAGEMENT INFORMATION SYSTEM",
+    "units": 3
+  },
+  "MKTG 2131": {
+    "name": "MARKETING MANAGEMENT",
+    "units": 3
+  },
+  "BUS ELEC 2153": {
+    "name": "BUSINESS ELECTIVE",
+    "units": 3
+  },
+  "COMM 2234": {
+    "name": "RISK, DISASTER, AND HUMANITARIAN COMMUNICATION",
+    "units": 3
+  },
+  "IS 3149": {
+    "name": "TECHNOPRENEURSHIP 1",
+    "units": 3
+  },
+  "COMM ELEC": {
+    "name": "COMMUNICATION ELECTIVE",
+    "units": 3
+  },
+  "PHILO 2244": {
+    "name": "HISTORY OF WESTERN PHILOSOPHY 2",
+    "units": 3
+  },
+  "PHILO 2136": {
+    "name": "PHILOSOPHY OF LANGUAGE",
+    "units": 3
+  },
+  "PHILO 3152": {
+    "name": "POSTMODERNISM",
+    "units": 3
+  },
+  "PHILO 2242": {
+    "name": "SOCIAL PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 2247": {
+    "name": "METAPHYSICS",
+    "units": 3
+  },
+  "PHILO ELEC": {
+    "name": "PHILOSOPHY ELECTIVE",
+    "units": 3
+  },
+  "COMM 2237": {
+    "name": "JOURNALISM PRINCIPLES AND PRACTICES",
+    "units": 3
+  },
+  "IM 2131": {
+    "name": "INTRODUCTION TO MULTIMEDIA SYSTEMS",
+    "units": 3
+  },
+  "IT 3257": {
+    "name": "INTRODUCTION TO WEB DEVELOPMENT",
+    "units": 3
+  },
+  "IT 3258": {
+    "name": "IT ELECTIVE 4",
+    "units": 3
+  },
+  "IT 3259": {
+    "name": "IT ELECTIVE 5",
+    "units": 3
+  },
+  "IS 1130": {
+    "name": "INTRODUCTION TO INTERNATIONAL STUDIES",
+    "units": 3
+  },
+  "IS 1231": {
+    "name": "GLOBAL HISTORY",
+    "units": 3
+  },
+  "IS 1232": {
+    "name": "FUNDAMENTALS OF INFORMATION SYSTEMS",
+    "units": 3
+  },
+  "IS 2133": {
+    "name": "PHILIPPINE FOREIGN RELATIONS",
+    "units": 3
+  },
+  "IS 2134": {
+    "name": "PUBLIC INTERNATIONAL LAW",
+    "units": 3
+  },
+  "IS 2135": {
+    "name": "INTERNATIONAL ECONOMICS",
+    "units": 3
+  },
+  "AMS 2136": {
+    "name": "AMERICAN HISTORY 1",
+    "units": 3
+  },
+  "AMS 2137": {
+    "name": "ARTS AND LITERATURE OF THE UNITED STATES",
+    "units": 3
+  },
+  "IS 2238": {
+    "name": "INTERNATIONAL PEACE & SECURITY",
+    "units": 3
+  },
+  "IS 2239": {
+    "name": "THEORIES OF INTERNATIONAL RELATIONS 1",
+    "units": 3
+  },
+  "IS 2240": {
+    "name": "FINANCIAL MANAGEMENT FOR IS",
+    "units": 3
+  },
+  "AMS 2241": {
+    "name": "AMERICAN HISTORY 2",
+    "units": 3
+  },
+  "AMS 2242": {
+    "name": "AMS FOREIGN LANGUAGE 1 (SPANISH)",
+    "units": 3
+  },
+  "AMS 3143": {
+    "name": "US GOVERNMENT & POLITICS",
+    "units": 3
+  },
+  "AMS 3144": {
+    "name": "AMS FOREIGN LANGUAGE 2 (SPANISH)",
+    "units": 3
+  },
+  "AMS 3145": {
+    "name": "RELIGION IN THE UNITED STATES",
+    "units": 3
+  },
+  "IS 3146": {
+    "name": "QUANTITATIVE METHODS",
+    "units": 3
+  },
+  "IS 3147": {
+    "name": "SOFTWARE ENGINEERING FOR IS",
+    "units": 3
+  },
+  "AMS 3248": {
+    "name": "US FOREIGN POLICY",
+    "units": 3
+  },
+  "AMS 3249": {
+    "name": "AMS FOREIGN LANGUAGE 3 (SPANISH)",
+    "units": 3
+  },
+  "AMS 3250": {
+    "name": "RESEARCH 1 (DIRECTED READINGS)",
+    "units": 3
+  },
+  "AMS 3251": {
+    "name": "IDENTITY POLITICS IN THE UNITED STATES",
+    "units": 3
+  },
+  "IS 3252": {
+    "name": "CAPSTONE PROJECT 1",
+    "units": 3
+  },
+  "AMS 3353": {
+    "name": "AMS PRACTICUM",
+    "units": 3
+  },
+  "AMS 4151": {
+    "name": "GLOBAL TERRORISM & THE US",
+    "units": 3
+  },
+  "AMS 4152": {
+    "name": "AMS FOREIGN LANGUAGE 4 (SPANISH)",
+    "units": 3
+  },
+  "AMS 4153": {
+    "name": "RESEARCH 2 (RESEARCH METHODS)",
+    "units": 3
+  },
+  "IS 4154": {
+    "name": "CAPSTONE PROJECT 2",
+    "units": 3
+  },
+  "AMS 4255": {
+    "name": "GLOBAL IMPACT OF THE UNITED STATES",
+    "units": 3
+  },
+  "AMS 4256": {
+    "name": "RESEARCH 3 (THESIS PAPER)",
+    "units": 3
+  },
+  "IS 4257": {
+    "name": "DIPLOMATIC PRACTICE AND PROTOCOLS",
+    "units": 3
+  },
+  "AS 2136": {
+    "name": "ASIAN REGIONAL STUDIES 1 (SOUTHEAST ASIA)",
+    "units": 3
+  },
+  "AS 2137": {
+    "name": "ARTS AND LITERATURE OF ASIA",
+    "units": 3
+  },
+  "AS 2241": {
+    "name": "ASIAN REGIONAL STUDIES 2 (NORTHEAST ASIA)",
+    "units": 3
+  },
+  "AS 2242": {
+    "name": "AS FOREIGN LANGUAGE 1",
+    "units": 3
+  },
+  "AS 3143": {
+    "name": "ASIAN REGIONAL STUDIES 3 (SOUTH ASIA)",
+    "units": 3
+  },
+  "AS 3144": {
+    "name": "AS FOREIGN LANGUAGE 2",
+    "units": 3
+  },
+  "AS 3145": {
+    "name": "NATION, RELIGION, & IDENTITIES IN ASIA",
+    "units": 3
+  },
+  "AS 3248": {
+    "name": "ASIAN REGIONAL STUDIES 4 (MIDDLE EAST)",
+    "units": 3
+  },
+  "AS 3249": {
+    "name": "AS FOREIGN LANGUAGE 3",
+    "units": 3
+  },
+  "AS 3250": {
+    "name": "RESEARCH 1 (DIRECTED READINGS)",
+    "units": 3
+  },
+  "AS 3251": {
+    "name": "GLOBAL CITIES IN ASIA",
+    "units": 3
+  },
+  "AS 3353": {
+    "name": "AS PRACTICUM",
+    "units": 3
+  },
+  "AS 4151": {
+    "name": "ASIAN REGIONAL STUDIES 5 (CENTRAL ASIA)",
+    "units": 3
+  },
+  "AS 4152": {
+    "name": "AS FOREIGN LANGUAGE 4",
+    "units": 3
+  },
+  "AS 4153": {
+    "name": "RESEARCH 2 (RESEARCH METHODS)",
+    "units": 3
+  },
+  "AS 4256": {
+    "name": "RESEARCH 3 (THESIS PAPER)",
+    "units": 3
+  },
+  "AS 4255": {
+    "name": "ASIAN ECONOMIES",
+    "units": 3
+  },
+  "AIS 1130": {
+    "name": "ARABIC 1 (ELEMENTARY ARABIC 1)",
+    "units": 3
+  },
+  "AIS 1231": {
+    "name": "ARABIC 2 (ELEMENTARY ARABIC 2)",
+    "units": 3
+  },
+  "RS 1200": {
+    "name": "FUNDAMENTALS OF ISLAM",
+    "units": 3
+  },
+  "AIS 1332": {
+    "name": "INTRODUCTION TO ISLAMIC HISTORY",
+    "units": 3
+  },
+  "AIS 2133": {
+    "name": "ARABIC 3 (INTERMEDIATE ARABIC 1)",
+    "units": 3
+  },
+  "AIS 2134": {
+    "name": "SCIENCES OF THE QUR'AN ('ULUM AL-QUR'AN)",
+    "units": 3
+  },
+  "AIS 2135": {
+    "name": "LIFE HISTORY OF PROPHET MUHAMMAD",
+    "units": 3
+  },
+  "AIS 2136": {
+    "name": "HADITH 1 ('ILM AL-RIJAL)",
+    "units": 3
+  },
+  "Educ 1130": {
+    "name": "THE CHILD AND ADOLESCENT LEARNERS AND LEARNING",
+    "units": 3
+  },
+  "RS 2100": {
+    "name": "ISLAMIC ETHICS",
+    "units": 3
+  },
+  "AIS 2238": {
+    "name": "ARABIC 4 (INTERMEDIATE ARABIC 2)",
+    "units": 3
+  },
+  "AIS 2237": {
+    "name": "EXEGESIS OF THE QUR'AN (TAFSIR)",
+    "units": 3
+  },
+  "AIS 2239": {
+    "name": "HADITH 2 ('ILM AL-DIRAYAT)",
+    "units": 3
+  },
+  "AIS 2240": {
+    "name": "CALIPHATES (ORTHODOX TO OTTOMAN EMPIRE)",
+    "units": 3
+  },
+  "EDUC 1231": {
+    "name": "THE TEACHING PROFESSION",
+    "units": 3
+  },
+  "AIS 2241": {
+    "name": "ISLAMIC ECONOMICS",
+    "units": 3
+  },
+  "AIS 2242": {
+    "name": "LOGIC (MANTIQ)",
+    "units": 3
+  },
+  "AIS 2243": {
+    "name": "INTRODUCTION TO INTER-FAITH DIALOGUE",
+    "units": 3
+  },
+  "AIS 3144": {
+    "name": "SHARIAH 1 (JURISPRUDENCE AND ITS PRINCIPLES)",
+    "units": 3
+  },
+  "AIS 3146": {
+    "name": "ISLAMIC EPISTEMOLOGY",
+    "units": 3
+  },
+  "AIS 3148": {
+    "name": "TRAINING AND EDUCATION IN ISLAM",
+    "units": 3
+  },
+  "AIS 3149": {
+    "name": "ARABIC 5 (ADVANCE ARABIC 1)",
+    "units": 3
+  },
+  "AIS 3150": {
+    "name": "ISLAMIC PHILOSOPHY",
+    "units": 3
+  },
+  "AIS 3145": {
+    "name": "ISLAMIC POLITICAL THOUGHT",
+    "units": 3
+  },
+  "AIS 3147": {
+    "name": "RESEARCH METHODS IN ISLAMIC STUDIES",
+    "units": 3
+  },
+  "EDUC 2133": {
+    "name": "FOUNDATION OF SPECIAL AND INCLUSIVE EDUCATION",
+    "units": 3
+  },
+  "EDUC 2234": {
+    "name": "FACILITATING LEARNER-CENTERED TEACHING",
+    "units": 3
+  },
+  "AIS 3251": {
+    "name": "SHARIAH 2 (PERSONS AND FAMILY RELATIONS)",
+    "units": 3
+  },
+  "AIS 3252": {
+    "name": "ARABIC 6 (ADVANCED ARABIC 2)",
+    "units": 3
+  },
+  "AIS 3253": {
+    "name": "THESIS WRITING 1",
+    "units": 3
+  },
+  "AIS 3254": {
+    "name": "MUSLIMS IN THE PHILIPPINES",
+    "units": 3
+  },
+  "AIS 3255": {
+    "name": "SHARIAH 3 (INHERITANCE LAW)",
+    "units": 3
+  },
+  "AIS 4156": {
+    "name": "THESIS WRITING 2",
+    "units": 3
+  },
+  "AIS 4157": {
+    "name": "ISLAMIC FINANCE AND BANKING",
+    "units": 3
+  },
+  "AIS 4158": {
+    "name": "ARABIC 7 (ORAL COMMUNICATION IN ARABIC)",
+    "units": 3
+  },
+  "AIS 4159": {
+    "name": "SHARIAH 4 (SHARIAH COURT PROCEDURE)",
+    "units": 3
+  },
+  "AIS 4160": {
+    "name": "PHILOSOPHY OF ETHICS",
+    "units": 3
+  },
+  "EDUC 3137": {
+    "name": "ASSESSMENT IN LEARNING 1",
+    "units": 3
+  },
+  "AIS 4261": {
+    "name": "OJT/PRACTICUM (300HRS)",
+    "units": 3
+  },
+  "EDUC 2235": {
+    "name": "THE TEACHER AND THE SCHOOL CURRICULUM",
+    "units": 3
+  },
+  "EDUC 2236": {
+    "name": "TECHNOLOGY FOR TEACHING 1",
+    "units": 3
+  },
+  "EDUC 3240": {
+    "name": "ASSESSMENT IN LEARNING 2",
+    "units": 3
+  },
+  "Philo 1130": {
+    "name": "LOGIC",
+    "units": 3
+  },
+  "PHILO 1231": {
+    "name": "INTRODUCTION TO PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 1334": {
+    "name": "PHILOSOPHICAL ANTHROPOLOGY",
+    "units": 3
+  },
+  "PHILO 1335": {
+    "name": "DISCIPLINAL/ALLIED ELECTIVE 1",
+    "units": 3
+  },
+  "PHILO 2137": {
+    "name": "HISTORY OF WESTERN PHILOSOPHY 1",
+    "units": 3
+  },
+  "PHILO 2138": {
+    "name": "HISTORY OF CHINESE PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 2139": {
+    "name": "HISTORY OF INDIAN PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 2140": {
+    "name": "AESTHETICS",
+    "units": 3
+  },
+  "PHILO 2141": {
+    "name": "PHILOSOPHY OF RELIGION",
+    "units": 3
+  },
+  "PHILO 2243": {
+    "name": "EPISTEMOLOGY",
+    "units": 3
+  },
+  "PHILO 2245": {
+    "name": "MODERN ASIAN THOUGHTS",
+    "units": 3
+  },
+  "PHILO 2246": {
+    "name": "SEMINAR ON FILIPINO PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 2248": {
+    "name": "DISCIPLINAL/ALLIED ELECTIVE 2",
+    "units": 3
+  },
+  "PHILO 2349": {
+    "name": "SPECIAL QUESTIONS IN PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 2350": {
+    "name": "PHILO THESIS",
+    "units": 3
+  },
+  "PHILO 3151": {
+    "name": "SEMINAR ON CONTEMPORARY PHILOSOPHY",
+    "units": 3
+  },
+  "PHILO 3153": {
+    "name": "PHILOSOPHY OF SCIENCE AND TECHNOLOGY",
+    "units": 3
+  },
+  "PHILO 3154": {
+    "name": "COMPARATIVE PHILOSOPHY (EAST-WEST)",
+    "units": 3
+  },
+  "PHILO 3155": {
+    "name": "DISCIPLINAL/ALLIED ELECTIVE 3",
+    "units": 3
+  },
+  "FREE ELEC": {
+    "name": "READINGS IN SOCIOLOGY 2",
+    "units": 3
+  },
+  "PHILO 3257": {
+    "name": "SPECIAL QUESTIONS IN ETHICS",
+    "units": 3
+  },
+  "PHILO 3258": {
+    "name": "SEMINAR ON PLATO/ARISTOTLE",
+    "units": 3
+  },
+  "PS 1130": {
+    "name": "INTRODUCTION TO POLITICAL SCIENCE",
+    "units": 3
+  },
+  "PS 1231": {
+    "name": "FUNDAMENTALS OF POLITICAL THEORY",
+    "units": 3
+  },
+  "PS 1232": {
+    "name": "PHILIPPINE GOVERNMENT AND CONSTITUTION",
+    "units": 3
+  },
+  "PS 2133": {
+    "name": "POLITICAL ANALYSIS",
+    "units": 3
+  },
+  "PS 2134": {
+    "name": "ANCIENT AND MEDIEVAL POLITICAL THOUGHT",
+    "units": 3
+  },
+  "PS 2135": {
+    "name": "INTERNATIONAL RELATIONS",
+    "units": 3
+  },
+  "PS 2136": {
+    "name": "COMPARATIVE GOVERNMENT AND POLITICS",
+    "units": 3
+  },
+  "PS 2137": {
+    "name": "INTRODUCTION TO PUBLIC ADMINISTRATION",
+    "units": 3
+  },
+  "PS 2238": {
+    "name": "MODERN POLITICAL THOUGHT",
+    "units": 3
+  },
+  "PS 2239": {
+    "name": "WORLD POLITICS",
+    "units": 3
+  },
+  "PS 2240": {
+    "name": "POLITICS AND GOVERNANCE IN SOUTHEAST ASIA",
+    "units": 3
+  },
+  "PS 2241": {
+    "name": "QUANTITATIVE RESEARCH METHODS IN POLSCI",
+    "units": 3
+  },
+  "PS 2242": {
+    "name": "GEOPOLITICS",
+    "units": 3
+  },
+  "PS 3143": {
+    "name": "CONTEMPORARY POLITICAL THOUGHT",
+    "units": 3
+  },
+  "PS 3144": {
+    "name": "QUALITATIVE RESEARCH METHODS IN POLSCI",
+    "units": 3
+  },
+  "PS 3145": {
+    "name": "POLITICS AND GOVERNANCE IN EAST ASIA",
+    "units": 3
+  },
+  "PS 3146": {
+    "name": "INTERNATIONAL ORGANIZATIONS",
+    "units": 3
+  },
+  "PS 3147": {
+    "name": "PUBLIC INTERNATIONAL LAW",
+    "units": 3
+  },
+  "PS 3248": {
+    "name": "THESIS 1",
+    "units": 3
+  },
+  "PS 3249": {
+    "name": "POLITICAL ECONOMY",
+    "units": 3
+  },
+  "PS 3250": {
+    "name": "GOVERNMENT AND POLITICS IN THE WEST",
+    "units": 3
+  },
+  "PS 3251": {
+    "name": "HUMAN RIGHTS",
+    "units": 3
+  },
+  "PS 3252": {
+    "name": "SPECIAL TOPICS IN POLITICAL SCIENCE 1",
+    "units": 3
+  },
+  "PS 3353": {
+    "name": "PRACTICUM",
+    "units": 3
+  },
+  "PS 4154": {
+    "name": "THESIS 2",
+    "units": 3
+  },
+  "PS 4155": {
+    "name": "SPECIAL TOPICS IN POLITICAL SCIENCE 2",
+    "units": 3
+  },
+  "PS 4156": {
+    "name": "SEMINAR IN MINDANAO POLITICS",
+    "units": 3
+  },
+  "PS 4157": {
+    "name": "PHILIPPINE FOREIGN RELATIONS",
+    "units": 3
+  },
+  "PS 4258": {
+    "name": "DIPLOMACY",
+    "units": 3
+  },
+  "PS 4259": {
+    "name": "LEGISLATION AND POLICY ANALYSIS",
+    "units": 3
+  },
+  "PS 4260": {
+    "name": "ADMINISTRATIVE LAW",
+    "units": 3
+  },
+  "PSY 1130": {
+    "name": "INTRODUCTION TO PSYCHOLOGY AND LEARNING",
+    "units": 3
+  },
+  "PSY 1231": {
+    "name": "PSYCHOLOGICAL STATISTICS",
+    "units": 5
+  },
+  "PSY 1332": {
+    "name": "DEVELOPMENTAL PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 1333": {
+    "name": "PHYSIOLOGICAL PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 2134": {
+    "name": "THEORIES OF PERSONALITY",
+    "units": 3
+  },
+  "PSY 2135": {
+    "name": "FILIPINO PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 2136": {
+    "name": "EXPERIMENTAL PSYCHOLOGY",
+    "units": 5
+  },
+  "PSY 2137": {
+    "name": "ELECTIVE 1-DISASTER AND MENTAL HEALTH",
+    "units": 3
+  },
+  "PSY 2238": {
+    "name": "SOCIAL PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 2239": {
+    "name": "COGNITIVE PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 2240": {
+    "name": "ABNORMAL PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 2241": {
+    "name": "PSYCHOLOGICAL ASSESSMENT",
+    "units": 5
+  },
+  "PSY 3143": {
+    "name": "INDUSTRIAL ORGANIZATIONAL PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 3144": {
+    "name": "RESEARCH IN PSYCHOLOGY 1",
+    "units": 3
+  },
+  "PSY 3145": {
+    "name": "ELECTIVE 2- SENIORS' IN-SERVICE TRAINING",
+    "units": 3
+  },
+  "PSY 2342": {
+    "name": "FIELD METHODS IN PSYCHOLOGY",
+    "units": 3
+  },
+  "PSY 3246": {
+    "name": "RESEARCH IN PSYCHOLOGY 2",
+    "units": 3
+  },
+  "PSY 3247": {
+    "name": "ELECTIVE 3-PRACTICUM IN PSYCHOLOGY",
+    "units": 3
+  },
+  "SOCIO 1230": {
+    "name": "GENERAL SOCIOLOGY",
+    "units": 3
+  },
+  "SOCIO ELEC": {
+    "name": "SOCIOLOGY OF ORGANIZATION",
+    "units": 3
+  },
+  "SOCIO 2133": {
+    "name": "SOCIOLOGICAL THEORIES 1",
+    "units": 3
+  },
+  "SOCIO 2134": {
+    "name": "SOCIAL STATISTICS WITH LABORATORY",
+    "units": 5
+  },
+  "SOCIO 2135": {
+    "name": "SOCIAL RESEARCH METHODS 1",
+    "units": 3
+  },
+  "SOCIO 2239": {
+    "name": "SOCIOLOGICAL THEORIES 2",
+    "units": 3
+  },
+  "SOCIO 2240": {
+    "name": "SOCIAL RESEARCH METHODS 2 WITH LABORATORY",
+    "units": 5
+  },
+  "GE 3129": {
+    "name": "ELECTIVE 2",
+    "units": 3
+  },
+  "SOCIO 2345": {
+    "name": "PHILIPPINE CONTEMPORARY SOCIAL SYSTEM",
+    "units": 3
+  },
+  "SOCIO 3147": {
+    "name": "DIRECTED RESEARCH (THESIS 1)",
+    "units": 3
+  },
+  "SOCIO 3251": {
+    "name": "DIRECTED RESEARCH (THESIS 2)",
+    "units": 3
+  },
+  "Bio 1130": {
+    "name": "General Botany Lec",
+    "units": 3
+  },
+  "Bio 1131": {
+    "name": "General Botany Lab",
+    "units": 2
+  },
+  "Bio 1132": {
+    "name": "General Zoology Lec",
+    "units": 3
+  },
+  "Bio 1133": {
+    "name": "General Zoology Lab",
+    "units": 2
+  },
+  "CHEM 1041": {
+    "name": "CHEMICAL BIOLOGY I LEC (ANALYTICAL METHODS FOR BIOLOGY LEC)",
+    "units": 3
+  },
+  "CHEM 1042": {
+    "name": "CHEMICAL BIOLOGY I LAB (ANALYTICAL METHODS FOR BIOLOGY LAB)",
+    "units": 2
+  },
+  "MATH 1275": {
+    "name": "MATH ANALYSIS WITH ALGEBRA",
+    "units": 3
+  },
+  "Chem 1051": {
+    "name": "Chemical Biology II Lec (Organic Molecules lecture)",
+    "units": 3
+  },
+  "Chem 1052": {
+    "name": "Chemical Biology II Lab (Organic Molecules laboratory)",
+    "units": 1
+  },
+  "BIO 1234": {
+    "name": "SYSTEMATICS LEC",
+    "units": 3
+  },
+  "BIO 1235": {
+    "name": "SYSTEMATICS LAB",
+    "units": 2
+  },
+  "ENGL 2165": {
+    "name": "TECHNICAL WRITING",
+    "units": 3
+  },
+  "CHEM 2065": {
+    "name": "CHEMICAL BIOLOGY III LEC",
+    "units": 3
+  },
+  "CHEM 2066": {
+    "name": "CHEMICAL BIOLOGY III LAB",
+    "units": 2
+  },
+  "BIO 2138": {
+    "name": "EVOLUTIONARY BIOLOGY LEC",
+    "units": 3
+  },
+  "BIO 2139": {
+    "name": "EVOLUTIONARY BIOLOGY LAB",
+    "units": 2
+  },
+  "MATH 2176": {
+    "name": "STATISTICAL BIOLOGY",
+    "units": 3
+  },
+  "BIO 2240": {
+    "name": "GENERAL ECOLOGY LEC",
+    "units": 3
+  },
+  "BIO 2241": {
+    "name": "GENERAL ECOLOGY LAB",
+    "units": 2
+  },
+  "BIO 2242": {
+    "name": "GENETICS LEC",
+    "units": 3
+  },
+  "BIO 2243": {
+    "name": "GENETICS LAB",
+    "units": 2
+  },
+  "BIO 2246": {
+    "name": "MICROBIOLOGY LEC",
+    "units": 3
+  },
+  "BIO 2247": {
+    "name": "MICROBIOLOGY LAB",
+    "units": 2
+  },
+  "BIO 3144": {
+    "name": "CELL AND MOLECULAR BIOLOGY LEC",
+    "units": 3
+  },
+  "ELEC 3150": {
+    "name": "FREE ELECTIVE 1",
+    "units": 3
+  },
+  "BIO 3136": {
+    "name": "GENERAL PHYSIOLOGY LEC",
+    "units": 3
+  },
+  "BIO 3137": {
+    "name": "GENERAL PHYSIOLOGY LAB",
+    "units": 2
+  },
+  "BIO 3145": {
+    "name": "CELL AND MOLECULAR BIOLOGY LAB",
+    "units": 2
+  },
+  "BIO 3148": {
+    "name": "BIOPHYSICS LEC",
+    "units": 3
+  },
+  "BIO 3149": {
+    "name": "BIOPHYSICS LAB",
+    "units": 2
+  },
+  "BIO 3251": {
+    "name": "DEVELOPMENTAL BIOLOGY LEC",
+    "units": 3
+  },
+  "BIO 3252": {
+    "name": "DEVELOPMENTAL BIOLOGY LAB",
+    "units": 2
+  },
+  "BIO SP 3253": {
+    "name": "SPECIAL PROBLEMS 1",
+    "units": 2
+  },
+  "BIO SC 3265": {
+    "name": "SPECIALIZATION COURSE LEC 2",
+    "units": 3
+  },
+  "BIO SC 3266": {
+    "name": "SPECIALIZATION COURSE LAB 2",
+    "units": 2
+  },
+  "ELEC 3250": {
+    "name": "FREE ELECTIVE 2",
+    "units": 3
+  },
+  "PRAC 3356": {
+    "name": "BIO PRACTICUM",
+    "units": 3
+  },
+  "BIO SP 4161": {
+    "name": "SPECIAL PROBLEMS 2",
+    "units": 2
+  },
+  "BIO SC 4163": {
+    "name": "COMPARATIVE VERTEBRATE ANATOMY LEC",
+    "units": 3
+  },
+  "BIO SC 4164": {
+    "name": "COMPARATIVE VERTEBRATE ANATOMY LAB",
+    "units": 2
+  },
+  "BIO SC 4167": {
+    "name": "SPECIALIZATION COURSE LEC 3",
+    "units": 3
+  },
+  "BIO SC 4168": {
+    "name": "SPECIALIZATION COURSE LAB 3",
+    "units": 2
+  },
+  "BIO SC 4266": {
+    "name": "SPECIALIZATION COURSE LAB 4",
+    "units": 2
+  },
+  "BIO SC 4267": {
+    "name": "SPECIALIZATION COURSE LEC 5",
+    "units": 3
+  },
+  "BIO SC 4268": {
+    "name": "SPECIALIZATION COURSE LAB 5",
+    "units": 2
+  },
+  "BIO SC 4265": {
+    "name": "SPECIALIZATION COURSE LEC 4",
+    "units": 3
+  },
+  "BIO SP 4262": {
+    "name": "SPECIAL PROBLEMS 3",
+    "units": 2
+  },
+  "Chem 1131": {
+    "name": "PRINCIPLES OF CHEMISTRY LEC",
+    "units": 3
+  },
+  "Chem 1132": {
+    "name": "PRINCIPLES OF CHEMISTRY LAB",
+    "units": 2
+  },
+  "MATH 1232": {
+    "name": "MATHEMATICAL ANALYSIS 2",
+    "units": 5
+  },
+  "PHYS 1235": {
+    "name": "PHYSICS 1 LEC",
+    "units": 3
+  },
+  "PHYS 1236": {
+    "name": "PHYSICS 1 LAB",
+    "units": 2
+  },
+  "CHEM 1241": {
+    "name": "ANALYTICAL CHEMISTRY 1 LEC",
+    "units": 3
+  },
+  "CHEM 1242": {
+    "name": "ANALYTICAL CHEMISTRY 1 LAB",
+    "units": 2
+  },
+  "PHYS 2142": {
+    "name": "PHYSICS 2 LAB",
+    "units": 2
+  },
+  "CHEM 2143": {
+    "name": "ANALYTICAL CHEMISTRY 2 LEC",
+    "units": 3
+  },
+  "CHEM 2144": {
+    "name": "ANALYTICAL CHEMISTRY 2 LAB",
+    "units": 2
+  },
+  "CHEM 2151": {
+    "name": "ORGANIC CHEMISTRY 1 LEC",
+    "units": 3
+  },
+  "CHEM 2152": {
+    "name": "ORGANIC CHEMISTRY 1 LAB",
+    "units": 2
+  },
+  "MATH 2134": {
+    "name": "MATHEMATICAL ANALYSIS 3",
+    "units": 5
+  },
+  "PHYS 2141": {
+    "name": "PHYSICS 2 LEC",
+    "units": 3
+  },
+  "CHEM 2253": {
+    "name": "ORGANIC CHEMISTRY 2 LEC",
+    "units": 3
+  },
+  "CHEM 2254": {
+    "name": "ORGANIC CHEMISTRY 2 LAB",
+    "units": 2
+  },
+  "CHEM 2271": {
+    "name": "PHYSICAL CHEMISTRY 1 LEC",
+    "units": 3
+  },
+  "CHEM 2272": {
+    "name": "PHYSICAL CHEMISTRY 1 LAB",
+    "units": 1
+  },
+  "CHEM 2291": {
+    "name": "CHEMISTRY SEMINAR 1",
+    "units": 1
+  },
+  "CHEM 2245": {
+    "name": "ANALYTICAL CHEMISTRY 3 LEC",
+    "units": 3
+  },
+  "CHEM 2246": {
+    "name": "ANALYTICAL CHEMISTRY 3 LAB",
+    "units": 2
+  },
+  "CHEM 3133": {
+    "name": "INORGANIC CHEMISTRY 1 LEC",
+    "units": 3
+  },
+  "CHEM 3161": {
+    "name": "BIOCHEMISTRY 1 LEC",
+    "units": 3
+  },
+  "CHEM 3162": {
+    "name": "BIOCHEMISTRY 1 LAB",
+    "units": 1
+  },
+  "CHEM 3173": {
+    "name": "PHYSICAL CHEMISTRY 2 LEC",
+    "units": 3
+  },
+  "CHEM 3174": {
+    "name": "PHYSICAL CHEMISTRY 2 LAB",
+    "units": 1
+  },
+  "CHEM 3236": {
+    "name": "INORGANIC CHEMISTRY 2 LAB",
+    "units": 1
+  },
+  "CHEM 3263": {
+    "name": "BIOCHEMISTRY 2 LEC",
+    "units": 3
+  },
+  "CHEM 3235": {
+    "name": "INORGANIC CHEMISTRY 2 LEC",
+    "units": 2
+  },
+  "CHEM 3264": {
+    "name": "BIOCHEMISTRY 2 LAB",
+    "units": 1
+  },
+  "CHEM 3281": {
+    "name": "CHEMISTRY ELECTIVE 1",
+    "units": 3
+  },
+  "CHEM 3294": {
+    "name": "CHEMISTRY THESIS 1 LAB",
+    "units": 1
+  },
+  "CHEM 3292": {
+    "name": "CHEMISTRY SEMINAR 2",
+    "units": 1
+  },
+  "CHEM 4175": {
+    "name": "PHYSICAL CHEMISTRY 3",
+    "units": 3
+  },
+  "CHEM 4182": {
+    "name": "CHEMISTRY ELECTIVE 2",
+    "units": 3
+  },
+  "CHEM 4195": {
+    "name": "CHEMISTRY THESIS 2 LAB",
+    "units": 2
+  },
+  "CHEM 4283": {
+    "name": "PROFESSIONAL ENGAGEMENT",
+    "units": 3
+  },
+  "CHEM 4293": {
+    "name": "CHEMISTRY SEMINAR 3",
+    "units": 1
+  },
+  "CHEM 4296": {
+    "name": "CHEMISTRY THESIS 3 LEC",
+    "units": 1
+  },
+  "DSC 1130": {
+    "name": "INTRODUCTION TO COMPUTING",
+    "units": 3
+  },
+  "DSC 1131": {
+    "name": "COMPUTER PROGRAMMING 1",
+    "units": 3
+  },
+  "DSC 1232": {
+    "name": "DISCRETE STRUCTURES 1",
+    "units": 3
+  },
+  "DSC 1233": {
+    "name": "COMPUTER PROGRAMMING 2",
+    "units": 3
+  },
+  "DSC 2134": {
+    "name": "INFORMATION MANAGEMENT AND DATABASES",
+    "units": 3
+  },
+  "DSC 2135": {
+    "name": "OBJECT ORIENTED PROGRAMMING",
+    "units": 3
+  },
+  "DSC 2236": {
+    "name": "LINEAR MODELS",
+    "units": 3
+  },
+  "DSC 2237": {
+    "name": "BUSINESS INTELLIGENCE",
+    "units": 3
+  },
+  "DSC 2238": {
+    "name": "DATA SCIENCE FUNDAMENTALS",
+    "units": 3
+  },
+  "DSC 2239": {
+    "name": "DATA STRUCTURES AND ALGORITHMS",
+    "units": 3
+  },
+  "DSC 2240": {
+    "name": "PHYSICS FOR COMPUTING",
+    "units": 5
+  },
+  "DSC 3140": {
+    "name": "NONLINEAR MODELS",
+    "units": 5
+  },
+  "DSC 3141": {
+    "name": "MACHINE LEARNING 1",
+    "units": 3
+  },
+  "DSC 3242": {
+    "name": "DATA VISUALIZATION",
+    "units": 3
+  },
+  "DSC 3143": {
+    "name": "ALGORITHMS AND COMPLEXITY",
+    "units": 3
+  },
+  "DSC 3144": {
+    "name": "DS ELECTIVE 1",
+    "units": 3
+  },
+  "DSC 3145": {
+    "name": "INTRODUCTION TO ARTIFICIAL INTELLIGENCE",
+    "units": 3
+  },
+  "DSC 3246": {
+    "name": "SOFTWARE ENGINEERING",
+    "units": 3
+  },
+  "DSC 3247": {
+    "name": "MULTIVARIATE STATISTICS",
+    "units": 3
+  },
+  "DSC 3248": {
+    "name": "MACHINE LEARNING 2",
+    "units": 3
+  },
+  "DSC 3249": {
+    "name": "DATA WAREHOUSING",
+    "units": 3
+  },
+  "DSC 3250": {
+    "name": "PROGRAMMING PARADIGMS AND LANGUAGES",
+    "units": 3
+  },
+  "DSC 3251": {
+    "name": "DS THESIS WRITING 1",
+    "units": 3
+  },
+  "DSC 3352": {
+    "name": "DS PRACTICUM",
+    "units": 3
+  },
+  "DSC 4153": {
+    "name": "DS ELECTIVE 2",
+    "units": 3
+  },
+  "DSC 4154": {
+    "name": "APPLICATIONS DEVELOPMENT AND EMERGING",
+    "units": 3
+  },
+  "DSC 4156": {
+    "name": "DS ELECTIVE 3",
+    "units": 3
+  },
+  "DSC 4157": {
+    "name": "WORKING WITH BIG DATA",
+    "units": 3
+  },
+  "DSC 4155": {
+    "name": "DS THESIS WRITING 2",
+    "units": 3
+  },
+  "DSC 4258": {
+    "name": "DS ELECTIVE 4",
+    "units": 3
+  },
+  "DSC 4259": {
+    "name": "INTELLIGENT SYSTEMS",
+    "units": 3
+  },
+  "DSC 4260": {
+    "name": "MODELING AND SIMULATION",
+    "units": 3
+  },
+  "DSC 4261": {
+    "name": "SOCIAL ISSUES AND PROFESSIONAL PRACTICE",
+    "units": 3
+  },
+  "Chem 1031": {
+    "name": "GENERAL CHEMISTRY I FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "Chem 1032": {
+    "name": "GENERAL CHEMISTRY I FOR ENVIRONMENTAL SCIENCE",
+    "units": 2
+  },
+  "Bio 1163": {
+    "name": "GENERAL BIOLOGY LEC",
+    "units": 3
+  },
+  "Bio 1164": {
+    "name": "GENERAL BIOLOGY LAB",
+    "units": 2
+  },
+  "Math 1177": {
+    "name": "PRE-CALCULUS FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "CHEM 1033": {
+    "name": "GENERAL CHEMISTRY II FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "CHEM 1034": {
+    "name": "GENERAL CHEMISTRY II FOR ENVIRONMENTAL SCIENCE",
+    "units": 2
+  },
+  "BIO 1266": {
+    "name": "BIODIVERSITY LAB",
+    "units": 2
+  },
+  "MATH 1278": {
+    "name": "CALCULUS FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "BIO 1265": {
+    "name": "BIODIVERSITY LEC",
+    "units": 3
+  },
+  "ES 2171": {
+    "name": "EARTH SCIENCE LEC",
+    "units": 3
+  },
+  "BIO 2167": {
+    "name": "ECOLOGY LEC",
+    "units": 3
+  },
+  "BIO 2168": {
+    "name": "ECOLOGY LAB",
+    "units": 2
+  },
+  "PHYS 2169": {
+    "name": "PHYSICS FOR ENVIRONMENTAL SCIENCE LEC",
+    "units": 3
+  },
+  "PHYS 2170": {
+    "name": "PHYSICS FOR ENVIRONMENTAL SCIENCE LAB",
+    "units": 2
+  },
+  "ES 2172": {
+    "name": "EARTH SCIENCE LAB",
+    "units": 2
+  },
+  "MATH 2279": {
+    "name": "STATISTICS FOR ENVIRONMENTAL SCIENCE LEC",
+    "units": 3
+  },
+  "MATH 2280": {
+    "name": "STATISTICS FOR ENVIRONMENTAL SCIENCE LAB",
+    "units": 1
+  },
+  "MATH 2281": {
+    "name": "DIFFERENTIAL EQUATIONS FOR ENVIRONMENTAL",
+    "units": 3
+  },
+  "CHEM 2043": {
+    "name": "ANALYTICAL CHEMISTRY I FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "CHEM 2044": {
+    "name": "ANALYTICAL CHEMISTRY I FOR ENVIRONMENTAL SCIENCE",
+    "units": 2
+  },
+  "ES 3173": {
+    "name": "ATMOSPHERIC SCIENCE",
+    "units": 3
+  },
+  "ES 3178": {
+    "name": "ENVIRONMENTAL POLLUTION STUDIES",
+    "units": 3
+  },
+  "ES 3174": {
+    "name": "HYDROLOGY LEC",
+    "units": 3
+  },
+  "ES 3175": {
+    "name": "HYDROLOGY LAB",
+    "units": 2
+  },
+  "ES 3176": {
+    "name": "SCIENTIFIC COMPUTING",
+    "units": 3
+  },
+  "ES 3177": {
+    "name": "ANTHROPOLOGY FOR ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "ES 3278": {
+    "name": "EARTH SCIENCE 2: MARINE SCIENCE",
+    "units": 3
+  },
+  "ES 3279": {
+    "name": "GIS AND REMOTE SENSING LEC",
+    "units": 3
+  },
+  "ES 3280": {
+    "name": "GIS AND REMOTE SENSING LAB",
+    "units": 2
+  },
+  "ES 3281": {
+    "name": "ENVIRONMENTAL MONITORING LEC",
+    "units": 3
+  },
+  "ES 3282": {
+    "name": "ENVIRONMENTAL MONITORING LAB",
+    "units": 2
+  },
+  "ES 3283": {
+    "name": "SEMINAR 1",
+    "units": 1
+  },
+  "ES 3284": {
+    "name": "SPECIAL TOPICS IN ENVIRONMENTAL SCIENCE",
+    "units": 3
+  },
+  "ES 3285": {
+    "name": "ENVIRONMENTAL POLICY AND REGULATION",
+    "units": 3
+  },
+  "ES 3286": {
+    "name": "INSTRUMENTATION FOR ENVIRONMENTAL",
+    "units": 3
+  },
+  "ES 4182": {
+    "name": "CLIMATE CHANGE ADAPTATION",
+    "units": 3
+  },
+  "ES 4183": {
+    "name": "COMPUTER MODELING AND SIMULATION LEC",
+    "units": 3
+  },
+  "ES 4184": {
+    "name": "COMPUTER MODELING AND SIMULATION LAB",
+    "units": 2
+  },
+  "ES 4185": {
+    "name": "ENVIRONMENTAL IMPACT ASSESSMENT",
+    "units": 3
+  },
+  "ES 4186": {
+    "name": "ENVIRONMENTAL ECONOMICS",
+    "units": 3
+  },
+  "ES 4187": {
+    "name": "THESIS 1",
+    "units": 3
+  },
+  "ES 4288": {
+    "name": "THESIS 2",
+    "units": 3
+  },
+  "ES 4289": {
+    "name": "SEMINAR 2",
+    "units": 1
+  },
+  "IS 2136": {
+    "name": "ORGANIZATION AND MANAGEMENT CONCEPTS",
+    "units": 3
+  },
+  "IS 2139": {
+    "name": "IT INFRASTRUCTURE AND NETWORK TECHNOLOGIES",
+    "units": 3
+  },
+  "IS 2241": {
+    "name": "SYSTEMS ANALYSIS AND DESIGN",
+    "units": 3
+  },
+  "IS 2242": {
+    "name": "ENTERPRISE ARCHITECTURE",
+    "units": 3
+  },
+  "IS 2243": {
+    "name": "MULTI-PLATFORM APPLICATION DEVELOPMENT",
+    "units": 3
+  },
+  "IS 2344": {
+    "name": "BUSINESS PROCESS MANAGEMENT",
+    "units": 3
+  },
+  "IS 2345": {
+    "name": "IS PROJECT MANAGEMENT 1",
+    "units": 3
+  },
+  "IS 3148": {
+    "name": "IS ELECTIVE 1",
+    "units": 3
+  },
+  "IS 3150": {
+    "name": "IS ELECTIVE 2",
+    "units": 3
+  },
+  "IS 3158": {
+    "name": "IS ELECTIVE 3",
+    "units": 3
+  },
+  "IS 3259": {
+    "name": "IS ELECTIVE 4",
+    "units": 3
+  },
+  "IS 3260": {
+    "name": "IS ELECTIVE 5",
+    "units": 3
+  },
+  "IS 3251": {
+    "name": "EVALUATION OF BUSINESS PERFORMANCE FOR IS",
+    "units": 3
+  },
+  "IS 3253": {
+    "name": "TECHNOPRENEURSHIP 2",
+    "units": 3
+  },
+  "IS 4155": {
+    "name": "PROFESSIONAL ISSUES IN INFORMATION SYSTEMS",
+    "units": 3
+  },
+  "IS 4156": {
+    "name": "IS STRATEGY, MANAGEMENT AND ACQUISITION",
+    "units": 3
+  },
+  "IS 4157": {
+    "name": "IS ELECTIVE 6",
+    "units": 3
+  },
+  "IS 4258": {
+    "name": "IS PRACTICUM",
+    "units": 6
+  },
+  "IT 1232": {
+    "name": "INTRODUCTION TO HUMAN COMPUTER INTERACTION",
+    "units": 3
+  },
+  "IT 2136": {
+    "name": "NETWORKING 1",
+    "units": 3
+  },
+  "IT 2138": {
+    "name": "SYSTEMS INTEGRATION AND ARCHITECTURE 1",
+    "units": 3
+  },
+  "IT 2239": {
+    "name": "NETWORKING 2",
+    "units": 3
+  },
+  "IT 2240": {
+    "name": "SYSTEMS ADMINISTRATION AND MAINTENANCE",
+    "units": 3
+  },
+  "IT 2242": {
+    "name": "PLATFORM TECHNOLOGIES",
+    "units": 3
+  },
+  "IT 2343": {
+    "name": "WEB SYSTEMS AND TECHNOLOGIES",
+    "units": 3
+  },
+  "IT 2344": {
+    "name": "INFORMATION ASSURANCE AND SECURITY 1",
+    "units": 3
+  },
+  "IT 3145": {
+    "name": "INFORMATION ASSURANCE AND SECURITY 2",
+    "units": 3
+  },
+  "IT 3146": {
+    "name": "SYSTEMS INTEGRATION AND ARCHITECTURE 2",
+    "units": 3
+  },
+  "IT 3148": {
+    "name": "TECHNOPRENEURSHIP",
+    "units": 3
+  },
+  "IT 3147": {
+    "name": "IT ELECTIVE 1",
+    "units": 3
+  },
+  "IT 3149": {
+    "name": "IT ELECTIVE 2",
+    "units": 3
+  },
+  "IT 3157": {
+    "name": "IT ELECTIVE 3",
+    "units": 3
+  },
+  "IT 3250": {
+    "name": "IT METHODS OF RESEARCH",
+    "units": 3
+  },
+  "IT 3251": {
+    "name": "CAPSTONE PROJECT 1",
+    "units": 3
+  },
+  "IT 3252": {
+    "name": "SOCIAL ISSUES AND PROFESSIONAL PRACTICE",
+    "units": 3
+  },
+  "IT 4153": {
+    "name": "CAPSTONE PROJECT 2",
+    "units": 3
+  },
+  "IT 4154": {
+    "name": "IT ELECTIVE 6",
+    "units": 3
+  },
+  "IT 4255": {
+    "name": "IT PRACTICUM",
+    "units": 6
+  },
+  "MATH 1131": {
+    "name": "MATHEMATICAL ANALYSIS 1",
+    "units": 5
+  },
+  "MATH 1233": {
+    "name": "LINEAR ALGEBRA",
+    "units": 3
+  },
+  "MATH 2135": {
+    "name": "FUNDAMENTAL CONCEPTS OF MATHEMATICS",
+    "units": 3
+  },
+  "MATH 2136": {
+    "name": "ELEMENTARY NUMBER THEORY",
+    "units": 3
+  },
+  "MATH 2137": {
+    "name": "PROGRAMMING FOR MATHEMATICIANS",
+    "units": 3
+  },
+  "MATH 2238": {
+    "name": "ADVANCED CALCULUS 1",
+    "units": 3
+  },
+  "MATH 2239": {
+    "name": "DIFFERENTIAL EQUATIONS 1",
+    "units": 3
+  },
+  "MATH 2240": {
+    "name": "MODERN GEOMETRY",
+    "units": 3
+  },
+  "MATH 2241": {
+    "name": "PROBABILITY",
+    "units": 3
+  },
+  "PHYS 2242": {
+    "name": "PHYSICS 1 LEC (WITH LAB)",
+    "units": 5
+  },
+  "MATH 3143": {
+    "name": "ADVANCED CALCULUS 2",
+    "units": 3
+  },
+  "MATH 3144": {
+    "name": "ABSTRACT ALGEBRA 1",
+    "units": 3
+  },
+  "MATH 3145": {
+    "name": "STATISTICAL THEORY",
+    "units": 3
+  },
+  "PHYS 3146": {
+    "name": "PHYSICS 2 LEC (WITH LAB)",
+    "units": 5
+  },
+  "MATH 3147": {
+    "name": "FREE ELECTIVE 1",
+    "units": 3
+  },
+  "MATH 3248": {
+    "name": "ABSTRACT ALGEBRA 2",
+    "units": 3
+  },
+  "MATH 3249": {
+    "name": "COMPLEX ANALYSIS",
+    "units": 3
+  },
+  "MATH 3250": {
+    "name": "NUMERICAL ANALYSIS",
+    "units": 3
+  },
+  "MATH 3251": {
+    "name": "MATHEMATICAL MODELING",
+    "units": 3
+  },
+  "MATH 3252": {
+    "name": "MATH ELECTIVE 1",
+    "units": 3
+  },
+  "MATH 3253": {
+    "name": "FREE ELECTIVE 2",
+    "units": 3
+  },
+  "MATH 4154": {
+    "name": "REAL ANALYSIS",
+    "units": 3
+  },
+  "MATH 4155": {
+    "name": "MATH ELECTIVE 2",
+    "units": 3
+  },
+  "MATH 4156": {
+    "name": "MATH ELECTIVE 3",
+    "units": 3
+  },
+  "MATH 4157": {
+    "name": "MATH ELECTIVE 4",
+    "units": 3
+  },
+  "MATH 4158": {
+    "name": "THESIS 1",
+    "units": 3
+  },
+  "MATH 4259": {
+    "name": "THESIS 2",
+    "units": 3
+  },
+  "MATH 4260": {
+    "name": "FREE ELECTIVE 3",
+    "units": 3
+  },
+  "Chem 1041": {
+    "name": "Chemical Biology I Lec (Analytical Methods for Biology lecture)",
+    "units": 3
+  },
+  "Chem 1042": {
+    "name": "Chemical Biology I Lab (Analytical Methods for Biology laboratory)",
+    "units": 2
+  },
+  "ASF(NSTP)1102": {
+    "name": "National Service Training Program- Civic Welfare Training Service 1",
+    "units": 3
+  },
+  "Bio 1234": {
+    "name": "Systematics Lec",
+    "units": 3
+  },
+  "Bio 1235": {
+    "name": "Systematics Lab",
+    "units": 2
+  },
+  "Math 1275": {
+    "name": "Math Analysis with Algebra",
+    "units": 3
+  },
+  "ASF(NSTP)1203": {
+    "name": "National Service Training Program- Civic Welfare Training Service 2",
+    "units": 3
+  },
+  "Chem 2065": {
+    "name": "Chemical Biology III Lect",
+    "units": 3
+  },
+  "Chem 2066": {
+    "name": "Chemical Biology III Lab",
+    "units": 2
+  },
+  "Bio 2138": {
+    "name": "Evolutionary Biology Lec",
+    "units": 3
+  },
+  "Bio 2139": {
+    "name": "Evolutionary Biology Lab",
+    "units": 2
+  },
+  "Math 2176": {
+    "name": "Statistical Biology",
+    "units": 3
+  },
+  "Enql 2165": {
+    "name": "Technical Writing",
+    "units": 3
+  },
+  "Bio 2240": {
+    "name": "General Ecology Lec",
+    "units": 3
+  },
+  "Bio 2241": {
+    "name": "General Ecology Lab",
+    "units": 2
+  },
+  "Bio 2242": {
+    "name": "Genetics Lec",
+    "units": 3
+  },
+  "Bio 2243": {
+    "name": "Genetics Lab",
+    "units": 2
+  },
+  "Bio 2246": {
+    "name": "Microbiology Lec",
+    "units": 3
+  },
+  "Bio 2247": {
+    "name": "Microbiology Lab",
+    "units": 2
+  },
+  "Bio 3144": {
+    "name": "Cell and Molecular Biology Lec",
+    "units": 3
+  },
+  "Bio 3145": {
+    "name": "Cell and Molecular Biology Lab",
+    "units": 2
+  },
+  "Bio SC 3154": {
+    "name": "Human Gross Anatomy Lec",
+    "units": 3
+  },
+  "Bio SC 3155": {
+    "name": "Human Gross Anatomy Lab",
+    "units": 2
+  },
+  "Bio 3136": {
+    "name": "General Physiology Lec",
+    "units": 3
+  },
+  "Bio 3137": {
+    "name": "General Physiology Lab",
+    "units": 2
+  },
+  "Elec 3150": {
+    "name": "Free Elective 1",
+    "units": 3
+  },
+  "Prac 3370": {
+    "name": "Bio Practicum (Epidemiology)",
+    "units": 3
+  },
+  "Bio 3251": {
+    "name": "Developmental Biology Lec",
+    "units": 3
+  },
+  "Bio 3252": {
+    "name": "Developmental Biology Lab",
+    "units": 2
+  },
+  "Bio SC 3256": {
+    "name": "Medical Physiology Lec",
+    "units": 3
+  },
+  "Bio SC 3257": {
+    "name": "Medical Physiology Lab",
+    "units": 2
+  },
+  "Elec 3250": {
+    "name": "Free Elective 2",
+    "units": 3
+  },
+  "Bio SP 3253": {
+    "name": "Special Problems 1",
+    "units": 2
+  },
+  "Bio SC 4158": {
+    "name": "Medical Parasitology Lec",
+    "units": 3
+  },
+  "Bio SC 4159": {
+    "name": "Medical Parasitology Lab",
+    "units": 2
+  },
+  "Bio 4148": {
+    "name": "Biophysics Lec",
+    "units": 3
+  },
+  "Bio 4149": {
+    "name": "Biophysics Lab",
+    "units": 2
+  },
+  "Bio SP 4161": {
+    "name": "Special Problems 2",
+    "units": 2
+  },
+  "Bio SC 4264": {
+    "name": "Bioethics",
+    "units": 3
+  },
+  "Bio SC 4266": {
+    "name": "Medical Histology Lec",
+    "units": 3
+  },
+  "Bio SC 4267": {
+    "name": "Medical Histology Lab",
+    "units": 2
+  },
+  "Bio SC 4268": {
+    "name": "Specialization Course 6",
+    "units": 3
+  },
+  "Bio SP 4262": {
+    "name": "Special Problems 3",
+    "units": 2
+  },
+  "IPED 4141": {
+    "name": "FIELD STUDY 1 OBSERVATIONS OF TEACHING LEARNING",
+    "units": 3
+  },
+  "IPED 4142": {
+    "name": "FIELD STUDY 2 PARTICIPATION AND TEACHING",
+    "units": 3
+  },
+  "ANTHRO 4243": {
+    "name": "RESEARCH METHODS ELECTIVE 3 TEACHING INTERNSHIP",
+    "units": 6
+  },
+  "COMM 2133": {
+    "name": "BROADCASTING PRINCIPLES AND PRACTICES",
+    "units": 3
+  },
+  "COMM 2134": {
+    "name": "COMMUNICATION MEDIA LAWS AND ETHICS",
+    "units": 3
+  },
+  "COMM 2135": {
+    "name": "NONLINEAR VIDEO EDITING",
+    "units": 3
+  },
+  "COMM 2132": {
+    "name": "COMMUNICATION CULTURE AND SOCIETY",
+    "units": 3
+  },
+  "COMM 2131": {
+    "name": "COMMUNICATION THEORY",
+    "units": 3
+  },
+  "COMM 2236": {
+    "name": "RISK, DISASTER, AND HUMANITARIAN COMMUNICATION",
+    "units": 3
+  },
+  "COMM 2238": {
+    "name": "VISUAL COMMUNICATION",
+    "units": 3
+  },
+  "COMM 2239": {
+    "name": "DEVELOPMENT COMMUNICATION",
+    "units": 3
+  },
+  "COMM 2240": {
+    "name": "COMMUNICATION RESEARCH",
+    "units": 3
+  },
+  "COMM 2241": {
+    "name": "INTEGRATED MARKETING COMMUNICATION",
+    "units": 3
+  },
+  "COMM 2242": {
+    "name": "VIDEO PRODUCTION WORKSHOP",
+    "units": 3
+  },
+  "COMM 2343": {
+    "name": "COMMUNICATION INTERNSHIP",
+    "units": 3
+  },
+  "COMM 3144": {
+    "name": "COMMUNICATION THESIS 1",
+    "units": 3
+  },
+  "COMM 3145": {
+    "name": "COMMUNICATION PLANNING",
+    "units": 3
+  },
+  "COMM 3146": {
+    "name": "CONFLICT SENSITIVE JOURNALISM",
+    "units": 3
+  },
+  "COMM 3147": {
+    "name": "BASIC WEB DESIGN",
+    "units": 3
+  },
+  "COMM 3148": {
+    "name": "FILM THEORY AND CRITICISM",
+    "units": 3
+  },
+  "COMM 3149": {
+    "name": "ADVANCED COMPOSITING AND VISUAL EFFECTS FOR",
+    "units": 3
+  },
+  "COMM 3250": {
+    "name": "COMMUNICATION THESIS 2",
+    "units": 3
+  },
+  "COMM 3251": {
+    "name": "KNOWLEDGE MANAGEMENT",
+    "units": 3
+  },
+  "COMM 3252": {
+    "name": "COMMUNICATION MANAGEMENT",
+    "units": 3
+  },
+  "COMM 3253": {
+    "name": "BASIC ANIMATION FOR FILM AND TELEVISION",
+    "units": 3
+  },
+  "COMM 3254": {
+    "name": "ADVANCED AUDIO PRODUCTION AND SOUND DESIGN",
+    "units": 3
+  },
+  "ECON 2130": {
+    "name": "MACROECONOMICS",
+    "units": 3
+  },
+  "ECON 2131": {
+    "name": "HISTORY OF ECONOMIC THOUGHT",
+    "units": 3
+  },
+  "ECON 2232": {
+    "name": "MICROECONOMICS",
+    "units": 3
+  },
+  "ECON 2233": {
+    "name": "ECONOMIC DEVELOPMENT",
+    "units": 3
+  },
+  "ECON 3134": {
+    "name": "ADVANCED MACROECONOMICS",
+    "units": 3
+  },
+  "ECON 3135": {
+    "name": "MANAGERIAL ECONOMICS",
+    "units": 3
+  },
+  "ECON 3136": {
+    "name": "INTERNATIONAL ECONOMICS",
+    "units": 3
+  },
+  "ECON 3137": {
+    "name": "MATHEMATICAL ECONOMICS",
+    "units": 3
+  },
+  "ECON 3138": {
+    "name": "ECONOMIC STATISTICS",
+    "units": 3
+  },
+  "ECON 3239": {
+    "name": "ADVANCED MICROECONOMICS",
+    "units": 3
+  },
+  "ECON 3240": {
+    "name": "MONETARY AND FISCAL ECONOMICS",
+    "units": 3
+  },
+  "ECON 3241": {
+    "name": "HUMAN RESOURCE ECONOMICS",
+    "units": 3
+  },
+  "ECON 3242": {
+    "name": "BASIC ECONOMETRICS",
+    "units": 3
+  },
+  "ECON 3243": {
+    "name": "PUBLIC ECONOMICS",
+    "units": 3
+  },
+  "ECON 3344": {
+    "name": "PRACTICUM",
+    "units": 3
+  },
+  "ECON 4145": {
+    "name": "PROJECT PREPARATION AND EVALUATION",
+    "units": 3
+  },
+  "ECON 4146": {
+    "name": "RESEARCH METHODOLOGY",
+    "units": 3
+  },
+  "ECON 4147": {
+    "name": "SPECIAL TOPICS IN ECONOMICS",
+    "units": 3
+  },
+  "ECON 4148": {
+    "name": "ECONOMIC RESEARCH 1",
+    "units": 3
+  },
+  "ECON 4249": {
+    "name": "ECONOMIC RESEARCH 2",
     "units": 3
   }
 }

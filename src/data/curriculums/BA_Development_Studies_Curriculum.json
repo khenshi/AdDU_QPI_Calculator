@@ -1,0 +1,261 @@
+{
+  "programName": "Bachelor of Arts in Development Studies",
+  "yearVersion": "Curriculum Effective 2020 - 2021",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "DS 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "DS 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "DS 1232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "DS 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "DS 2134"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "DS 2135"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "DS 2136"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "DS 2137"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "DS 2238"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "DS 2239"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "DS 2240"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "DS 2241"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "DS 2242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "DS 3143"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "DS 3144"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "DS 3145"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "DS 3146"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "DS 3247"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "DS 3248"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "DS 3249"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "DS 3250"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "DS 3251"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "DS 4152"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "DS 4153"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "DS 4154"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "DS 4155"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "DS 4256"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "DS 4257"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "DS 4258"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "DS 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "programName": "Bachelor of Arts in English Language",
+  "yearVersion": "Curriculum Effective 2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ELS 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ELS 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ELS 1232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FL 1232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ELS 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ELS 2134"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ELS 2135"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ELS 2136"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ELS 2137"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ELS 2238"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ELS 2239"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ELS 2240"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FL 1333"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "LIT 2241"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELS 4255"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELS 3142"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELS 3143"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELS 3144"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ELS 3145"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "LIT 3146"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FL 3160"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ELS 3247"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "LIT ELEC 3248"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FL 3161"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ELS 3249"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ELS 4256"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ELS 4150"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ELS 4151"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ELS 4152"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ELS 4153"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ELS 4254"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ELS 4257"
+    }
+  ]
+}
