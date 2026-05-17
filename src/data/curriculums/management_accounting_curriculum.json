@@ -1,0 +1,311 @@
+{
+  "programName": "BS - Management Accounting",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ACFAR 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ACFAR 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ACMAS 2137"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ACFAR 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 3153"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 3154"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 3255"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ACRF 2244"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ACIT 3141"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ACFAR 2233"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN 3256"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ACMAS 2338"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ACRF 3145"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ACMAS 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ACTAX 3153"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ACAUD 2348"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ACFAR 3134"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ACIT 3242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 4145"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "HRM 2131"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MGT 3156"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 3136"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FIN 3152"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ACTAX 3254"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ACAFA 3358"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ACAUD 3166"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "HRM 4148"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ACRF 3246"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ACMAS 3240"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACRES 3255"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACTAX 4167"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACMAS 4168"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACMAS 4169"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACFAR 3335"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MGT 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ACAFA 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ACMAS 4270"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ACRES 4271"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

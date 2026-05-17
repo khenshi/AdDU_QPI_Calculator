@@ -1,0 +1,301 @@
+{
+  "programName": "BS - Entrepreneurship Major in Agri-Business",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ENT 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "AGRI 1131"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "AGRI 1232"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENT 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENT 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 1130"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 1131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "BL 2259"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "AGRI 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "AGRI 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "AGRI 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MGT 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FL 3170"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN 2135"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENT 2236"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENT 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENT 3141"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENT 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MGT 4260"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 3252"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 3156"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENT 3242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENT 3243"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENT 3238"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "HRM 2232"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "ENT 3344"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ENT 4145"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MGT 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ENT 4146"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "AGRI 4136"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "AGRI 4137"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "AGRI 4238"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ENT 4250"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ENT 4251"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ENT 4248"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ENT 4249"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

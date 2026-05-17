@@ -1,0 +1,346 @@
+{
+  "programName": "BSEd - Science",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Educ 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "EDUC 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "CHEM 1037"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "CHEM 1038"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2053"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2054"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "SED 2157"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "SED 2158"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "SED 2159"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ES 2271"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2243"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2236"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BIO 2242"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHEM 2061"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "SED 2259"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "SED 2260"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3144"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "SED 3161"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "SED 3162"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BIO 3145"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "SED 3163"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "SED 3164"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "EDUC 3240"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3270"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3269"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3265"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3266"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHEM 3047"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHEM 3048"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3267"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "SED 3268"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "SED 4171"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "SED 4172"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4142"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "SED 4173"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "SED 4174"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "EDUC 4243"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

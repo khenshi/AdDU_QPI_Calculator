@@ -1,0 +1,271 @@
+{
+  "programName": "BS - Marketing",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "MKTG 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MKTG 2131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MKTG 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MKTG 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MGT 3135"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 1130"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FL 3170"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MKTG 2236"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MKTG 2237"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MK RES 2238"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "HRM 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MKTG 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MKTG 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 2135"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MKTG 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MKTG 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MKTG 3141"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MKTG 3142"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MKTG 3250"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MKTG 3243"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MKTG 3244"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MKTG 3245"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 3156"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 2255"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "BMTAX 2141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MKTG 4146"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MK INT 4148"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "MK INT 4249"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "MKTG 4247"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "BL 2151"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

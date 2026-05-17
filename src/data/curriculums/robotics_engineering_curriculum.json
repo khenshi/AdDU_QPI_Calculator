@@ -1,0 +1,401 @@
+{
+  "programName": "BS - Robotics Engineering",
+  "yearVersion": "2020 - 2021",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ROBO 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ROBO 1103"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ROBO 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ROBO 1201"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ROBO 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Chem 1035"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Chem 1036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 1030"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ROBO 2101"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ROBO 2103"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ROBO 2105"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "Phys 1261"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "Phys 1262"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 1031"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2035"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1101"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ROBO 2201"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ROBO 2203"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ROBO 2205"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ROBO 2207"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ROBO 2209"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ESM 2034"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ESM 2037"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ESM 3045"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3101"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3103"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3105"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3107"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3109"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3111"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ROBO 3110"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3201"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3203"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3205"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3207"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3209"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 5100"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ROBO 3200"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "ROBO 3000"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4100"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4101"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4103"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4105"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4107"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 4109"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ROBO 5200"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ESM 3043"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ROBO 4200"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ROBO 4201"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ROBO 4203"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "Tech 1001"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ROBO 5300"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ROBO 5400"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ESM 3137"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4200"
+    }
+  ]
+}

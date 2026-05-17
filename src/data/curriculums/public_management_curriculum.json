@@ -1,0 +1,296 @@
+{
+  "programName": "BPM - Public Management",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "MGT 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PM 2131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ACC 2168"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ECON 2152"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 3153"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PM 2130"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BL 2151"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PM 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN 1130"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN 1131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PM 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PM 2233"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "SOC 1230"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3135"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3136"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "PM 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3241"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3243"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3244"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3245"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3246"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "PM 3247"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "PM-ELEC 4252"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "PM-ELEC 4253"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "PM 4149"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "PM-ELEC 4150"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "PM-ELEC 4151"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "FL 3170"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "FL 4271"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "PM 4254"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "PMPRAC 3348"
+    }
+  ]
+}

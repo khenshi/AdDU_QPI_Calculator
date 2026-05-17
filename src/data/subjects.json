@@ -60,7 +60,7 @@
     "units": 3
   },
   "ACFAR 1231": {
-    "name": "CONCEPTUAL FRAMEWORK AND ACCOUNTING",
+    "name": "CONCEPTUAL FRAMEWORK AND ACCOUNTING STANDARDS",
     "units": 3
   },
   "ASF 1203": {
@@ -148,7 +148,7 @@
     "units": 3
   },
   "ACAUD 2348": {
-    "name": "GOVERNANCE, BUSINESS ETHICS, RISK MANAGEMENT",
+    "name": "GOVERNANCE, BUSINESS ETHICS, RISK MANAGEMENT AND INTERNAL CONTROL",
     "units": 3
   },
   "ACFAR 3134": {
@@ -180,7 +180,7 @@
     "units": 3
   },
   "ACRF 3246": {
-    "name": "REGULATORY FRAMEWORK AND LEGAL ISSUES IN",
+    "name": "REGULATORY FRAMEWORK AND LEGAL ISSUES IN BUSINESS",
     "units": 3
   },
   "ACMAS 3240": {
@@ -232,7 +232,7 @@
     "units": 3
   },
   "ACAFA 4259": {
-    "name": "ACCOUNTING FOR GOVERNMENT AND NON-PROFIT",
+    "name": "ACCOUNTING FOR GOVERNMENT AND NON-PROFIT ORGANIZATIONS",
     "units": 3
   },
   "ACFAR 4236": {
@@ -813,7 +813,7 @@
   },
   "MGT 2132": {
     "name": "MANAGEMENT INFORMATION SYSTEM",
-    "units": 3
+    "units": 5
   },
   "MKTG 2131": {
     "name": "MARKETING MANAGEMENT",
@@ -1649,7 +1649,7 @@
   },
   "BIO 2243": {
     "name": "GENETICS LAB",
-    "units": 2
+    "units": 1
   },
   "BIO 2246": {
     "name": "MICROBIOLOGY LEC",
@@ -1677,7 +1677,7 @@
   },
   "BIO 3145": {
     "name": "CELL AND MOLECULAR BIOLOGY LAB",
-    "units": 2
+    "units": 1
   },
   "BIO 3148": {
     "name": "BIOPHYSICS LEC",
@@ -1764,8 +1764,8 @@
     "units": 2
   },
   "MATH 1232": {
-    "name": "MATHEMATICAL ANALYSIS 2",
-    "units": 5
+    "name": "CALCULUS 2",
+    "units": 4
   },
   "PHYS 1235": {
     "name": "PHYSICS 1 LEC",
@@ -2388,7 +2388,7 @@
     "units": 3
   },
   "MATH 2137": {
-    "name": "PROGRAMMING FOR MATHEMATICIANS",
+    "name": "CALCULUS 3",
     "units": 3
   },
   "MATH 2238": {
@@ -2768,7 +2768,7 @@
     "units": 3
   },
   "ECON 2232": {
-    "name": "MICROECONOMICS",
+    "name": "MACROECONOMICS",
     "units": 3
   },
   "ECON 2233": {
@@ -2788,7 +2788,7 @@
     "units": 3
   },
   "ECON 3137": {
-    "name": "MATHEMATICAL ECONOMICS",
+    "name": "MICROECONOMIC",
     "units": 3
   },
   "ECON 3138": {
@@ -2838,5 +2838,3061 @@
   "ECON 4249": {
     "name": "ECONOMIC RESEARCH 2",
     "units": 3
+  },
+  "Chem 1035": {
+    "name": "Chemistry for Engineers Lec",
+    "units": 3
+  },
+  "Chem 1036": {
+    "name": "Chemistry for Engineers Lab",
+    "units": 1
+  },
+  "ESM 1030": {
+    "name": "Engineering Calculus 1 (Differential Calculus)",
+    "units": 5
+  },
+  "ESM 1033": {
+    "name": "ENGINEERING DRAWING",
+    "units": 1
+  },
+  "ESM 1000": {
+    "name": "Fundamentals of Engineering Mathematics",
+    "units": 3
+  },
+  "ASE 1230": {
+    "name": "INTRODUCTION TO AEROSPACE ENGINEERING",
+    "units": 1
+  },
+  "ESM 1031": {
+    "name": "Engineering Calculus 2 (Integral Calculus)",
+    "units": 5
+  },
+  "ESM 2036": {
+    "name": "COMPUTER-AIDED DRAFTING",
+    "units": 1
+  },
+  "PHYSYS 1261": {
+    "name": "PHYSICS FOR ENGINEERS LEC",
+    "units": 3
+  },
+  "PHYSYS 1262": {
+    "name": "PHYSICS FOR ENGINEERS LAB",
+    "units": 2
+  },
+  "EE 2165": {
+    "name": "FUNDAMENTALS OF ELECTRICAL CIRCUITS LEC",
+    "units": 3
+  },
+  "EE 2166": {
+    "name": "FUNDAMENTALS OF ELECTRICAL CIRCUITS LAB",
+    "units": 1
+  },
+  "ESM 2040": {
+    "name": "STATICS OF RIGID BODIES",
+    "units": 3
+  },
+  "ESM 2034": {
+    "name": "Differential Equations",
+    "units": 3
+  },
+  "ESM 2035": {
+    "name": "Engineering Data Analysis",
+    "units": 3
+  },
+  "PHYS 2163": {
+    "name": "MODERN PHYSICS: QUANTUM MECHANICS",
+    "units": 3
+  },
+  "ME 2131": {
+    "name": "THERMODYNAMICS 1",
+    "units": 3
+  },
+  "ECE 2262": {
+    "name": "FUNDAMENTALS OF ELECTRONIC CIRCUITS LEC",
+    "units": 3
+  },
+  "ECE 2263": {
+    "name": "FUNDAMENTALS OF ELECTRONIC CIRCUITS LAB",
+    "units": 1
+  },
+  "ASE 2231": {
+    "name": "FLUID MECHANICS FOR AE",
+    "units": 3
+  },
+  "ASE 2232": {
+    "name": "ADVANCED MATHEMATICS FOR AE",
+    "units": 3
+  },
+  "ESM 2042": {
+    "name": "DYNAMICS OF RIGID BODIES",
+    "units": 2
+  },
+  "CHE 2237": {
+    "name": "CHEMICAL THERMODYNAMICS AND KINETICS",
+    "units": 3
+  },
+  "CPE 2171": {
+    "name": "COMPUTER FUNDAMENTALS & PROGRAMMING",
+    "units": 1
+  },
+  "TECH 1001": {
+    "name": "TECHNOPRENEURSHIP 101",
+    "units": 3
+  },
+  "ASE 3133": {
+    "name": "COMPRESSIBLE FLOW",
+    "units": 3
+  },
+  "ASE 3134": {
+    "name": "INSTRUMENTATION AND CONTROL ENGINEERING FOR AE",
+    "units": 3
+  },
+  "ASE 3132": {
+    "name": "MATHEMATICAL METHODS FOR AE",
+    "units": 3
+  },
+  "ME 3141": {
+    "name": "MECHANICS OF DEFORMABLE BODIES FOR ME",
+    "units": 5
+  },
+  "CHE 3137": {
+    "name": "ENVIRONMENTAL SCIENCE & ENGINEERING",
+    "units": 3
+  },
+  "ASE 3234": {
+    "name": "HEAT AND MASS TRANSFER",
+    "units": 3
+  },
+  "ESM 3044": {
+    "name": "BASIC OCCUPATIONAL SAFETY & HEALTH",
+    "units": 3
+  },
+  "ASE 3235": {
+    "name": "FUNDAMENTALS OF AERODYNAMICS",
+    "units": 3
+  },
+  "ASE 3236": {
+    "name": "AEROSPACE PROPULSION",
+    "units": 3
+  },
+  "ASE 3237": {
+    "name": "AEROSPACE LAB 1",
+    "units": 2
+  },
+  "ASE 3238": {
+    "name": "MATERIALS SCIENCE AND ENGINEERING FOR AE",
+    "units": 3
+  },
+  "ASE 3239": {
+    "name": "METHODS OF RESEARCH FOR AE",
+    "units": 1
+  },
+  "ASE 3240": {
+    "name": "NUMERICAL METHODS FOR AE",
+    "units": 4
+  },
+  "ASE 3241": {
+    "name": "MECHANICS OF AEROSTRUCTURE",
+    "units": 3
+  },
+  "ASE 3357": {
+    "name": "OJT/INDUSTRY PRACTICE",
+    "units": 2
+  },
+  "ASE 4142": {
+    "name": "INTRO TO FINITE ELEMENT METHOD",
+    "units": 3
+  },
+  "ASE 4144": {
+    "name": "AE PROJECT STUDY 1",
+    "units": 1
+  },
+  "ASE 4145": {
+    "name": "AIRCRAFT FLIGHT MECHANICS",
+    "units": 3
+  },
+  "ASE 4146": {
+    "name": "SPACECRAFT DYNAMICS",
+    "units": 3
+  },
+  "ASE 4147": {
+    "name": "AIRCRAFT DESIGN",
+    "units": 4
+  },
+  "ASE 4148": {
+    "name": "SYSTEMS ANALYSIS & CONTROLS LEC",
+    "units": 2
+  },
+  "ASE 4149": {
+    "name": "SYSTEMS ANALYSIS & CONTROLS LAB",
+    "units": 1
+  },
+  "ASE 4150": {
+    "name": "AEROSPACE LAB 2",
+    "units": 2
+  },
+  "ASE 4141": {
+    "name": "AE ELECTIVE 2",
+    "units": 3
+  },
+  "ASE 4140": {
+    "name": "AE ELECTIVE 1",
+    "units": 3
+  },
+  "ASE 4250": {
+    "name": "AE ELECTIVE 3",
+    "units": 3
+  },
+  "ASE 4251": {
+    "name": "AE ELECTIVE 4",
+    "units": 3
+  },
+  "ASE 4252": {
+    "name": "AE PROJECT STUDY 2",
+    "units": 1
+  },
+  "ASE 4253": {
+    "name": "AEROSPACE MATERIALS LAB",
+    "units": 2
+  },
+  "ASE 4254": {
+    "name": "SPACECRAFT DESIGN",
+    "units": 4
+  },
+  "ASE 4255": {
+    "name": "INTERNATIONAL AEROSPACE LAWS & REGULATIONS",
+    "units": 2
+  },
+  "ASE 4256": {
+    "name": "SYSTEM DYNAMICS AND VIBRATION",
+    "units": 2
+  },
+  "ESM 3043": {
+    "name": "Engineering Economics",
+    "units": 3
+  },
+  "ESM 3045": {
+    "name": "Engineering Management",
+    "units": 2
+  },
+  "ENT 1130": {
+    "name": "AGRIBUSINESS",
+    "units": 3
+  },
+  "AGRI 1131": {
+    "name": "CROP/PLANT SCIENCE",
+    "units": 3
+  },
+  "AGRI 1232": {
+    "name": "ANIMAL SCIENCE",
+    "units": 3
+  },
+  "ENT 2132": {
+    "name": "ENTREPRENEURIAL BEHAVIOR",
+    "units": 3
+  },
+  "ENT 2133": {
+    "name": "SOCIAL ENTREPRENEURSHIP",
+    "units": 3
+  },
+  "FIN 1130": {
+    "name": "BASIC MICROECONOMICS",
+    "units": 3
+  },
+  "FIN 1131": {
+    "name": "BUSINESS ANALYSIS TOOLS",
+    "units": 3
+  },
+  "BL 2259": {
+    "name": "BUSINESS LAW AND TAXATION",
+    "units": 3
+  },
+  "AGRI 2133": {
+    "name": "FISHERIES",
+    "units": 3
+  },
+  "AGRI 2234": {
+    "name": "AGRICULTURAL ECONOMICS",
+    "units": 3
+  },
+  "AGRI 2235": {
+    "name": "CROP PROTECTION",
+    "units": 3
+  },
+  "FL 3170": {
+    "name": "FOREIGN LANGUAGE 1",
+    "units": 3
+  },
+  "FIN 2135": {
+    "name": "APPLIED MANAGEMENT SCIENCE",
+    "units": 3
+  },
+  "ENT 2236": {
+    "name": "INNOVATION MANAGEMENT",
+    "units": 3
+  },
+  "ENT 3139": {
+    "name": "BUSINESS OPPORTUNITIES",
+    "units": 3
+  },
+  "ENT 3141": {
+    "name": "MARKET RESEARCH AND CONSUMER BEHAVIOR",
+    "units": 3
+  },
+  "ENT 3140": {
+    "name": "PRICING AND COSTING",
+    "units": 3
+  },
+  "MGT 4260": {
+    "name": "BUSINESS COMMUNICATION",
+    "units": 3
+  },
+  "FIN 3252": {
+    "name": "FINANCIAL MANAGEMENT (WITH BASIC FINANCE)",
+    "units": 3
+  },
+  "ENT 3242": {
+    "name": "BUSINESS PLANNING",
+    "units": 6
+  },
+  "ENT 3243": {
+    "name": "INTERNATIONAL BUSINESS AND TRADE (IMPORT AND",
+    "units": 3
+  },
+  "ENT 3238": {
+    "name": "FINANCIAL STATEMENT AND PREPARATION",
+    "units": 3
+  },
+  "HRM 2232": {
+    "name": "HUMAN RESOURCE MANAGEMENT",
+    "units": 3
+  },
+  "ENT 3344": {
+    "name": "BUSINESS IMPLEMENTATION 1",
+    "units": 3
+  },
+  "ENT 4145": {
+    "name": "BUSINESS IMPLEMENTATION 2",
+    "units": 4
+  },
+  "ENT 4146": {
+    "name": "ELECTIVE 1- WHOLESALE AND RETAIL MANAGEMENT",
+    "units": 3
+  },
+  "AGRI 4136": {
+    "name": "ELECTIVE 2- AGRICULTURAL ENGINEERING",
+    "units": 3
+  },
+  "AGRI 4137": {
+    "name": "FOOD PROCESSING",
+    "units": 3
+  },
+  "AGRI 4238": {
+    "name": "AGRICULTURAL EXTENSION AND COMMUNICATION",
+    "units": 3
+  },
+  "ENT 4250": {
+    "name": "BUSINESS IMPLEMENTATION 3",
+    "units": 3
+  },
+  "ENT 4251": {
+    "name": "PROGRAM AND POLICIES ON ENTERPRISE",
+    "units": 3
+  },
+  "ENT 4248": {
+    "name": "ELECTIVE 3- MICROFINANCING",
+    "units": 3
+  },
+  "ENT 4249": {
+    "name": "ELECTIVE 4- ENTREPRENURIAL LEADERSHIP IN AN",
+    "units": 3
+  },
+  "AR 1130": {
+    "name": "ARCHITECTURAL DESIGN 1 - INTRODUCTION TO DESIGN",
+    "units": 2
+  },
+  "AR 1131": {
+    "name": "GRAPHICS 1 - MECHANICAL DRAWING",
+    "units": 3
+  },
+  "AR 1132": {
+    "name": "VISUAL TECHNIQUE 1 - MONOCHROMATIC DRAWING",
+    "units": 2
+  },
+  "AR 1133": {
+    "name": "THEORY OF ARCHITECTURE 1",
+    "units": 3
+  },
+  "ESM 1148": {
+    "name": "SOLID MENSURATION",
+    "units": 3
+  },
+  "AR 1134": {
+    "name": "HISTORY OF ARCHITECTURE I",
+    "units": 3
+  },
+  "AR 1235": {
+    "name": "ARCHITECTURAL DESIGN 2 - CREATIVE DESIGN AND",
+    "units": 2
+  },
+  "AR 1236": {
+    "name": "GRAPHICS 2 - PERSPECTIVE, SHADES & SHADOWS",
+    "units": 3
+  },
+  "AR 1237": {
+    "name": "VISUAL TECHNIQUE 2 - COLOR RENDERING",
+    "units": 2
+  },
+  "AR 1238": {
+    "name": "THEORY OF ARCHITECTURE 2",
+    "units": 3
+  },
+  "AR 1239": {
+    "name": "ARCHITECTURAL INTERIORS",
+    "units": 2
+  },
+  "ESM 1249": {
+    "name": "DIFFERENTIAL CALCULUS",
+    "units": 3
+  },
+  "AR 2140": {
+    "name": "ARCHITECTURAL DESIGN 3 - CREATIVE DESIGN IN",
+    "units": 3
+  },
+  "AR 2141": {
+    "name": "VISUAL TECHNIQUE 3 - ARCHITECTURAL PRESENTATION",
+    "units": 2
+  },
+  "AR 2142": {
+    "name": "BUILDING UTILITIES 1 - PLUMBING AND SANITARY",
+    "units": 3
+  },
+  "AR 2143": {
+    "name": "BUILDING TECHNOLOGY 1 - BUILDING MATERIALS",
+    "units": 3
+  },
+  "ESM 2150": {
+    "name": "INTEGRAL CALCULUS",
+    "units": 3
+  },
+  "AR 2244": {
+    "name": "ARCHITECTURAL DESIGN 4 - SPACE PLANNING 1",
+    "units": 3
+  },
+  "AR 2245": {
+    "name": "BUILDING TECHNOLOGY 2 - CONSTRUCTION DRAWINGS IN",
+    "units": 3
+  },
+  "AR 2246": {
+    "name": "HISTORY OF ARCHITECTURE 2",
+    "units": 3
+  },
+  "AR 2247": {
+    "name": "TROPICAL DESIGN",
+    "units": 2
+  },
+  "CE 2272": {
+    "name": "ELEMENTARY SURVEYING",
+    "units": 3
+  },
+  "ESM 2251": {
+    "name": "STATICS OF RIGID BODIES FOR ARCHITECTURE",
+    "units": 3
+  },
+  "AR 3148": {
+    "name": "ARCHITECTURAL DESIGN 5 - SPACE PLANNING 2",
+    "units": 4
+  },
+  "AR 3149": {
+    "name": "BUILDING TECHNOLOGY 3 - CONSTRUCTION DRAWINGS IN",
+    "units": 3
+  },
+  "AR 3150": {
+    "name": "BUILDING UTILITIES 2 - ELECTRICAL, ELECTRONICS AND",
+    "units": 3
+  },
+  "AR 3151": {
+    "name": "COMPUTER-AIDED DESIGN & DRAFTING FOR",
+    "units": 3
+  },
+  "AR 3152": {
+    "name": "PROFESSIONAL PRACTICE 1 (LAWS AFFECTING THE",
+    "units": 3
+  },
+  "AR 3153": {
+    "name": "HISTORY OF ARCHITECTURE 3",
+    "units": 3
+  },
+  "ESM 3152": {
+    "name": "STRENGTH OF MATERIALS",
+    "units": 3
+  },
+  "AR 3254": {
+    "name": "ARCHITECTURAL DESIGN 6 - SITE DEVELOPMENT",
+    "units": 4
+  },
+  "AR 3255": {
+    "name": "BUILDING TECHNOLOGY 4 - SPECIFICATION WRITING &",
+    "units": 3
+  },
+  "AR 3256": {
+    "name": "COMPUTER-AIDED DESIGN & DRAFTING FOR",
+    "units": 3
+  },
+  "AR 3257": {
+    "name": "BUILDING UTILITIES 3 - ACOUSTICS AND LIGHTING",
+    "units": 3
+  },
+  "AR 3258": {
+    "name": "PLANNING 1 - SITE PLANNING & LANDSCAPE",
+    "units": 3
+  },
+  "AR 3259": {
+    "name": "HISTORY OF ARCHITECTURE 4",
+    "units": 3
+  },
+  "CE 3273": {
+    "name": "THEORY OF STRUCTURES",
+    "units": 3
+  },
+  "AR 4160": {
+    "name": "ARCHITECTURAL DESIGN 7 - COMMUNITY ARCHITECTURE",
+    "units": 5
+  },
+  "AR 4161": {
+    "name": "PLANNING 2 - FUNDAMENTALS OR URBAN DESIGN AND",
+    "units": 3
+  },
+  "AR 4162": {
+    "name": "RESEARCH METHODS FOR ARCHITECTURE",
+    "units": 3
+  },
+  "AR 4163": {
+    "name": "PROFESSIONAL PRACTICE 2 - (ADMINISTERING THE",
+    "units": 3
+  },
+  "CE 4174": {
+    "name": "STEEL AND TIMBER DESIGN",
+    "units": 3
+  },
+  "AR 4264": {
+    "name": "ARCHITECTURAL DESIGN 8 - DESIGN OF COMPLEX",
+    "units": 5
+  },
+  "AR 4265": {
+    "name": "PLANNING 3 - INTRODUCTION TO URBAN AND REGIONAL",
+    "units": 3
+  },
+  "AR 4266": {
+    "name": "BUILDING TECHNOLOGY 5 - ALTERNATIVE BUILDING",
+    "units": 3
+  },
+  "AR 4267": {
+    "name": "PROFESSIONAL PRACTICE 3 (GLOBAL PRACTICE FOR THE",
+    "units": 3
+  },
+  "AR 4268": {
+    "name": "SPECIALIZATION 1",
+    "units": 3
+  },
+  "AR 5169": {
+    "name": "ARCHITECTURAL DESIGN 9 - THESIS RESEARCH WRITING",
+    "units": 5
+  },
+  "AR 5170": {
+    "name": "BUSINESS MANAGEMENT & APPLICATION FOR",
+    "units": 3
+  },
+  "AR 5171": {
+    "name": "SPECIALIZATION 2",
+    "units": 3
+  },
+  "AR 5172": {
+    "name": "HOUSING",
+    "units": 2
+  },
+  "CE 4275": {
+    "name": "ARCHITECTURAL STRUCTURES (CONCRETE DESIGN)",
+    "units": 3
+  },
+  "AR 5273": {
+    "name": "ARCHITECTURAL DESIGN 10 - THESIS RESEARCH",
+    "units": 5
+  },
+  "AR 5274": {
+    "name": "BUSINESS MANAGEMENT & APPLICATION FOR",
+    "units": 3
+  },
+  "AR 5275": {
+    "name": "SPECIALIZATION 3",
+    "units": 3
+  },
+  "MGT 1130": {
+    "name": "MANAGEMENT AND ORGANIZATION",
+    "units": 3
+  },
+  "MGT 1231": {
+    "name": "ORGANIZATIONAL COMMUNICATION & PRESENTATION",
+    "units": 3
+  },
+  "BMTAX 2141": {
+    "name": "INCOME AND BUSINESS TAXATION",
+    "units": 3
+  },
+  "MGT 2133": {
+    "name": "MANAGEMENT OF PUBLIC ORGANIZATIONS AND",
+    "units": 3
+  },
+  "MGT 2255": {
+    "name": "GOOD GOVERNANCE AND SOCIAL RESPONSIBILITY",
+    "units": 3
+  },
+  "MGT 2234": {
+    "name": "MANAGEMENT OF PRIVATE ORGANIZATIONS AND FAMILY",
+    "units": 3
+  },
+  "MKTG 2265": {
+    "name": "ADVANCED MARKETING",
+    "units": 3
+  },
+  "ACC 3164": {
+    "name": "MANAGERIAL ACCOUNTING",
+    "units": 3
+  },
+  "BL 2151": {
+    "name": "LAW ON OBLIGATIONS AND CONTRACTS",
+    "units": 3
+  },
+  "MGT 3136": {
+    "name": "PROJECT MANAGEMENT",
+    "units": 3
+  },
+  "MGT 3135": {
+    "name": "BUSINESS RESEARCH",
+    "units": 3
+  },
+  "MGT 3257": {
+    "name": "INTERNATIONAL BUSINESS AND TRADE (INTERNATIONAL",
+    "units": 3
+  },
+  "MGT 3237": {
+    "name": "THESIS WRITING",
+    "units": 3
+  },
+  "MGT 3238": {
+    "name": "LOGISTICS, INVENTORY, AND CONTROL MANAGEMENT",
+    "units": 3
+  },
+  "ENTREP 3255": {
+    "name": "ENTREPRENEURSHIP AND NEW VENTURE MANAGEMENT",
+    "units": 3
+  },
+  "FIN 4156": {
+    "name": "SECURITIES MANAGEMENT",
+    "units": 3
+  },
+  "BL 4142": {
+    "name": "LABOR LAW",
+    "units": 3
+  },
+  "PRAC 4143": {
+    "name": "ADMINISTRATION AND OFFICE MANAGEMENT",
+    "units": 3
+  },
+  "MGT 4139": {
+    "name": "STRATEGIC MANAGEMENT AND BUSINESS POLICY",
+    "units": 3
+  },
+  "MGT 4140": {
+    "name": "MANAGEMENT CONSULTING",
+    "units": 3
+  },
+  "PRAC 4244": {
+    "name": "INTERNSHIP FOR MANAGEMENT",
+    "units": 6
+  },
+  "CHEM 1045": {
+    "name": "ANALYTICAL CHEMISTRY FOR ENGINEERS LEC",
+    "units": 4
+  },
+  "CHEM 1046": {
+    "name": "ANALYTICAL CHEMISTRY FOR ENGINEERS LAB",
+    "units": 1
+  },
+  "ESM 2039": {
+    "name": "COMPUTER FUNDAMENTALS & PROGRAMMING A",
+    "units": 1
+  },
+  "PHYS 1261": {
+    "name": "PHYSICS FOR ENGINEERS LEC",
+    "units": 3
+  },
+  "PHYS 1262": {
+    "name": "PHYSICS FOR ENGINEERS LAB",
+    "units": 2
+  },
+  "CHEM 2055": {
+    "name": "ORGANIC CHEMISTRY FOR ENGINEERS LEC",
+    "units": 4
+  },
+  "CHEM 2056": {
+    "name": "ORGANIC CHEMISTRY FOR ENGINEERS LAB",
+    "units": 1
+  },
+  "CHE 2130": {
+    "name": "CHEMICAL ENGINEERING CALCULATIONS",
+    "units": 3
+  },
+  "ESM 2038": {
+    "name": "ENGINEERING MECHANICS FOR CHE",
+    "units": 5
+  },
+  "CHE 2231": {
+    "name": "PHYSICAL CHEMISTRY FOR ENGINEERS 1 LEC",
+    "units": 2
+  },
+  "CHE 2232": {
+    "name": "PHYSICAL CHEMISTRY FOR ENGINEERS 1 LAB",
+    "units": 1
+  },
+  "CHE 2233": {
+    "name": "MOMENTUM TRANSFER",
+    "units": 3
+  },
+  "CHE 2234": {
+    "name": "FUNDAMENTALS OF MATERIALS SCIENCE & ENGINEERING",
+    "units": 3
+  },
+  "CHE 2235": {
+    "name": "ADVANCED ENGINEERING MATHEMATICS IN CHEMICAL",
+    "units": 3
+  },
+  "CHE 2236": {
+    "name": "COMPUTER APPLICATIONS IN CHE",
+    "units": 1
+  },
+  "CHE 3138": {
+    "name": "PHYSICAL CHEMISTRY FOR ENGINEERS 2 LEC",
+    "units": 2
+  },
+  "CHE 3139": {
+    "name": "PHYSICAL CHEMISTRY FOR ENGINEERS 2 LAB",
+    "units": 1
+  },
+  "CHE 3140": {
+    "name": "HEAT AND MASS TRANSFER",
+    "units": 4
+  },
+  "CHE 3141": {
+    "name": "CHE THERMODYNAMICS",
+    "units": 3
+  },
+  "CHE 3142": {
+    "name": "METHODS OF RESEARCH",
+    "units": 2
+  },
+  "EE 3168": {
+    "name": "BASIC ELECTRICAL & ELECTRONICS ENGINEERING LEC",
+    "units": 2
+  },
+  "EE 3169": {
+    "name": "BASIC ELECTRICAL & ELECTRONICS ENGINEERING LAB",
+    "units": 1
+  },
+  "CHE 3243": {
+    "name": "CHEMICAL REACTION ENGINEERING",
+    "units": 4
+  },
+  "CHE 3244": {
+    "name": "CHEMICAL ENGINEERING LAB 1",
+    "units": 1
+  },
+  "CHE 3245": {
+    "name": "PARTICLE TECHNOLOGY",
+    "units": 3
+  },
+  "CHE 3246": {
+    "name": "SOLUTION THERMODYNAMICS",
+    "units": 3
+  },
+  "CHE 3247": {
+    "name": "SEPARATION PROCESS",
+    "units": 3
+  },
+  "CHE 3248": {
+    "name": "CHEMICAL PROCESS INDUSTRIES",
+    "units": 4
+  },
+  "CHE 3249": {
+    "name": "TRACK SPECIALIZATION 1",
+    "units": 3
+  },
+  "CHE 3350": {
+    "name": "CHEMICAL ENGINEERING IMMERSION",
+    "units": 2
+  },
+  "CHE 4151": {
+    "name": "CHEMICAL ENGINEERING DESIGN 1",
+    "units": 2
+  },
+  "CHE 4152": {
+    "name": "CHEMICAL ENGINEERING LAB 2",
+    "units": 1
+  },
+  "CHE 4153": {
+    "name": "CHEMICAL ENGINEERING LAWS & ETHICS",
+    "units": 1
+  },
+  "CHE 4154": {
+    "name": "PROJECT STUDY",
+    "units": 2
+  },
+  "CHE 4155": {
+    "name": "PROCESS SAFETY",
+    "units": 1
+  },
+  "CHE 4156": {
+    "name": "TRACK SPECIALIZATION 2",
+    "units": 3
+  },
+  "CHE 4257": {
+    "name": "CHEMICAL ENGINEERING DESIGN 2",
+    "units": 3
+  },
+  "CHE 4258": {
+    "name": "BIOCHEMICAL ENGINEERING",
+    "units": 3
+  },
+  "CHE 4259": {
+    "name": "PROCESS DYNAMICS & CONTROL LEC",
+    "units": 2
+  },
+  "CHE 4260": {
+    "name": "PROCESS DYNAMICS & CONTROL LAB",
+    "units": 1
+  },
+  "CHE 4261": {
+    "name": "INDUSTRIAL WASTE MANAGEMENT & CONTROL",
+    "units": 3
+  },
+  "CHE 4262": {
+    "name": "CHEMICAL PROCESS LAB",
+    "units": 1
+  },
+  "CHE 4263": {
+    "name": "FIELD TRIPS & SEMINARS",
+    "units": 1
+  },
+  "CHE 4264": {
+    "name": "TRACK SPECIALIZATION 3",
+    "units": 3
+  },
+  "ESM 1032": {
+    "name": "ENGINEERING DRAWING AND PLANS",
+    "units": 1
+  },
+  "CE 1230": {
+    "name": "CIVIL ENGINEERING ORIENTATION",
+    "units": 2
+  },
+  "ESM 2041": {
+    "name": "COMPUTER FUNDAMENTALS AND PROGRAMMING B",
+    "units": 2
+  },
+  "CE 2131": {
+    "name": "FUNDAMENTALS OF SURVEYING LEC",
+    "units": 3
+  },
+  "CE 2132": {
+    "name": "FUNDAMENTALS OF SURVEYING LAB",
+    "units": 2
+  },
+  "CE 2233": {
+    "name": "CONSTRUCTION MATERIALS AND TESTING LEC",
+    "units": 2
+  },
+  "CE 2234": {
+    "name": "CONSTRUCTION MATERIALS AND TESTING LAB",
+    "units": 1
+  },
+  "CE 2235": {
+    "name": "BUILDING SYSTEMS DESIGN LEC",
+    "units": 2
+  },
+  "CE 2236": {
+    "name": "BUILDING SYSTEMS DESIGN LAB",
+    "units": 1
+  },
+  "CE 2237": {
+    "name": "ROUTE SURVEYING LEC",
+    "units": 3
+  },
+  "CE 2238": {
+    "name": "ROUTE SURVEYING LAB",
+    "units": 2
+  },
+  "CE 2239": {
+    "name": "GEOLOGY FOR CIVIL ENGINEERS",
+    "units": 2
+  },
+  "CE 2240": {
+    "name": "MECHANICS OF DEFORMABLE BODIES",
+    "units": 4
+  },
+  "CE 3141": {
+    "name": "STRUCTURAL THEORY LEC",
+    "units": 5
+  },
+  "CE 3142": {
+    "name": "STRUCTURAL THEORY LAB",
+    "units": 1
+  },
+  "CE 3143": {
+    "name": "NUMERICAL SOLUTION TO CE PROBLEMS LEC",
+    "units": 2
+  },
+  "CE 3144": {
+    "name": "NUMERICAL SOLUTION TO CE PROBLEMS LAB",
+    "units": 1
+  },
+  "CE 3145": {
+    "name": "HYDROLOGY",
+    "units": 2
+  },
+  "CE 3146": {
+    "name": "HIGHWAY AND RAILROAD ENGINEERING",
+    "units": 3
+  },
+  "CE 3147": {
+    "name": "METHODS OF RESEARCH FOR CE",
+    "units": 1
+  },
+  "CE 3248": {
+    "name": "GEOTECHNICAL ENGINEERING (SOIL MECHANICS) LEC",
+    "units": 3
+  },
+  "CE 3249": {
+    "name": "GEOTECHNICAL ENGINEERING (SOIL MECHANICS) LAB",
+    "units": 1
+  },
+  "CE 3250": {
+    "name": "CE PROJECT 1 LEC",
+    "units": 1
+  },
+  "CE 3251": {
+    "name": "CE PROJECT 1 LAB",
+    "units": 1
+  },
+  "CE 3252": {
+    "name": "CE LAW, ETHICS AND CONTRACTS",
+    "units": 2
+  },
+  "CE 3253": {
+    "name": "HYDRAULICS LEC",
+    "units": 5
+  },
+  "CE 3254": {
+    "name": "HYDRAULICS LAB",
+    "units": 1
+  },
+  "CE 3355": {
+    "name": "ON THE JOB TRAINING- 240 HRS.",
+    "units": 3
+  },
+  "CE 4158": {
+    "name": "CE PROJECT 2 LEC",
+    "units": 1
+  },
+  "CE 4159": {
+    "name": "CE PROJECT 2 LAB",
+    "units": 1
+  },
+  "CE 4160": {
+    "name": "PROFESSIONAL COURSE - SPECIALIZED 1",
+    "units": 3
+  },
+  "CE 4161": {
+    "name": "PROFESSIONAL COURSE - SPECIALIZED 2",
+    "units": 3
+  },
+  "CE 4162": {
+    "name": "PRINCIPLES OF TRANSPORTATION ENGINEERING",
+    "units": 3
+  },
+  "EE 4167": {
+    "name": "ENGINEERING UTILITIES 1",
+    "units": 3
+  },
+  "CE 4163": {
+    "name": "ENGINEERING UTILITIES 2",
+    "units": 3
+  },
+  "CE 4156": {
+    "name": "PRINCIPLES OF REINFORCED/PRESTRESSED CONC. LEC",
+    "units": 3
+  },
+  "CE 4157": {
+    "name": "PRINCIPLES OF REINFORCED/PRESTRESSED CONC. LAB",
+    "units": 1
+  },
+  "CE 4264": {
+    "name": "PRINCIPLES OF STEEL DESIGN LEC",
+    "units": 2
+  },
+  "CE 4265": {
+    "name": "PRINCIPLES OF STEEL DESIGN LAB",
+    "units": 1
+  },
+  "CE 4266": {
+    "name": "PROFESSIONAL COURSE - SPECIALIZED 3",
+    "units": 3
+  },
+  "CE 4267": {
+    "name": "PROFESSIONAL COURSE - SPECIALIZED 4",
+    "units": 3
+  },
+  "CE 4268": {
+    "name": "PROFESSIONAL COURSE - SPECIALIZED 5",
+    "units": 3
+  },
+  "CE 4269": {
+    "name": "QUANTITY SURVEYING LEC",
+    "units": 1
+  },
+  "CE 4270": {
+    "name": "QUANTITY SURVEYING LAB",
+    "units": 1
+  },
+  "CE 4271": {
+    "name": "CONSTRUCTION METHODS & PROJECT MANAGEMENT",
+    "units": 3
+  },
+  "CPE 1130": {
+    "name": "PROGRAMMING LOGIC AND DESIGN",
+    "units": 2
+  },
+  "CPE 1231": {
+    "name": "OBJECT-ORIENTED PROGRAMMING",
+    "units": 2
+  },
+  "CPE 1232": {
+    "name": "COMPUTER ENGINEERING AS A DISCIPLINE",
+    "units": 1
+  },
+  "CPE 2133": {
+    "name": "DISCRETE MATHEMATICS FOR ENGINEERS",
+    "units": 3
+  },
+  "CPE 2134": {
+    "name": "DATA STRUCTURES AND ALGORITHMS",
+    "units": 2
+  },
+  "CPE 2235": {
+    "name": "SOFTWARE DESIGN LEC",
+    "units": 3
+  },
+  "CPE 2236": {
+    "name": "SOFTWARE DESIGN LAB",
+    "units": 1
+  },
+  "CPE 2237": {
+    "name": "NUMERICAL METHODS LEC",
+    "units": 3
+  },
+  "CPE 2238": {
+    "name": "NUMERICAL METHODS LAB",
+    "units": 1
+  },
+  "CPE 3139": {
+    "name": "CPE ELECTIVE 1",
+    "units": 3
+  },
+  "CPE 3142": {
+    "name": "DATA AND DIGITAL COMMUNICATIONS",
+    "units": 3
+  },
+  "CPE 3143": {
+    "name": "COMPUTER ENGINEERING DRAFTING & DESIGN",
+    "units": 1
+  },
+  "CPE 3144": {
+    "name": "FEEDBACK AND CONTROL SYSTEMS",
+    "units": 3
+  },
+  "CPE 3145": {
+    "name": "INTRODUCTION TO HDL",
+    "units": 1
+  },
+  "CPE 3140": {
+    "name": "LOGIC CIRCUITS AND DESIGN LEC",
+    "units": 3
+  },
+  "CPE 3141": {
+    "name": "LOGIC CIRCUITS AND DESIGN LAB",
+    "units": 1
+  },
+  "CPE 3246": {
+    "name": "CPE ELECTIVE 2",
+    "units": 3
+  },
+  "CPE 3247": {
+    "name": "MICROPROCESSORS LEC",
+    "units": 3
+  },
+  "CPE 3248": {
+    "name": "MICROPROCESSORS LAB",
+    "units": 1
+  },
+  "CPE 3249": {
+    "name": "DIGITAL SIGNAL PROCESSING LEC",
+    "units": 3
+  },
+  "CPE 3250": {
+    "name": "DIGITAL SIGNAL PROCESSING LAB",
+    "units": 1
+  },
+  "CPE 3251": {
+    "name": "FUNDAMENTALS OF MIXED SIGNALS & SENSORS",
+    "units": 3
+  },
+  "CPE 3252": {
+    "name": "METHODS OF RESEARCH",
+    "units": 2
+  },
+  "CPE 3253": {
+    "name": "OPERATING SYSTEMS",
+    "units": 3
+  },
+  "CPE 3368": {
+    "name": "ON-THE-JOB TRAINING",
+    "units": 3
+  },
+  "CPE 4154": {
+    "name": "CPE ELECTIVE 3",
+    "units": 3
+  },
+  "CPE 4155": {
+    "name": "COMPUTER ARCHITECTURE & ORGANIZATION LEC",
+    "units": 3
+  },
+  "CPE 4156": {
+    "name": "COMPUTER ARCHITECTURE & ORGANIZATION LAB",
+    "units": 1
+  },
+  "CPE 4157": {
+    "name": "COMPUTER NETWORKS AND SECURITY LEC",
+    "units": 3
+  },
+  "CPE 4158": {
+    "name": "COMPUTER NETWORKS AND SECURITY LAB",
+    "units": 1
+  },
+  "CPE 4159": {
+    "name": "EMBEDDED SYSTEMS LEC",
+    "units": 3
+  },
+  "CPE 4160": {
+    "name": "EMBEDDED SYSTEMS LAB",
+    "units": 1
+  },
+  "CPE 4161": {
+    "name": "CPE LAWS AND PROFESSIONAL PRACTICE",
+    "units": 2
+  },
+  "CPE 4162": {
+    "name": "CPE PRACTICE ABND DESIGN 1",
+    "units": 1
+  },
+  "CPE 4163": {
+    "name": "BASIC OCCUPATIONAL HEALTH AND SAFETY",
+    "units": 3
+  },
+  "CPE 4264": {
+    "name": "EMERGING TECHNOLOGIES IN CPE",
+    "units": 3
+  },
+  "CPE 4265": {
+    "name": "SEMINARS AND FIELD TRIPS",
+    "units": 1
+  },
+  "CPE 4266": {
+    "name": "CPE PRACTICE AND DESIGN 2",
+    "units": 2
+  },
+  "ECE 1244": {
+    "name": "FOUNDATIONS OF EARLY CHILDHOOD EDUCATION",
+    "units": 3
+  },
+  "EDUC 2132": {
+    "name": "THE TEACHER AND THE COMMUNITY, SCHOOL CULTURE,",
+    "units": 3
+  },
+  "ECE 2145": {
+    "name": "CHILD DEVELOPMENT",
+    "units": 3
+  },
+  "ECE 2146": {
+    "name": "PLAY AND DEVELOPMENTALLY APPROPRIATE",
+    "units": 3
+  },
+  "ECE 2147": {
+    "name": "CHILDREN'S LITERATURE",
+    "units": 3
+  },
+  "ECE 2148": {
+    "name": "GUIDING CHILDREN'S BEHAVIOR AND MORAL",
+    "units": 3
+  },
+  "ECE 2149": {
+    "name": "HEALTH, NUTRITION AND SAFETY",
+    "units": 3
+  },
+  "ECE 2250": {
+    "name": "SCIENCE IN EARLY CHILDHOOD EDUCATION",
+    "units": 3
+  },
+  "ECE 2251": {
+    "name": "NUMERACY DEVELOPMENT",
+    "units": 3
+  },
+  "ECE 2252": {
+    "name": "INCLUSIVE EDUCATION IN EARLY CHILDHOOD SETTINGS",
+    "units": 3
+  },
+  "ECE 2253": {
+    "name": "SOCIAL STUDIES IN EARLY CHILDHOOD EDUCATION",
+    "units": 3
+  },
+  "EDUC 3138": {
+    "name": "BUILDING AND ENHANCING NEW LITERACIES ACROSS",
+    "units": 3
+  },
+  "ECE 3154": {
+    "name": "CREATIVE ARTS, MUSIC AND MOVEMENT IN EARLY",
+    "units": 3
+  },
+  "ECE 3155": {
+    "name": "SPECIAL TOPIC",
+    "units": 3
+  },
+  "ECE 3156": {
+    "name": "INFANT AND TODDLER PROGRAMS",
+    "units": 3
+  },
+  "ECE 3157": {
+    "name": "EARLY CHILDHOOD EDUCATION CURRICULUM MODELS",
+    "units": 3
+  },
+  "ECE 3158": {
+    "name": "CONTENT AND PEDAGOGY IN THE MOTHER",
+    "units": 3
+  },
+  "EDUC 3139": {
+    "name": "IGNATIAN PEDAGOGICAL PARADIGM",
+    "units": 3
+  },
+  "ECE 3159": {
+    "name": "RESEARCH IN EARLY CHILDHOOD EDUCATION 1",
+    "units": 3
+  },
+  "ECE 3262": {
+    "name": "LITERACY DEVELOPMENT",
+    "units": 3
+  },
+  "ECE 3263": {
+    "name": "RESEARCH IN EARLY CHILDHOOD EDUCATION 2",
+    "units": 3
+  },
+  "ECE 3264": {
+    "name": "FAMILY, SCHOOL AND COMMUNITY PARTNERSHIP",
+    "units": 3
+  },
+  "ECE 3265": {
+    "name": "MANAGEMENT OF EARLY CHILDHOOD CURRICULUM",
+    "units": 3
+  },
+  "ECE 3260": {
+    "name": "ASSESSMENT OF CHILDREN'S DEVELOPMENT AND",
+    "units": 3
+  },
+  "ECE 3261": {
+    "name": "TECHNOLOGY FOR TEACHING AND LEARNING 2-",
+    "units": 3
+  },
+  "EDUC 4141": {
+    "name": "FIELD STUDY 1",
+    "units": 3
+  },
+  "EDUC 4142": {
+    "name": "FIELD STUDY 2",
+    "units": 3
+  },
+  "ECE 4166": {
+    "name": "EARLY LEARNING ENVIRONMENT",
+    "units": 3
+  },
+  "EDUC 4243": {
+    "name": "TEACHING INTERNSHIP",
+    "units": 6
+  },
+  "BEED 2143": {
+    "name": "PAGTUTURO NG FILIPINO SA ELEMENTARYA",
+    "units": 3
+  },
+  "BEED 2144": {
+    "name": "TEACHING SCIENCE IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 2145": {
+    "name": "TEACHING MATH IN THE PRIMARY GRADES",
+    "units": 3
+  },
+  "BEED 2146": {
+    "name": "TEACHING SOCIAL STUDIES IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 2147": {
+    "name": "TEACHING PE AND HEALTH IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 2248": {
+    "name": "PAGTUTURO NG FILIPINO SA ELEMENTARYA",
+    "units": 3
+  },
+  "BEED 2249": {
+    "name": "TEACHING SCIENCE IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 2250": {
+    "name": "TEACHING MATH IN THE INTERMEDIATE GRADES",
+    "units": 3
+  },
+  "BEED 2251": {
+    "name": "TEACHING SOCIAL STUDIES IN ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 3156": {
+    "name": "RESEARCH IN EDUCATION 1",
+    "units": 3
+  },
+  "BEED 3152": {
+    "name": "EDUKASYONG PANTAHANAN AT PANGKABUHAYAN",
+    "units": 3
+  },
+  "BEED 3153": {
+    "name": "TEACHING ARTS IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 3154": {
+    "name": "TEACHING ENGLISH IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 3155": {
+    "name": "TEACHING MULTI-GRADE CLASSES",
+    "units": 3
+  },
+  "BEED 3258": {
+    "name": "EDUKASYONG PANTAHANAN AT PANGKABUHAYAN WITH",
+    "units": 3
+  },
+  "BEED 3259": {
+    "name": "TEACHING ENGLISH IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 3260": {
+    "name": "TECHNOLOGY FOR TEACHING IN ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 3257": {
+    "name": "CONTENT AND PEDAGOGY FOR THE MOTHER-TONGUE",
+    "units": 3
+  },
+  "BEED 3261": {
+    "name": "RESEARCH IN EDUCATION 2",
+    "units": 3
+  },
+  "BEED 4162": {
+    "name": "TEACHING MUSIC IN THE ELEMENTARY GRADES",
+    "units": 3
+  },
+  "BEED 4163": {
+    "name": "GOOD MANNERS AND RIGHT CONDUCT",
+    "units": 3
+  },
+  "CHEM 1037": {
+    "name": "INORGANIC CHEMISTRY FOR SCIENCE EDUCATION LEC",
+    "units": 3
+  },
+  "CHEM 1038": {
+    "name": "INORGANIC CHEMISTRY FOR SCIENCE EDUCATION LAB",
+    "units": 2
+  },
+  "CHEM 2053": {
+    "name": "ORGANIC CHEMISTRY FOR SCIENCE EDUCATION LEC",
+    "units": 3
+  },
+  "CHEM 2054": {
+    "name": "ORGANIC CHEMISTRY FOR SCIENCE EDUCATION LAB",
+    "units": 2
+  },
+  "SED 2157": {
+    "name": "ENVIRONMENTAL SCIENCE FOR SCIENCE EDUCATION",
+    "units": 3
+  },
+  "SED 2158": {
+    "name": "MICROBIOLOGY AND PARASITOLOGY FOR SCIENCE",
+    "units": 3
+  },
+  "SED 2159": {
+    "name": "MICROBIOLOGY AND PARASITOLOGY FOR SCIENCE",
+    "units": 1
+  },
+  "ES 2271": {
+    "name": "EARTH SCIENCE LEC",
+    "units": 3
+  },
+  "CHEM 2061": {
+    "name": "BIOCHEMISTRY FOR SCIENCE EDUCATION",
+    "units": 3
+  },
+  "SED 2259": {
+    "name": "THERMODYNAMICS LEC",
+    "units": 3
+  },
+  "SED 2260": {
+    "name": "THERMODYNAMICS LAB",
+    "units": 1
+  },
+  "SED 3161": {
+    "name": "FLUID MECHANICS",
+    "units": 3
+  },
+  "SED 3162": {
+    "name": "ANATOMY AND PHYSIOLOGY FOR SCIENCE EDUCATION",
+    "units": 3
+  },
+  "SED 3163": {
+    "name": "ANATOMY AND PHYSIOLOGY FOR SCIENCE EDUCATION",
+    "units": 1
+  },
+  "SED 3164": {
+    "name": "METEOROLOGY",
+    "units": 3
+  },
+  "SED 3270": {
+    "name": "THE TEACHING OF SCIENCE",
+    "units": 3
+  },
+  "SED 3269": {
+    "name": "ASTRONOMY",
+    "units": 3
+  },
+  "SED 3265": {
+    "name": "TECHNOLOGY FOR TEACHING AND LEARNING 2",
+    "units": 3
+  },
+  "SED 3266": {
+    "name": "RESEARCH IN SCIENCE TEACHING 1",
+    "units": 3
+  },
+  "CHEM 3047": {
+    "name": "ANALYTICAL CHEMISTRY FOR SCIENCE EDUCATION LEC",
+    "units": 3
+  },
+  "CHEM 3048": {
+    "name": "ANALYTICAL CHEMISTRY FOR SCIENCE EDUCATION LAB",
+    "units": 2
+  },
+  "SED 3267": {
+    "name": "ELECTRICITY AND MAGNETISM LEC",
+    "units": 3
+  },
+  "SED 3268": {
+    "name": "ELECTRICITY AND MAGNETISM LAB",
+    "units": 1
+  },
+  "SED 4171": {
+    "name": "WAVES AND OPTICS LEC",
+    "units": 3
+  },
+  "SED 4172": {
+    "name": "WAVES AND OPTICS LAB",
+    "units": 1
+  },
+  "SED 4173": {
+    "name": "MODERN PHYSICS",
+    "units": 3
+  },
+  "SED 4174": {
+    "name": "RESEARCH IN SCIENCE TEACHING 2",
+    "units": 3
+  },
+  "ENGL 1243": {
+    "name": "INTRODUCTION TO LINGUISTICS",
+    "units": 3
+  },
+  "ENGL 2144": {
+    "name": "LANGUAGE, CULTURE, AND SOCIETY",
+    "units": 3
+  },
+  "ENGL 2145": {
+    "name": "CHILDREN AND ADOLESCENT LITERATURE",
+    "units": 3
+  },
+  "ENGL 2148": {
+    "name": "ENGLISH ELECTIVE 2",
+    "units": 3
+  },
+  "ENGL 2146": {
+    "name": "ENGLISH ELECTIVE 1",
+    "units": 3
+  },
+  "ENGL 2147": {
+    "name": "STRUCTURE OF ENGLISH",
+    "units": 3
+  },
+  "ENGL 2249": {
+    "name": "SURVEY OF THE PHILIPPINE LITERATURE IN ENGLISH",
+    "units": 3
+  },
+  "ENGL 2250": {
+    "name": "SURVEY OF AFRO-ASIAN LITERATURE",
+    "units": 3
+  },
+  "ENGL 2252": {
+    "name": "MYTHOLOGY AND FOLKLORE",
+    "units": 3
+  },
+  "ENGL 2253": {
+    "name": "SPEECH AND THEATER ARTS",
+    "units": 3
+  },
+  "ENGL 2251": {
+    "name": "PRINCIPLES AND THEORIES OF LANGUAGE ACQUISITION",
+    "units": 3
+  },
+  "ENGL 3156": {
+    "name": "LANGUAGE EDUCATION RESEARCH 1",
+    "units": 3
+  },
+  "ENGL 3154": {
+    "name": "CONTEMPORARY, POPULAR, AND EMERGENT",
+    "units": 3
+  },
+  "ENGL 3155": {
+    "name": "TEACHING AND ASSESSMENT OF GRAMMAR",
+    "units": 3
+  },
+  "ENGL 3157": {
+    "name": "SURVEY OF ENGLISH AND AMERICAN LITERATURE",
+    "units": 3
+  },
+  "ENGL 3158": {
+    "name": "LANGUAGE PROGRAMS AND POLICIES IN MULTILINGUAL",
+    "units": 3
+  },
+  "ENGL 3259": {
+    "name": "TECHNOLOGY FOR TEACHER AND LEARNING 2",
+    "units": 3
+  },
+  "ENGL 3260": {
+    "name": "LITERARY CRITICISM",
+    "units": 3
+  },
+  "ENGL 3261": {
+    "name": "TECHNICAL WRITING",
+    "units": 3
+  },
+  "ENGL 3262": {
+    "name": "TEACHING AND ASSESSMENT OF THE MACROSKILLS",
+    "units": 3
+  },
+  "ENGL 3263": {
+    "name": "LANGUAGE EDUCATION RESEARCH 2",
+    "units": 3
+  },
+  "ENGL 3264": {
+    "name": "CAMPUS JOURNALISM",
+    "units": 3
+  },
+  "ENGL 4165": {
+    "name": "LANGUAGE LEARNING MATERIALS DEVELOPMENT",
+    "units": 3
+  },
+  "ENGL 4166": {
+    "name": "TEACHING AND ASSESSMENT OF LITERATURE STUDIES",
+    "units": 3
+  },
+  "MATH 1159": {
+    "name": "COLLEGE AND ADVANCED ALGEBRA",
+    "units": 3
+  },
+  "MATH 1260": {
+    "name": "TRIGONOMETRY",
+    "units": 3
+  },
+  "MATH 1261": {
+    "name": "PLANE AND SOLID GEOMETRY",
+    "units": 3
+  },
+  "MATH 2162": {
+    "name": "CALCULUS 1 WITH ANALYTIC GEOMETRY",
+    "units": 4
+  },
+  "MATH 2163": {
+    "name": "LOGIC AND SET THEORY",
+    "units": 3
+  },
+  "MATH 2164": {
+    "name": "HISTORY OF MATH",
+    "units": 3
+  },
+  "MATH 2265": {
+    "name": "NUMBER THEORY",
+    "units": 3
+  },
+  "MATH 2266": {
+    "name": "MATHEMATICS OF INVESTMENT",
+    "units": 3
+  },
+  "MATH 3167": {
+    "name": "ELEMENTARY STATISTICS AND PROBABILITY",
+    "units": 3
+  },
+  "MATH 3168": {
+    "name": "PROBLEM SOLVING, MATHEMATICAL INVESTIGATIONS",
+    "units": 3
+  },
+  "MATH 4149": {
+    "name": "MODERN GEOMETRY",
+    "units": 3
+  },
+  "MATH 3273": {
+    "name": "RESEARCH IN MATHEMATICS 1",
+    "units": 3
+  },
+  "MATH 3269": {
+    "name": "TECHNOLOGY FOR TEACHING AND LEARNING 2",
+    "units": 3
+  },
+  "MATH 3271": {
+    "name": "ADVANCED STATISTICS",
+    "units": 3
+  },
+  "MATH 3272": {
+    "name": "PRINCIPLES AND STRATEGIES IN TEACHING",
+    "units": 3
+  },
+  "MATH 3270": {
+    "name": "ABSTRACT ALGEBRA",
+    "units": 3
+  },
+  "MATH 4174": {
+    "name": "RESEARCH IN MATHEMATICS 2",
+    "units": 3
+  },
+  "MATH 4175": {
+    "name": "ASSESSMENT AND EVALUATION IN MATHEMATICS",
+    "units": 3
+  },
+  "SSED 1243": {
+    "name": "GEOGRAPHY 1",
+    "units": 3
+  },
+  "SSED 2144": {
+    "name": "FOUNDATION OF SOCIAL STUDIES",
+    "units": 3
+  },
+  "SSED 2145": {
+    "name": "GEOGRAPHY 2",
+    "units": 3
+  },
+  "SSED 2147": {
+    "name": "ASIAN STUDIES",
+    "units": 3
+  },
+  "SSED 2148": {
+    "name": "SS ELECTIVE 1",
+    "units": 3
+  },
+  "SSED 2249": {
+    "name": "GEOGRAPHY 3",
+    "units": 3
+  },
+  "SSED 2250": {
+    "name": "WORLD HISTORY 1",
+    "units": 3
+  },
+  "SSED 2251": {
+    "name": "PLACES AND LANDSCAPE IN THE CHANGING WORLD",
+    "units": 3
+  },
+  "SSED 3153": {
+    "name": "SOCIO-CULTURAL ANTHROPOLOGY",
+    "units": 3
+  },
+  "SSED 3154": {
+    "name": "WORLD HISTORY 2",
+    "units": 3
+  },
+  "SSED 3156": {
+    "name": "PRODUCTION OF SOCIAL STUDIES INSTRUCTIONAL",
+    "units": 3
+  },
+  "SSED 3157": {
+    "name": "LAW RELATED STUDIES",
+    "units": 3
+  },
+  "SSED 3158": {
+    "name": "TEACHING APPROACHES IN SECONDARY SOCIAL STUDIES",
+    "units": 3
+  },
+  "SSED 3259": {
+    "name": "TECHNOLOGY FOR TEACHING AND LEARNING 2",
+    "units": 3
+  },
+  "SSED 3260": {
+    "name": "COMPARATIVE GOVERNMENT AND POLITICS",
+    "units": 3
+  },
+  "SSED 3261": {
+    "name": "COMPARATIVE ECONOMIC PLANNING",
+    "units": 3
+  },
+  "SSED 3262": {
+    "name": "INTEGRATIVE METHODS IN TEACHING SOCIAL SCIENCE",
+    "units": 3
+  },
+  "SSED 3263": {
+    "name": "TRENDS AND ISSUES IN SOCIAL STUDIES",
+    "units": 3
+  },
+  "SSED 3264": {
+    "name": "RESEARCH IN SOCIAL STUDIES 1",
+    "units": 3
+  },
+  "SSED 3265": {
+    "name": "SS ELECTIVE 2",
+    "units": 3
+  },
+  "SSED 4167": {
+    "name": "RESEARCH IN SOCIAL STUDIES 2",
+    "units": 3
+  },
+  "SSED 4166": {
+    "name": "ASSESSMENT AND EVALUATION IN THE SOCIAL SCIENCES",
+    "units": 3
+  },
+  "EE 1230": {
+    "name": "BUILDING WIRING TECHNOLOGY AND MOTOR CONTROLS",
+    "units": 2
+  },
+  "EE 2131": {
+    "name": "ELECTRICAL CIRCUITS 1 LEC",
+    "units": 3
+  },
+  "EE 2132": {
+    "name": "ELECTRICAL CIRCUITS 1 LAB",
+    "units": 1
+  },
+  "ESM 2037": {
+    "name": "Engineering Mechanics",
+    "units": 3
+  },
+  "EE 2233": {
+    "name": "ELECTRICAL CIRCUITS 2 LEC",
+    "units": 3
+  },
+  "EE 2234": {
+    "name": "ELECTRICAL CIRCUITS 2 LAB",
+    "units": 1
+  },
+  "EE 2235": {
+    "name": "ELECTROMAGNETICS",
+    "units": 4
+  },
+  "EE 2236": {
+    "name": "ENGINEERING MATHEMATICS FOR EE",
+    "units": 3
+  },
+  "ESM 2046": {
+    "name": "FUNDAMENTALS OF DEFORMABLE BODIES",
+    "units": 2
+  },
+  "CPE 2272": {
+    "name": "ADVANCED COMPUTER PROGRAMMING",
+    "units": 1
+  },
+  "ECE 2230": {
+    "name": "ELECTRONIC DEVICES & CIRCUITS LEC",
+    "units": 3
+  },
+  "ECE 2231": {
+    "name": "ELECTRONIC DEVICES AND CIRCUITS LEC",
+    "units": 3
+  },
+  "EE 3137": {
+    "name": "ELECTRICAL MACHINES 1 LEC",
+    "units": 2
+  },
+  "EE 3138": {
+    "name": "ELECTRICAL MACHINES 1 LAB",
+    "units": 1
+  },
+  "EE 3139": {
+    "name": "EE LAWS, CODES AND PROFESSIONAL ETHICS",
+    "units": 2
+  },
+  "EE 3140": {
+    "name": "NUMERICAL METHODS AND ANALYSIS LEC",
+    "units": 2
+  },
+  "EE 3141": {
+    "name": "NUMERICAL METHODS AND ANALYSIS LAB",
+    "units": 1
+  },
+  "CPE 3173": {
+    "name": "LOGIC CIRCUITS AND SWITCHING THEORY LEC",
+    "units": 2
+  },
+  "CPE 3174": {
+    "name": "LOGIC CIRCUITS AND SWITCHING THEORY LAB",
+    "units": 1
+  },
+  "ESM 3047": {
+    "name": "FLUID MECHANICS",
+    "units": 2
+  },
+  "ECE 3266": {
+    "name": "FUNDAMENTALS OF ELECTRONIC COMMUNICATIONS",
+    "units": 3
+  },
+  "ECE 4264": {
+    "name": "INDUSTRIAL ELECTRONICS LEC",
+    "units": 3
+  },
+  "ECE 4265": {
+    "name": "INDUSTRIAL ELECTRONICS LAB",
+    "units": 1
+  },
+  "EE 3242": {
+    "name": "ELECTRICAL MACHINES 2 LEC",
+    "units": 3
+  },
+  "EE 3243": {
+    "name": "ELECTRICAL MACHINES 2 LAB",
+    "units": 1
+  },
+  "EE 3244": {
+    "name": "ELECTRICAL APPARATUS AND DEVICES LEC",
+    "units": 2
+  },
+  "EE 3245": {
+    "name": "ELECTRICAL APPARATUS AND DEVICES LAB",
+    "units": 1
+  },
+  "EE 3246": {
+    "name": "ELECTRICAL STANDARDS AND PRACTICES",
+    "units": 1
+  },
+  "EE 3247": {
+    "name": "RESEARCH METHODS",
+    "units": 1
+  },
+  "CHE 3265": {
+    "name": "MATERIAL SCIENCE AND ENGINEERING",
+    "units": 2
+  },
+  "CPE 3275": {
+    "name": "MICROPROCESSOR SYSTEMS",
+    "units": 2
+  },
+  "EE 3348": {
+    "name": "ON-THE-JOB-TRAINING",
+    "units": 2
+  },
+  "EE 4149": {
+    "name": "ELECTRICAL SYSTEMS AND ILLUMINATION ENGINEERING",
+    "units": 3
+  },
+  "EE 4150": {
+    "name": "ELECTRICAL SYSTEMS AND ILLUMINATION ENGINEERING",
+    "units": 2
+  },
+  "EE 4151": {
+    "name": "FEEDBACK CONTROL SYSTEMS",
+    "units": 2
+  },
+  "EE 4152": {
+    "name": "POWER SYSTEMS ANALYSIS LEC",
+    "units": 3
+  },
+  "EE 4153": {
+    "name": "POWER SYSTEMS ANALYSIS LAB",
+    "units": 1
+  },
+  "EE 4154": {
+    "name": "RESEARCH PROJECT OR CAPSTONE DESIGN PROJECT 1",
+    "units": 1
+  },
+  "EE 4155": {
+    "name": "MANAGEMENT OF ENGINEERING PROJECTS",
+    "units": 2
+  },
+  "EE 4156": {
+    "name": "PROFESSIONAL ELECTIVE 1",
+    "units": 3
+  },
+  "EE 4257": {
+    "name": "DISTRIBUTION SYSTEMS AND SUBSTATION DESIGN LEC",
+    "units": 2
+  },
+  "EE 4258": {
+    "name": "DISTRIBUTION SYSTEMS AND SUBSTATION DESIGN LAB",
+    "units": 1
+  },
+  "EE 4259": {
+    "name": "FUNDAMENTALS OF POWER PLANT ENGINEERING DESIGN",
+    "units": 1
+  },
+  "EE 4260": {
+    "name": "INSTRUMENTATION AND CONTROL LEC",
+    "units": 2
+  },
+  "EE 4261": {
+    "name": "INSTRUMENTATION AND CONTROL LAB",
+    "units": 1
+  },
+  "EE 4262": {
+    "name": "RESEARCH PROJECT OR CAPSTONE DESIGN PROJECT 2",
+    "units": 1
+  },
+  "EE 4263": {
+    "name": "SEMINARS / COLLOQUIA",
+    "units": 1
+  },
+  "EE 4264": {
+    "name": "PROFESSIONAL ELECTIVE 2",
+    "units": 3
+  },
+  "ECE 1230": {
+    "name": "ELECTRONIC PRODUCT DESIGN AND ASSEMBLY",
+    "units": 2
+  },
+  "EE 2267": {
+    "name": "AC CIRCUITS LEC",
+    "units": 3
+  },
+  "EE 2268": {
+    "name": "AC CIRCUITS LAB",
+    "units": 1
+  },
+  "ECE 2232": {
+    "name": "ELECTRONIC DEVICES AND CIRCUITS LAB",
+    "units": 1
+  },
+  "ECE 2233": {
+    "name": "ADVANCED ENGINEERING MATHEMATICS FOR ECE",
+    "units": 3
+  },
+  "ECE 2234": {
+    "name": "ELECTROMAGNETICS FOR ECE",
+    "units": 3
+  },
+  "ECE 3135": {
+    "name": "ELECTRONIC CIRCUIT ANALYSIS & DESIGN LEC",
+    "units": 3
+  },
+  "ECE 3136": {
+    "name": "ELECTRONIC CIRCUIT ANALYSIS & DESIGN LAB",
+    "units": 1
+  },
+  "ECE 3137": {
+    "name": "PRINCIPLES OF COMMUNICATION SYSTEMS LEC",
+    "units": 3
+  },
+  "ECE 3138": {
+    "name": "PRINCIPLES OF COMMUNICATION SYSTEMS LAB",
+    "units": 1
+  },
+  "ECE 3139": {
+    "name": "METHODS OF RESEARCH FOR ECE",
+    "units": 1
+  },
+  "ECE 3140": {
+    "name": "NUMERICAL METHODS FOR ECE",
+    "units": 3
+  },
+  "EE 3165": {
+    "name": "ELECTRICAL MACHINES",
+    "units": 3
+  },
+  "ECE 3241": {
+    "name": "DIGITAL ELECTRONICS LEC",
+    "units": 3
+  },
+  "ECE 3242": {
+    "name": "DIGITAL ELECTRONICS LAB",
+    "units": 1
+  },
+  "ECE 3243": {
+    "name": "DIGITAL COMMUNICATION SYSTEMS LEC",
+    "units": 3
+  },
+  "ECE 3244": {
+    "name": "DIGITAL COMMUNICATION SYSTEMS LAB",
+    "units": 1
+  },
+  "ECE 3245": {
+    "name": "FEEDBACK AND CONTROL SYSTEMS LEC",
+    "units": 3
+  },
+  "ECE 3246": {
+    "name": "FEEDBACK AND CONTROL SYSTEMS LAB",
+    "units": 1
+  },
+  "ECE 3247": {
+    "name": "ECE LAWS, CODES AND CONTRACTS",
+    "units": 2
+  },
+  "ECE 3348": {
+    "name": "ON-THE-JOB TRAINING",
+    "units": 2
+  },
+  "ECE 4149": {
+    "name": "INDUSTRIAL ELECTRONICS LEC",
+    "units": 3
+  },
+  "ECE 4150": {
+    "name": "INDUSTRIAL ELECTRONICS LAB",
+    "units": 1
+  },
+  "ECE 4151": {
+    "name": "TRANSMISSION LINES AND ANTENNAS LEC",
+    "units": 3
+  },
+  "ECE 4152": {
+    "name": "TRANSMISSION LINES AND ANTENNAS LAB",
+    "units": 1
+  },
+  "ECE 4153": {
+    "name": "ECE CAPSTONE DESIGN PROJECT 1",
+    "units": 1
+  },
+  "ECE 4154": {
+    "name": "DIGITAL SIGNAL PROCESSING LEC",
+    "units": 3
+  },
+  "ECE 4155": {
+    "name": "DIGITAL SIGNAL PROCESSING LAB",
+    "units": 1
+  },
+  "ECE 4156": {
+    "name": "MANAGEMENT OF ENGINEERING PROJECTS",
+    "units": 2
+  },
+  "ECE 4157": {
+    "name": "PROFESSIONAL ELECTIVE 1",
+    "units": 3
+  },
+  "ECE 4258": {
+    "name": "ECE CAPSTONE DESIGN PROJECT 2",
+    "units": 2
+  },
+  "ECE 4259": {
+    "name": "DATA COMMUNICATIONS LEC",
+    "units": 3
+  },
+  "ECE 4260": {
+    "name": "DATA COMMUNICATIONS LAB",
+    "units": 1
+  },
+  "ECE 4261": {
+    "name": "SEMINARS AND COLLOQUIA FOR ECE",
+    "units": 1
+  },
+  "ECE 4262": {
+    "name": "PROFESSIONAL ELECTIVE 2",
+    "units": 3
+  },
+  "ECE 4263": {
+    "name": "PROFESSIONAL ELECTIVE 3",
+    "units": 3
+  },
+  "ENT 1231": {
+    "name": "MANUFACTURING PROCESS MANAGEMENT",
+    "units": 3
+  },
+  "ENT 2134": {
+    "name": "FOOD, TOURISM AND SERVICE",
+    "units": 3
+  },
+  "ENT 2235": {
+    "name": "TECHNOPRENEURSHIP",
+    "units": 3
+  },
+  "ENT 2139": {
+    "name": "BUSINESS OPPORTUNITIES",
+    "units": 3
+  },
+  "ENT 2141": {
+    "name": "MARKET RESEARCH AND CONSUMER BEHAVIOR",
+    "units": 3
+  },
+  "ENT 2140": {
+    "name": "PRICING AND COSTING",
+    "units": 3
+  },
+  "ENT 2242": {
+    "name": "BUSINESS PLANNING",
+    "units": 6
+  },
+  "ENT 2243": {
+    "name": "INTERNATIONAL BUSINESS AND TRADE (IMPORT AND",
+    "units": 3
+  },
+  "MGT 4261": {
+    "name": "OPERATION MANAGEMENT AND TQM",
+    "units": 3
+  },
+  "ENT 4147": {
+    "name": "ELECTIVE 2- EVENTS MANAGEMENT AND ADVERTISING",
+    "units": 3
+  },
+  "ACC 1261": {
+    "name": "ACCOUNTING FOR CORPORATION",
+    "units": 3
+  },
+  "FIN 1250": {
+    "name": "MACROECONOMICS",
+    "units": 3
+  },
+  "ACC 2162": {
+    "name": "FINANCIAL ANALYSIS AND REPORTING",
+    "units": 3
+  },
+  "FIN 2132": {
+    "name": "BANKING AND FINANCIAL INSTITUTIONS",
+    "units": 3
+  },
+  "FIN 2133": {
+    "name": "FINANCIAL MANAGEMENT",
+    "units": 3
+  },
+  "FIN 2134": {
+    "name": "MONETARY POLICY AND CENTRAL BANKING",
+    "units": 3
+  },
+  "FIN-ELEC 2247": {
+    "name": "BEHAVIORAL FINANCE",
+    "units": 3
+  },
+  "FIN-ELEC 3251": {
+    "name": "PERSONAL FINANCE",
+    "units": 3
+  },
+  "FIN-ELEC 2248": {
+    "name": "FINANCE IN ASIA",
+    "units": 3
+  },
+  "FIN 3137": {
+    "name": "CORPORATE FINANCE",
+    "units": 3
+  },
+  "FIN 3138": {
+    "name": "CREDIT AND COLLECTION",
+    "units": 3
+  },
+  "FIN-ELEC 3149": {
+    "name": "MUTUAL FUND",
+    "units": 3
+  },
+  "FIN 3139": {
+    "name": "SPECIAL TOPICS IN FINANCIAL MANAGEMENT",
+    "units": 3
+  },
+  "FIN 3140": {
+    "name": "CAPITAL MARKETS",
+    "units": 3
+  },
+  "FIN 2236": {
+    "name": "INVESTMENT ANALYSIS",
+    "units": 3
+  },
+  "FIN 411": {
+    "name": "PUBLIC FINANCE",
+    "units": 3
+  },
+  "FIN 3241": {
+    "name": "RESEARCH IN FINANCE",
+    "units": 3
+  },
+  "FIN 3242": {
+    "name": "PORTFOLIO MANAGEMENT",
+    "units": 3
+  },
+  "FIN 4143": {
+    "name": "THESIS WRITING",
+    "units": 3
+  },
+  "FIN 4144": {
+    "name": "INTRODUCTION TO INTERNSHIP",
+    "units": 3
+  },
+  "FIN 4246": {
+    "name": "INTERNSHIP",
+    "units": 6
+  },
+  "HRM 2130": {
+    "name": "HR REPORTS AND CORRESPONDENCE",
+    "units": 3
+  },
+  "HRM 2233": {
+    "name": "THEORY AND PRINCIPLES OF TESTING",
+    "units": 3
+  },
+  "BL 2252": {
+    "name": "LABOR LAW AND LEGISLATION",
+    "units": 3
+  },
+  "HRM 3134": {
+    "name": "RECRUITMENT AND SELECTION",
+    "units": 3
+  },
+  "HRM 3135": {
+    "name": "APPLIED PSYCHOLOGY IN HUMAN RESOURCE",
+    "units": 3
+  },
+  "HRM 3136": {
+    "name": "HR INFORMATION SYSTEM",
+    "units": 5
+  },
+  "HRM 3138": {
+    "name": "LABOR RELATIONS AND NEGOTIATIONS",
+    "units": 3
+  },
+  "HRM 3139": {
+    "name": "JOB ANALYSIS AND JOB DESIGN",
+    "units": 3
+  },
+  "HRM 3240": {
+    "name": "ADMINISTRATIVE AND OFFICE MANAGEMENT",
+    "units": 3
+  },
+  "HRM 3241": {
+    "name": "RESEARCH METHOD IN HRM",
+    "units": 3
+  },
+  "HRM 3242": {
+    "name": "COMPENSATION ADMINISTRATION",
+    "units": 3
+  },
+  "HRM 3244": {
+    "name": "STRATEGIC HUMAN RESOURCE MANAGEMENT",
+    "units": 3
+  },
+  "HRM 3245": {
+    "name": "HR WORKFORCE PLANNING",
+    "units": 3
+  },
+  "HRFIN 3254": {
+    "name": "PERSONAL FINANCE",
+    "units": 3
+  },
+  "HRM 3243": {
+    "name": "TRAINING AND DEVELOPMENT",
+    "units": 3
+  },
+  "HRM 4150": {
+    "name": "THESIS WRITING FOR HRM",
+    "units": 3
+  },
+  "HRM 4147": {
+    "name": "SPECIAL TOPICS IN HRM: PERFORMANCE MANAGEMENT",
+    "units": 3
+  },
+  "HRINT 4157": {
+    "name": "INTERNSHIP 1 FOR HRDM",
+    "units": 3
+  },
+  "HRINT 4258": {
+    "name": "INTERNSHIP 2 FOR HRDM",
+    "units": 3
+  },
+  "HRM 4248": {
+    "name": "ORGANIZATIONAL DEVELOPMENT",
+    "units": 3
+  },
+  "HRM 4249": {
+    "name": "HR TALENT MANAGEMENT",
+    "units": 3
+  },
+  "IE 1231": {
+    "name": "STATISTICAL ANALYSIS FOR INDUSTRIAL ENGINEERS",
+    "units": 3
+  },
+  "IE 1232": {
+    "name": "PRINCIPLES OF ECONOMICS",
+    "units": 3
+  },
+  "IE 1233": {
+    "name": "INDUSTRIAL ORGANIZATION AND MANAGEMENT",
+    "units": 3
+  },
+  "IE 2134": {
+    "name": "INDUSTRIAL MATERIALS AND PROCESSES LEC",
+    "units": 2
+  },
+  "IE 2135": {
+    "name": "INDUSTRIAL MATERIALS AND PROCESSES LAB",
+    "units": 1
+  },
+  "IE 2136": {
+    "name": "STATISTICAL ANALYSIS FOR INDUSTRIAL ENGINEERS 2",
+    "units": 3
+  },
+  "IE 2237": {
+    "name": "ADVANCED MATHEMATICS FOR INDUSTRIAL",
+    "units": 3
+  },
+  "IE 2238": {
+    "name": "WORK STUDY AND MEASUREMENT LEC",
+    "units": 3
+  },
+  "IE 2239": {
+    "name": "WORK STUDY AND MEASUREMENT LAB",
+    "units": 2
+  },
+  "IE 2240": {
+    "name": "FINANCIAL ACCOUNTING",
+    "units": 5
+  },
+  "IE 3141": {
+    "name": "OPERATIONS RESEARCH 1",
+    "units": 3
+  },
+  "IE 3142": {
+    "name": "QUALITY MANAGEMENT SYSTEMS",
+    "units": 3
+  },
+  "IE 3143": {
+    "name": "ERGONOMICS 1 LEC",
+    "units": 2
+  },
+  "IE 3144": {
+    "name": "ERGONOMICS 1 LAB",
+    "units": 1
+  },
+  "IE 3145": {
+    "name": "MANAGERIAL ACCOUNTING",
+    "units": 5
+  },
+  "IE 3246": {
+    "name": "OPERATIONS RESEARCH 2",
+    "units": 2
+  },
+  "IE 3247": {
+    "name": "OPERATIONS MANAGEMENT LEC",
+    "units": 4
+  },
+  "IE 3248": {
+    "name": "OPERATIONS MANAGEMENT LAB",
+    "units": 2
+  },
+  "IE 3249": {
+    "name": "ERGONOMICS LEC",
+    "units": 2
+  },
+  "IE 3250": {
+    "name": "ERGONOMICS 2 LAB",
+    "units": 1
+  },
+  "IE 3351": {
+    "name": "IE INDUSTRY IMMERSION (240 HOURS)",
+    "units": 3
+  },
+  "IE 4151": {
+    "name": "SUPPLY CHAIN MANAGEMENT",
+    "units": 3
+  },
+  "IE 4152": {
+    "name": "INFORMATION SYSTEMS",
+    "units": 3
+  },
+  "IE 4153": {
+    "name": "SYSTEMS ENGINEERING",
+    "units": 3
+  },
+  "IE 4154": {
+    "name": "IE CAPSTONE PROJECT LEC 1",
+    "units": 2
+  },
+  "IE 4155": {
+    "name": "IE CAPSTONE PROJECT LAB 1",
+    "units": 1
+  },
+  "IE 4156": {
+    "name": "INDUSTRIAL ENGINEERING ELECTIVE 1",
+    "units": 3
+  },
+  "IE 4257": {
+    "name": "IE CAPSTONE PROJECT LEC",
+    "units": 1
+  },
+  "IE 4258": {
+    "name": "IE CAPSTONE PROJECT LAB",
+    "units": 2
+  },
+  "IE 4261": {
+    "name": "INDUSTRIAL ENGINEERING ELECTIVE 2",
+    "units": 3
+  },
+  "IE 4262": {
+    "name": "INDUSTRIAL ENGINEERING ELECTIVE 3",
+    "units": 3
+  },
+  "IE 4259": {
+    "name": "PROJECT FEASIBILITY LEC",
+    "units": 2
+  },
+  "IE 4260": {
+    "name": "PROJECT FEASIBILITY LAB",
+    "units": 1
+  },
+  "ACAUD 3166": {
+    "name": "SUSTAINABILITY AND STRATEGIC AUDIT",
+    "units": 3
+  },
+  "HRM 4148": {
+    "name": "PERFORMANCE MANAGEMENT SYSTEM",
+    "units": 3
+  },
+  "ACTAX 4167": {
+    "name": "STRATEGIC TAX MANAGEMENT",
+    "units": 3
+  },
+  "ACMAS 4168": {
+    "name": "UPDATES IN MANAGERIAL ACCOUNTING",
+    "units": 3
+  },
+  "ACMAS 4169": {
+    "name": "MANAGEMENT REPORTING",
+    "units": 3
+  },
+  "ACMAS 4270": {
+    "name": "MANAGEMENT ACCOUNTING INTERNSHIP",
+    "units": 6
+  },
+  "ACRES 4271": {
+    "name": "MANAGEMENT ACCOUNTING RESEARCH",
+    "units": 3
+  },
+  "MKTG 1130": {
+    "name": "PROFESSIONAL SALESMANSHIP",
+    "units": 3
+  },
+  "MKTG 2132": {
+    "name": "MARKETING STATISTICS (LAB)",
+    "units": 3
+  },
+  "MKTG 2133": {
+    "name": "RETAIL MANAGEMENT",
+    "units": 3
+  },
+  "MKTG 2236": {
+    "name": "MARKETING INFORMATION SYSTEM AND DIGITAL",
+    "units": 3
+  },
+  "MKTG 2237": {
+    "name": "PRICING STRATEGY",
+    "units": 3
+  },
+  "MK RES 2238": {
+    "name": "MARKETING RESEARCH",
+    "units": 3
+  },
+  "MKTG 2234": {
+    "name": "ADVERTISING AND INTEGRATED MARKETING",
+    "units": 3
+  },
+  "MKTG 2235": {
+    "name": "CONSUMER BEHAVIOR",
+    "units": 3
+  },
+  "MKTG 3139": {
+    "name": "DISTRIBUTION MANAGEMENT",
+    "units": 3
+  },
+  "MKTG 3140": {
+    "name": "PRODUCT MANAGEMENT",
+    "units": 3
+  },
+  "MKTG 3141": {
+    "name": "SALES MANAGEMENT",
+    "units": 3
+  },
+  "MKTG 3142": {
+    "name": "MARKETING ELECTIVE 1",
+    "units": 3
+  },
+  "MKTG 3250": {
+    "name": "INTERNATIONAL BUSINESS AND TRADE (GLOBAL",
+    "units": 3
+  },
+  "MKTG 3243": {
+    "name": "MARKET ANALYSIS AND DEVELOPMENT",
+    "units": 3
+  },
+  "MKTG 3244": {
+    "name": "MARKETING ELECTIVE 2",
+    "units": 3
+  },
+  "MKTG 3245": {
+    "name": "SERVICE MARKETING",
+    "units": 3
+  },
+  "MKTG 4146": {
+    "name": "THESIS WRITING",
+    "units": 3
+  },
+  "MK INT 4148": {
+    "name": "INTERNSHIP 1",
+    "units": 3
+  },
+  "MK INT 4249": {
+    "name": "INTERNSHIP 2",
+    "units": 3
+  },
+  "MKTG 4247": {
+    "name": "STRATEGIC MARKETING MANAGEMENT",
+    "units": 3
+  },
+  "ME 1230": {
+    "name": "WORKSHOP THEORY AND PRACTICE",
+    "units": 2
+  },
+  "ME 2232": {
+    "name": "THERMODYNAMICS 2",
+    "units": 3
+  },
+  "ME 2233": {
+    "name": "FLUID MECHANICS FOR ME",
+    "units": 3
+  },
+  "ME 2234": {
+    "name": "ME ADVANCED MATHEMATICS",
+    "units": 3
+  },
+  "ME 2235": {
+    "name": "MECHANICAL ENGINEERING SHOP CO-OP",
+    "units": 2
+  },
+  "ECE 2264": {
+    "name": "BASIC ELECTRONICS LEC FOR ME",
+    "units": 2
+  },
+  "ECE 2265": {
+    "name": "BASIC ELECTRONICS LAB FOR ME",
+    "units": 1
+  },
+  "ME 3136": {
+    "name": "HEAT TRANSFER",
+    "units": 4
+  },
+  "ME 3137": {
+    "name": "KINEMATICS OF MACHINERY",
+    "units": 3
+  },
+  "ME 3138": {
+    "name": "MACHINE ELEMENTS 1",
+    "units": 3
+  },
+  "ME 3139": {
+    "name": "MECHANICAL ENGINEERING LAB 1",
+    "units": 4
+  },
+  "ME 3140": {
+    "name": "MATERIALS SCIENCE AND ENGINEERING FOR ME",
+    "units": 3
+  },
+  "ME 3242": {
+    "name": "DYNAMICS OF MACHINERY",
+    "units": 3
+  },
+  "ME 3243": {
+    "name": "MACHINE ELEMENTS 2",
+    "units": 3
+  },
+  "ME 3244": {
+    "name": "MECHANICAL ENGINEERING LAB 2",
+    "units": 2
+  },
+  "ME 3245": {
+    "name": "METHODS OF RESEARCH FOR ME",
+    "units": 1
+  },
+  "ME 3246": {
+    "name": "FLUID MACHINERY",
+    "units": 3
+  },
+  "ME 3247": {
+    "name": "REFRIGERATION SYSTEMS",
+    "units": 3
+  },
+  "ME 3248": {
+    "name": "NUMERICAL METHODS FOR ME",
+    "units": 3
+  },
+  "ME 3349": {
+    "name": "ME INDUSTRIAL PLANT PRACTICE (OJT)",
+    "units": 3
+  },
+  "ME 4150": {
+    "name": "AIR CONDITIONING SYSTEMS",
+    "units": 3
+  },
+  "ME 4151": {
+    "name": "INDUSTRIAL PROCESSES",
+    "units": 2
+  },
+  "ME 4152": {
+    "name": "INTERNAL COMBUSTION ENGINE",
+    "units": 3
+  },
+  "ME 4153": {
+    "name": "MACHINE DESIGN 1",
+    "units": 4
+  },
+  "ME 4154": {
+    "name": "MECHANICAL ENGINEERING LAB 3",
+    "units": 2
+  },
+  "ME 4155": {
+    "name": "ME PROJECT STUDY 1",
+    "units": 1
+  },
+  "ME 4156": {
+    "name": "ME ELECTIVE 1",
+    "units": 3
+  },
+  "ME 4257": {
+    "name": "MACHINE DESIGN 2",
+    "units": 4
+  },
+  "ME 4258": {
+    "name": "ME PROJECT STUDY 2",
+    "units": 2
+  },
+  "ME 4259": {
+    "name": "POWER PLANT ENGINEERING",
+    "units": 4
+  },
+  "ME 4260": {
+    "name": "ME ELECTIVE 2",
+    "units": 3
+  },
+  "ME 4261": {
+    "name": "ME LAWS, CODES, ETHICS & CONTRACTS",
+    "units": 1
+  },
+  "ME 4262": {
+    "name": "VIBRATION ENGINEERING",
+    "units": 2
+  },
+  "ME 4263": {
+    "name": "CONTROL ENGINEERING",
+    "units": 2
+  },
+  "PM 2131": {
+    "name": "INTRODUCTION TO PUBLIC ADMINISTRATION",
+    "units": 3
+  },
+  "ACC 2168": {
+    "name": "ACCOUNTING FOR NON-ACCOUNTANTS",
+    "units": 3
+  },
+  "ECON 2152": {
+    "name": "MACROECONOMICS THEORY AND PRACTICE FOR BUSINESS MANAGEMENT",
+    "units": 3
+  },
+  "PM 2130": {
+    "name": "PUBLIC ORGANIZATION AND MANAGEMENT",
+    "units": 3
+  },
+  "PM 2234": {
+    "name": "HUMAN BEHAVIOR IN PUBLIC ORGANIZATION",
+    "units": 3
+  },
+  "PM 2232": {
+    "name": "PHILIPPINE ADMINISTRATIVE THOUGHT AND INSTITUTIONS",
+    "units": 3
+  },
+  "PM 2233": {
+    "name": "GOOD GOVERNANCE",
+    "units": 3
+  },
+  "SOC 1230": {
+    "name": "SOCIOLOGY",
+    "units": 3
+  },
+  "PM 3135": {
+    "name": "ADMINISTRATIVE LAW/SOCIAL LEGISLATION",
+    "units": 3
+  },
+  "PM 3136": {
+    "name": "PUBLIC PERSONNEL MANAGEMENT",
+    "units": 3
+  },
+  "PM 3137": {
+    "name": "KNOWLEDGE MANAGEMENT AND INFORMATION COMMUNICATION TECHNOLOGIES",
+    "units": 3
+  },
+  "PM 3138": {
+    "name": "PUBLIC ACCOUNTING AND BUDGETING",
+    "units": 3
+  },
+  "PM 3139": {
+    "name": "GOVERNANCE AND DEVELOPMENT",
+    "units": 3
+  },
+  "PM 3140": {
+    "name": "RESEARCH METHODS 1",
+    "units": 3
+  },
+  "PM 3241": {
+    "name": "PUBLIC FISCAL MANAGEMENT",
+    "units": 3
+  },
+  "PM 3242": {
+    "name": "LOCAL AND REGIONAL ADMINISTRATION",
+    "units": 3
+  },
+  "PM 3243": {
+    "name": "ETHICS AND ACCOUNTABILITY",
+    "units": 3
+  },
+  "PM 3244": {
+    "name": "PUBLIC POLICY AND PROGRAM ADMINISTRATION",
+    "units": 3
+  },
+  "PM 3245": {
+    "name": "OFFICE AND SYSTEMS MANAGEMENT",
+    "units": 3
+  },
+  "PM 3246": {
+    "name": "IGNATIAN LEADERSHIP AND DECISION MAKING",
+    "units": 3
+  },
+  "PM 3247": {
+    "name": "RESEARCH METHODS 2",
+    "units": 3
+  },
+  "PM-ELEC 4252": {
+    "name": "PROJECT DEVELOPMENT AND MANAGEMENT",
+    "units": 3
+  },
+  "PM-ELEC 4253": {
+    "name": "INTERNATIONAL RELATION, GLOBALIZATION AND REGIONALIZATION",
+    "units": 3
+  },
+  "PM 4149": {
+    "name": "POLITICS AND ADMINISTRATION",
+    "units": 3
+  },
+  "PM-ELEC 4150": {
+    "name": "ENVIRONMENTAL MANAGEMENT",
+    "units": 3
+  },
+  "PM-ELEC 4151": {
+    "name": "SERVICE DELIVERY SYSTEM",
+    "units": 3
+  },
+  "FL 4271": {
+    "name": "FOREIGN LANGUAGE 2",
+    "units": 3
+  },
+  "PM 4254": {
+    "name": "SPECIAL TOPICS/INTRO TO ENTREPRENEURSHIP (INCLUDING PUBLIC SOCIAL ENTERPRISE)",
+    "units": 3
+  },
+  "PMPRAC 3348": {
+    "name": "PM PRACTICUM",
+    "units": 6
+  },
+  "ROBO 1101": {
+    "name": "Shielded Metal Arc Welding (SMAW)",
+    "units": 2
+  },
+  "ROBO 1103": {
+    "name": "Technical Drafting",
+    "units": 2
+  },
+  "ROBO 1105": {
+    "name": "Building Electrical Wiring",
+    "units": 2
+  },
+  "ROBO 1201": {
+    "name": "Gas Metal Arc Welding (GMAW)",
+    "units": 2
+  },
+  "ROBO 1203": {
+    "name": "Mechanical Drafting",
+    "units": 2
+  },
+  "ROBO 2101": {
+    "name": "Basic Machining",
+    "units": 2
+  },
+  "ROBO 2103": {
+    "name": "Programming Logic and Design",
+    "units": 2
+  },
+  "ROBO 2105": {
+    "name": "Materials Science for Robotics Eng'g.",
+    "units": 2
+  },
+  "Phys 1261": {
+    "name": "Physics for Engineers Lec",
+    "units": 3
+  },
+  "Phys 1262": {
+    "name": "Physics for Engineers Lab",
+    "units": 2
+  },
+  "GE 1101": {
+    "name": "Philosophy of Human Person",
+    "units": 3
+  },
+  "ROBO 2201": {
+    "name": "CNC Machining",
+    "units": 2
+  },
+  "ROBO 2203": {
+    "name": "Object-Oriented Programming",
+    "units": 2
+  },
+  "ROBO 2205": {
+    "name": "Electrical Circuit Analysis",
+    "units": 4
+  },
+  "ROBO 2207": {
+    "name": "Electronic Devices & Circuits",
+    "units": 4
+  },
+  "ROBO 2209": {
+    "name": "Thermodynamics for Robotics Eng'g.",
+    "units": 2
+  },
+  "ROBO 3101": {
+    "name": "Introduction to Artificial Intelligence",
+    "units": 4
+  },
+  "ROBO 3103": {
+    "name": "Electrical Machines",
+    "units": 4
+  },
+  "ROBO 3105": {
+    "name": "Electronic Systems and Design",
+    "units": 4
+  },
+  "ROBO 3107": {
+    "name": "Logic Circuits and Design",
+    "units": 4
+  },
+  "ROBO 3109": {
+    "name": "Additive Manufacturing (3D Printing)",
+    "units": 2
+  },
+  "ROBO 3111": {
+    "name": "Advanced Mathematics for Robotics Eng'g.",
+    "units": 3
+  },
+  "ROBO 3110": {
+    "name": "Research Methods for Robotics Eng'g.",
+    "units": 3
+  },
+  "ROBO 3201": {
+    "name": "Introduction to Robotics",
+    "units": 4
+  },
+  "ROBO 3203": {
+    "name": "Mechanics of Machines",
+    "units": 3
+  },
+  "ROBO 3205": {
+    "name": "Digital Signal Processing",
+    "units": 4
+  },
+  "ROBO 3207": {
+    "name": "Microprocessor and Microcontroller System",
+    "units": 4
+  },
+  "ROBO 3209": {
+    "name": "Instrumentation and Control Systems",
+    "units": 4
+  },
+  "ROBO 5100": {
+    "name": "Professional Elective I",
+    "units": 3
+  },
+  "ROBO 3200": {
+    "name": "Thesis I (for Robotics Eng'g)",
+    "units": 2
+  },
+  "ROBO 3000": {
+    "name": "Industry Immersion for Robotics Eng'g",
+    "units": 2
+  },
+  "ROBO 4100": {
+    "name": "Thesis II (for Robotics Eng'g)",
+    "units": 2
+  },
+  "ROBO 4101": {
+    "name": "Advanced Control Systems",
+    "units": 3
+  },
+  "ROBO 4103": {
+    "name": "Embedded Systems with Internet of Things",
+    "units": 3
+  },
+  "ROBO 4105": {
+    "name": "Neural Networks and Deep Learning",
+    "units": 3
+  },
+  "ROBO 4107": {
+    "name": "Computer Vision",
+    "units": 3
+  },
+  "ROBO 4109": {
+    "name": "Seminars & Field Trips for Robotics Eng'g.",
+    "units": 1
+  },
+  "ROBO 5200": {
+    "name": "Professional Elective II",
+    "units": 3
+  },
+  "ROBO 4200": {
+    "name": "Thesis III (for Robotics Eng'g)",
+    "units": 1
+  },
+  "ROBO 4201": {
+    "name": "Intelligent Robotics",
+    "units": 3
+  },
+  "ROBO 4203": {
+    "name": "Laws, Ethics, Codes & Standards for Robotics Eng'g.",
+    "units": 2
+  },
+  "Tech 1001": {
+    "name": "Technopreneurship 101",
+    "units": 3
+  },
+  "ROBO 5300": {
+    "name": "Professional Elective III",
+    "units": 3
+  },
+  "ROBO 5400": {
+    "name": "Professional Elective IV",
+    "units": 3
+  },
+  "ESM 3137": {
+    "name": "Environmental Science and Engineering",
+    "units": 3
+  },
+  "ASF 4200": {
+    "name": "Seniors' Integration Program",
+    "units": 2
+  },
+  "SocWk 1130": {
+    "name": "KNOWLEDGE AND PHILOSOPHICAL FOUNDATIONS OF THE",
+    "units": 3
+  },
+  "SOCWK 1231": {
+    "name": "THE PHILIPPINE SOCIAL REALITIES AND SOCIAL WELFARE",
+    "units": 3
+  },
+  "SOCWK 1232": {
+    "name": "FILIPINO PERSONALITY AND SOCIAL WORK",
+    "units": 3
+  },
+  "SOCWK 2133": {
+    "name": "FIELDS OF SOCIAL WORK",
+    "units": 3
+  },
+  "SOCWK 2134": {
+    "name": "SOCIAL ENVIRONMENT AND SOCIAL WORK; THE FAMILY,",
+    "units": 3
+  },
+  "SOCWK 2135": {
+    "name": "SOCIAL DEVIATION AND SOCIAL WORK",
+    "units": 3
+  },
+  "SOCWK 2136": {
+    "name": "SOCIAL CHANGE AND DEVELOPMENT PERSPECTIVES",
+    "units": 3
+  },
+  "SOCWK 2237": {
+    "name": "SOCIAL WORK STATISTICS",
+    "units": 3
+  },
+  "SOCWK 2238": {
+    "name": "SOCIAL WORK COUNSELING",
+    "units": 3
+  },
+  "SOCWK 2239": {
+    "name": "SOCIAL WORK PRACTICE WITH INDIVIDUALS AND",
+    "units": 3
+  },
+  "SOCWK 2240": {
+    "name": "SOCIAL WORK COMMUNICATION AND DOCUMENTATION",
+    "units": 3
+  },
+  "SOCWK 3141": {
+    "name": "SOCIAL WELFARE POLICIES, PROGRAMS, AND SERVICES",
+    "units": 3
+  },
+  "SOCWK 3142": {
+    "name": "SOCIAL WELFARE AGENCY MANAGEMENT",
+    "units": 3
+  },
+  "SOCWK 3143": {
+    "name": "SOCIAL WORK RESEARCH 1",
+    "units": 3
+  },
+  "SOCWK 3144": {
+    "name": "SOCIAL WORK PRACTICES WITH GROUPS",
+    "units": 3
+  },
+  "SOCWK 3145": {
+    "name": "SOCIAL WORK PRACTICES WITH COMMUNITIES",
+    "units": 3
+  },
+  "SOCWK 3246": {
+    "name": "SOCIAL WELFARE PROJECT/PROGRAM DEVELOPMENT",
+    "units": 3
+  },
+  "SOCWK 3247": {
+    "name": "SOCIAL WORK RESEARCH II",
+    "units": 3
+  },
+  "SOCWK 3248": {
+    "name": "SOCIAL WORK COMMUNITY EDUCATION AND TRAINING",
+    "units": 3
+  },
+  "SOCWK 3249": {
+    "name": "SEMINAR ON CURRENT TRENDS IN SOCIALWORK",
+    "units": 3
+  },
+  "SOCWK 3250": {
+    "name": "TRANSFORMATIVE MULTICULTURAL SOCIAL WORK",
+    "units": 3
+  },
+  "SOCWK 4151": {
+    "name": "FIELD INSTRUCTION 1",
+    "units": 15
+  },
+  "SOCWK 4252": {
+    "name": "FIELD INSTRUCTION 2",
+    "units": 15
   }
 }

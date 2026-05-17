@@ -1,0 +1,286 @@
+{
+  "programName": "BS - Finance",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "FIN 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "FIN 1131"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ACC 1261"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 3,
+      "code": "FIN 1250"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "HRM 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ACC 2162"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 2134"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "FIN 2135"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN-ELEC 2247"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MGT 2255"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN-ELEC 3251"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "FIN-ELEC 2248"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "BL 2151"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN-ELEC 3149"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "BMTAX 2141"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "FIN 2236"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 3156"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FIN 411"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FIN 3241"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FIN 3242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MGT 4260"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "FL 3170"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "FIN 4143"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "FIN 4144"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MGT 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "FIN 4145"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "FIN 4246"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

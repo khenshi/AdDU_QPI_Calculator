@@ -1,0 +1,311 @@
+{
+  "programName": "BSEd - English",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Educ 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "EDUC 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ENGL 1243"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2144"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2145"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2148"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2146"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ENGL 2147"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENGL 2249"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENGL 2250"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENGL 2252"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENGL 2253"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2236"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ENGL 2251"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENGL 3156"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENGL 3154"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENGL 3155"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENGL 3157"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ENGL 3158"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "EDUC 3240"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3259"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3260"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3261"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3262"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3263"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ENGL 3264"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ENGL 4165"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ENGL 4166"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4142"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "EDUC 4243"
+    }
+  ]
+}

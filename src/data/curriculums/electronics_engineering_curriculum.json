@@ -1,0 +1,431 @@
+{
+  "programName": "BS - Electronics Engineering",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1035"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1030"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 1031"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 2036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYS 1261"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYS 1262"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ECE 1230"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EE 2165"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EE 2166"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CPE 2171"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ME 2131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2037"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2034"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2035"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EE 2267"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EE 2268"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2231"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2233"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ESM 2046"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CPE 2272"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3135"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3136"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ECE 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CPE 3173"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CPE 3174"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EE 3165"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ESM 3043"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ESM 3044"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3241"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3242"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3243"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3244"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3245"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3246"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ECE 3247"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CPE 3275"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3265"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "ECE 3348"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4149"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4150"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4151"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4152"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4153"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4154"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4155"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4156"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ECE 4157"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "TECH 1001"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4258"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4260"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4261"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4262"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ECE 4263"
+    }
+  ]
+}

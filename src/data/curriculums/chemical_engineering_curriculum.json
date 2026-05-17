@@ -1,0 +1,401 @@
+{
+  "programName": "BS - Chemical Engineering",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1035"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1030"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 1031"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "CHEM 1045"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "CHEM 1046"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 2039"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYS 1261"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYS 1262"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2055"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHEM 2056"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "CHE 2130"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2038"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2034"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2035"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2231"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2233"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2236"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3140"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3141"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3142"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EE 3168"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EE 3169"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ESM 3043"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3243"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3244"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3245"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3246"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3247"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3248"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "CHE 3249"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "CHE 3350"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4151"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4152"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4153"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4154"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4155"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "CHE 4156"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ESM 3045"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ESM 2036"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "TECH 1001"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4257"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4258"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4259"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4260"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4261"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4262"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4263"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "CHE 4264"
+    }
+  ]
+}

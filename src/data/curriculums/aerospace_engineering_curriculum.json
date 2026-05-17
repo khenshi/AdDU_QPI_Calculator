@@ -1,0 +1,416 @@
+{
+  "programName": "BS - Aerospace Engineering",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1035"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Chem 1036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1030"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1033"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ESM 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASE 1230"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 1031"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ESM 2036"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYSYS 1261"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PHYSYS 1262"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EE 2165"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EE 2166"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2040"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2034"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ESM 2035"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PHYS 2163"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "ME 2131"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2262"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ECE 2263"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ASE 2231"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ASE 2232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "ESM 2042"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "CHE 2237"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CPE 2171"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "TECH 1001"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ASE 3133"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ASE 3134"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ASE 3132"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "ME 3141"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "CHE 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3234"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ESM 3044"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3235"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3236"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3237"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3238"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3239"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3240"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "ASE 3241"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 3,
+      "code": "ASE 3357"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4142"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4144"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4145"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4146"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4147"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4148"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4149"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4150"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "ASE 4140"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4250"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4251"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4252"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4253"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4254"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4255"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASE 4256"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ESM 3043"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ESM 3045"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    }
+  ]
+}

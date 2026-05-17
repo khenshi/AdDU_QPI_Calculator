@@ -1,0 +1,296 @@
+{
+  "programName": "BSEd - Mathematics",
+  "yearVersion": "2019 - 2020",
+  "subjects": [
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1102"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "ASF 1101"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1105"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1106"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1107"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "GE 1108"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "PE 1114"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Philo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "Educ 1130"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 1,
+      "code": "MATH 1159"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "Theo 1000"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1210"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1211"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "GE 1213"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "ASF 1203"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "PE 1215"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "EDUC 1231"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "MATH 1260"
+    },
+    {
+      "yearLevel": 1,
+      "semester": 2,
+      "code": "MATH 1261"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MATH 2162"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MATH 2163"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "MATH 2164"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 3118"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2132"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "EDUC 2133"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "PE 2116"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 1,
+      "code": "GE 1109"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 1212"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "PE 2217"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2234"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2235"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "EDUC 2236"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "GE 3219"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MATH 1232"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MATH 2265"
+    },
+    {
+      "yearLevel": 2,
+      "semester": 2,
+      "code": "MATH 2266"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MATH 2137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MATH 3167"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MATH 3168"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3139"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3137"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "EDUC 3138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MATH 4149"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 1,
+      "code": "MATH 2138"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "EDUC 3240"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MATH 3273"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "GE 4120"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MATH 3269"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MATH 3271"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MATH 3272"
+    },
+    {
+      "yearLevel": 3,
+      "semester": 2,
+      "code": "MATH 3270"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MATH 4174"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "MATH 4175"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4141"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 1,
+      "code": "EDUC 4142"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "ASF 4204"
+    },
+    {
+      "yearLevel": 4,
+      "semester": 2,
+      "code": "EDUC 4243"
+    }
+  ]
+}
