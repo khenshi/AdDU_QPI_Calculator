@@ -1,7 +1,9 @@
 'use client'
 
+/* eslint-disable react-hooks/set-state-in-effect */
+
 import Link from 'next/link'
-import { GraduationCap, Moon, Sun, LayoutDashboard, LogOut, LogIn, User as UserIcon, Menu } from 'lucide-react'
+import { GraduationCap, Moon, Sun, LayoutDashboard, LogOut, LogIn, User as UserIcon, Menu, ChartColumnIncreasing } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useTheme } from 'next-themes'
 import { useSession, signIn, signOut } from 'next-auth/react'
@@ -75,6 +77,14 @@ export function Navbar() {
                       <LayoutDashboard className="h-4 w-4 text-primary" />
                       <span>Dashboard</span>
                     </Link>
+
+                    <Link
+                      href="/simulator"
+                      className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:bg-muted/50 rounded-xl transition-all border border-transparent hover:border-border"
+                    >
+                      <ChartColumnIncreasing className="h-4 w-4 text-primary" />
+                      <span>QPI Simulator</span>
+                    </Link>
                     
                     <button
                       onClick={handleSignOut}
@@ -85,6 +95,7 @@ export function Navbar() {
                     </button>
 
                     {session.user?.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={session.user.image} alt="Profile" className="h-8 w-8 rounded-full border border-border" />
                     ) : (
                       <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center border border-border">
@@ -111,6 +122,10 @@ export function Navbar() {
                           <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
                             <LayoutDashboard className="h-4 w-4 text-primary" />
                             <span className="truncate">Dashboard</span>
+                          </Link>
+                          <Link href="/simulator" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
+                            <ChartColumnIncreasing className="h-4 w-4 text-primary" />
+                            <span className="truncate">QPI Simulator</span>
                           </Link>
                           <button onClick={() => { setMobileMenuOpen(false); handleSignOut(); }} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-red-500 hover:bg-red-500/10 transition-colors whitespace-nowrap overflow-hidden">
                             <LogOut className="h-4 w-4" />
@@ -139,6 +154,14 @@ export function Navbar() {
                       <LogIn className="h-4 w-4" />
                       <span>Log In</span>
                     </button>
+
+                    <Link
+                      href="/simulator"
+                      className="flex items-center gap-2 px-5 py-2 bg-muted/30 text-foreground text-sm font-bold rounded-xl hover:bg-muted/50 transition-all border border-border"
+                    >
+                      <ChartColumnIncreasing className="h-4 w-4 text-primary" />
+                      <span>QPI Simulator</span>
+                    </Link>
                   </div>
 
                   {/* Mobile Menu Button - Unauthenticated */}
@@ -172,6 +195,10 @@ export function Navbar() {
                             <LogIn className="h-4 w-4 text-primary" />
                             <span className="truncate">Log In</span>
                           </button>
+                          <Link href="/simulator" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
+                            <ChartColumnIncreasing className="h-4 w-4 text-primary" />
+                            <span className="truncate">QPI Simulator</span>
+                          </Link>
                         </div>
                       )}
                     </div>

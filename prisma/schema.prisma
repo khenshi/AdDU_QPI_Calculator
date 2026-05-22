@@ -15,6 +15,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   userProgress  UserProgress[]
+  simulationScenarios SimulationScenario[]
 }
 
 model Account {
@@ -99,4 +100,62 @@ model Feedback {
   id        String   @id @default(cuid())
   content   String   @db.Text
   createdAt DateTime @default(now())
+}
+
+model SimulationScenario {
+  id             String               @id @default(cuid())
+  userId         String
+  baseProgressId String?
+  name           String
+  description    String?              @db.Text
+  status         String               @default("draft")
+  settings       Json
+  metadata       Json
+  targetPlan     Json?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projections   SimulationProjection[]
+  plans         SimulationPlan[]
+
+  @@index([userId])
+  @@index([baseProgressId])
+}
+
+model SimulationProjection {
+  id             String             @id @default(cuid())
+  scenarioId     String
+  subjectId      String
+  subjectCode    String?
+  subjectName    String?
+  grade          String?
+  units          Float?
+  yearLevel      Int?
+  semester       Int?
+  attemptGroup   String?
+  payload        Json
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  scenario       SimulationScenario  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+
+  @@index([scenarioId])
+  @@index([subjectId])
+}
+
+model SimulationPlan {
+  id             String             @id @default(cuid())
+  scenarioId     String
+  label          String
+  yearLevel      Int
+  semester       Int
+  status         String             @default("planned")
+  payload        Json
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  scenario       SimulationScenario  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+
+  @@index([scenarioId])
 }
