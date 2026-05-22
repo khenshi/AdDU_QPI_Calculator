@@ -1,5 +1,10 @@
 import { CurriculumSubject, Grade } from '@/store/useCurriculumStore'
 
+const isExcludedFromQPI = (subject: CurriculumSubject) => {
+  const code = subject.code?.trim().toUpperCase()
+  return Boolean(code && code.startsWith('ASF'))
+}
+
 export const getQualityPoints = (grade: Grade): number | null => {
   switch (grade) {
     case 'A': return 4.0
@@ -22,8 +27,9 @@ export const calculateQPI = (subjects: CurriculumSubject[]) => {
   let hasFailingGrade = false
 
   subjects.forEach(subject => {
+    if (isExcludedFromQPI(subject)) return
     if (!subject.grade) return
-    
+
     const qp = getQualityPoints(subject.grade)
     
     if (qp !== null) {
@@ -57,6 +63,7 @@ export const getGraduationHonors = (cumulativeQpi: number): string | null => {
   if (cumulativeQpi >= 3.40 && cumulativeQpi <= 3.59) return "Cum laude"
   return null
 }
+
 export const calculateAnnualQPI = (subjects: CurriculumSubject[]) => {
   const years: Record<number, CurriculumSubject[]> = {}
 

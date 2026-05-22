@@ -126,6 +126,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
       id: Math.random().toString(36).substring(7),
       yearLevel: activeYear,
       semester: activeSem,
+      code: '',
       name: 'New Subject',
       units: 3,
       grade: ''
@@ -222,11 +223,16 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
               >
-                {sub.code && (
-                  <span className="absolute -top-3 left-6 text-[10px] max-[390px]:text-[9px] font-bold px-2 py-0.5 bg-background text-primary uppercase tracking-wider border border-border rounded-full">
-                    {sub.code}
-                  </span>
-                )}
+                <div className="absolute -top-3 left-6 flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 shadow-sm">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Code</span>
+                  <input
+                    type="text"
+                    value={sub.code || ''}
+                    onChange={(e) => store.updateSubject(sub.id, { code: e.target.value })}
+                    placeholder="ASF 1102"
+                    className="w-24 max-[390px]:w-20 bg-transparent text-[10px] max-[390px]:text-[9px] font-bold text-primary border-none p-0 focus:ring-0 outline-none"
+                  />
+                </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
                     <input
