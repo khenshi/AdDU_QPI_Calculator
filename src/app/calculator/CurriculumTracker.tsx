@@ -277,7 +277,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                     <option value="C">C (2.0)</option>
                     <option value="D">D (1.0)</option>
                     <option value="F">F (0.0)</option>
-                    <option value="FD">FD (0.0)</option>
+                    <option value="FD">FD (0.0)</option> 
                     <option value="WP">WP</option>
                     <option value="No Grade">No Grade</option>
                   </select>
