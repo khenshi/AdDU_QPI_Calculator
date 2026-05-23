@@ -14,11 +14,11 @@ type ProgressData = {
   subjects?: Array<{
     id: string
     subjectPresetId?: string | null
-    yearLevel: number
-    semester: number
+    yearLevel?: number | null
+    semester?: number | null
     code?: string
     name: string
-    units: number
+    units?: number | null
     grade: string
     subjectPreset?: {
       yearLevel: number
@@ -135,11 +135,11 @@ export const getSimulatorBootstrap = async (userId: string) => {
               subjects: progressSubjects.map((subject) => ({
                 id: subject.id,
                 subjectPresetId: subject.subjectPresetId,
-                yearLevel: Number(subject.yearLevel) || 1,
-                semester: Number(subject.semester) || 1,
+                yearLevel: subject.yearLevel ?? null,
+                semester: subject.semester ?? null,
                 code: subject.code || subject.subjectPreset?.subject.code || subject.id,
                 name: subject.name || subject.subjectPreset?.subject.name || 'Subject',
-                units: Number(subject.units) || 0,
+                units: subject.units ?? null,
                 grade: subject.grade,
                 subjectPreset: subject.subjectPreset || undefined,
               })),
