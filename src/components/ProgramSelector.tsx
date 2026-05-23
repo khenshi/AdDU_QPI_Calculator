@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useRef, useMemo, useEffect } from 'react'
 import { Search, ChevronDown, Check, GraduationCap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
@@ -29,17 +29,6 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
     return () => window.removeEventListener('pointerdown', handleOutside)
   }, [])
 
-  // Focus instantly when opened
-  useEffect(() => {
-    if (isOpen) {
-      requestAnimationFrame(() => {
-        searchInputRef.current?.focus()
-      })
-    } else {
-      setSearch('')
-    }
-  }, [isOpen])
-
   // Memoized filtering (important for performance)
   const filteredPresets = useMemo(() => {
     const q = search.toLowerCase()
@@ -52,6 +41,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
   const handleSelect = (preset: Preset) => {
     setSelectedId(preset.id)
     setIsOpen(false)
+    setSearch('')
 
     localStorage.setItem(
       'recent_program',
@@ -68,7 +58,11 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
 
       {/* Trigger */}
       <button
-        onClick={() => setIsOpen(v => !v)}
+        onClick={() => setIsOpen((v) => {
+          const next = !v
+          if (!next) setSearch('')
+          return next
+        })}
         className={`
           w-full h-16 px-5 bg-background border rounded-2xl flex items-center justify-between shadow-sm
           transition-colors duration-150
@@ -148,7 +142,7 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
               ))
             ) : (
               <div className="p-6 text-center text-sm text-muted-foreground">
-                No results for "{search}"
+                No results for &quot;{search}&quot;
               </div>
             )}
           </div>

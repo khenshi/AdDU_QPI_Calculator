@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Sparkles, Edit3, Heart, MessageSquare, Disc as Discord } from 'lucide-react'
+import { Edit3 } from 'lucide-react'
 import { ProgramSelector } from '@/components/ProgramSelector'
 import { RecentActivity } from '@/components/RecentActivity'
 import { LandingFooter } from '@/components/LandingFooter'
@@ -7,8 +7,12 @@ import { ImportFeatureButton } from '@/components/ImportFeatureButton'
 import { getAllPresets } from '@/lib/curriculums'
 
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+
+type LegacyProgressData = {
+  programName?: string
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -20,15 +24,14 @@ export default async function Home() {
   if (session?.user?.id) {
     const latest = await prisma.userProgress.findFirst({
       where: { userId: session.user.id },
-      orderBy: { updatedAt: 'desc' }
+      orderBy: { updatedAt: 'desc' },
     })
     
     if (latest) {
-      const data = latest.data as any
+      const legacyData = latest.data as LegacyProgressData | null
       serverRecent = {
         id: latest.coursePresetId || '',
-        name: data.programName || 'Custom Program',
-        updatedAt: latest.updatedAt.toISOString()
+        name: latest.programName || legacyData?.programName || 'Custom Program',
       }
     }
   }

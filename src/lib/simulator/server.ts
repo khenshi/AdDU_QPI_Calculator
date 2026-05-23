@@ -13,12 +13,22 @@ type ProgressData = {
   programName?: string
   subjects?: Array<{
     id: string
+    subjectPresetId?: string | null
     yearLevel: number
     semester: number
     code?: string
     name: string
     units: number
-    grade: AcademicSubject['grade']
+    grade: string
+    subjectPreset?: {
+      yearLevel: number
+      semester: number
+      subject: {
+        code: string
+        name: string
+        units: number
+      }
+    }
   }>
 }
 
@@ -30,17 +40,25 @@ export const buildAcademicRecordFromProgress = (
   data: ProgressData,
   rules: SimulatorRules = DEFAULT_SIMULATOR_RULES,
 ): AcademicRecord => {
-  const subjects: AcademicSubject[] = (data.subjects || []).map((subject) => ({
-    id: subject.id,
-    code: subject.code || subject.id,
-    name: subject.name,
-    units: subject.units,
-    grade: (subject.grade || '') as AcademicSubject['grade'],
-    yearLevel: subject.yearLevel,
-    semester: subject.semester,
-    completed: Boolean(subject.grade),
-    attemptGroup: subject.code || subject.id,
-  }))
+  const subjects: AcademicSubject[] = (data.subjects || []).map((subject) => {
+    const baseYearLevel = subject.yearLevel ?? subject.subjectPreset?.yearLevel ?? 1
+    const baseSemester = subject.semester ?? subject.subjectPreset?.semester ?? 1
+    const baseCode = subject.code ?? subject.subjectPreset?.subject.code ?? subject.id
+    const baseName = subject.name ?? subject.subjectPreset?.subject.name ?? 'Subject'
+    const baseUnits = subject.units ?? subject.subjectPreset?.subject.units ?? 0
+
+    return {
+      id: subject.id,
+      code: baseCode,
+      name: baseName,
+      units: baseUnits,
+      grade: (subject.grade || '') as AcademicSubject['grade'],
+      yearLevel: baseYearLevel,
+      semester: baseSemester,
+      completed: Boolean(subject.grade),
+      attemptGroup: subject.subjectPresetId || baseCode || subject.id,
+    }
+  })
 
   const metrics = calculateMetrics(subjects, rules)
 
@@ -93,11 +111,40 @@ export const getSimulatorBootstrap = async (userId: string) => {
     }),
   ])
 
+  const progressSubjects = progress
+    ? await prisma.userProgressSubject.findMany({
+        where: { progressId: progress.id },
+        orderBy: { orderIndex: 'asc' },
+        include: {
+          subjectPreset: {
+            include: {
+              subject: true,
+            },
+          },
+        },
+      })
+    : []
+
   const baseRecord = progress
     ? buildAcademicRecordFromProgress(
         progress.id,
-        ((progress.data as ProgressData | null)?.programName || 'Academic Record') as string,
-        (progress.data as ProgressData) || {},
+        (progress.programName || (progress.data as ProgressData | null)?.programName || 'Academic Record') as string,
+        progressSubjects.length
+          ? {
+              programName: progress.programName || undefined,
+              subjects: progressSubjects.map((subject) => ({
+                id: subject.id,
+                subjectPresetId: subject.subjectPresetId,
+                yearLevel: Number(subject.yearLevel) || 1,
+                semester: Number(subject.semester) || 1,
+                code: subject.code || subject.subjectPreset?.subject.code || subject.id,
+                name: subject.name || subject.subjectPreset?.subject.name || 'Subject',
+                units: Number(subject.units) || 0,
+                grade: subject.grade,
+                subjectPreset: subject.subjectPreset || undefined,
+              })),
+            }
+          : ((progress.data as ProgressData) || {}),
       )
     : null
 

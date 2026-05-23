@@ -58,6 +58,7 @@ model VerificationToken {
 
 model CoursePreset {
   id           String           @id @default(cuid())
+  presetKey    String?          @unique
   programName  String           
   yearVersion  String           
   subjects     SubjectPreset[]
@@ -80,20 +81,45 @@ model SubjectPreset {
   
   coursePreset   CoursePreset @relation(fields: [coursePresetId], references: [id], onDelete: Cascade)
   subject        Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  progressSubjects UserProgressSubject[]
 }
 
 model UserProgress {
-  id             String        @id @default(cuid())
-  userId         String?       
-  coursePresetId String?       
-  data           Json
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  id             String              @id @default(cuid())
+  userId         String?
+  coursePresetId String?
+  programName    String              @default("")
+  data           Json?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
 
-  user           User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           User?               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjects       UserProgressSubject[]
 
   @@index([userId])
   @@index([coursePresetId])
+}
+
+model UserProgressSubject {
+  id               String          @id @default(cuid())
+  progressId       String
+  subjectPresetId  String?
+  orderIndex       Int
+  code             String?
+  name             String?
+  units            Float?
+  yearLevel        Int?
+  semester         Int?
+  grade            String
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  progress         UserProgress    @relation(fields: [progressId], references: [id], onDelete: Cascade)
+  subjectPreset    SubjectPreset?   @relation(fields: [subjectPresetId], references: [id], onDelete: SetNull)
+
+  @@index([progressId])
+  @@index([subjectPresetId])
+  @@index([progressId, orderIndex])
 }
 
 model Feedback {

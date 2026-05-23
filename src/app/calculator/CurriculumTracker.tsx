@@ -1,14 +1,31 @@
 'use client'
 
 import { useEffect, useState, useMemo, useRef } from 'react'
-import { useCurriculumStore, CurriculumSubject, Grade } from '@/store/useCurriculumStore'
+import { useCurriculumStore, Grade } from '@/store/useCurriculumStore'
 import { calculateQPI, getSemestralHonors, getGraduationHonors, calculateAnnualQPI } from '@/lib/qpi'
 import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown, Loader2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession, signIn } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
 
-export function CurriculumTracker({ initialData }: { initialData: any }) {
+export type CurriculumTrackerSubject = {
+  id: string
+  subjectPresetId?: string | null
+  yearLevel: number
+  semester: number
+  code?: string
+  name: string
+  units: number
+  grade: Grade | ''
+}
+
+export type CurriculumTrackerInitialData = {
+  presetId: string | null
+  programName: string
+  subjects: CurriculumTrackerSubject[]
+}
+
+export function CurriculumTracker({ initialData }: { initialData: CurriculumTrackerInitialData | null }) {
   const store = useCurriculumStore()
   const { data: session } = useSession()
   const searchParams = useSearchParams()
@@ -18,13 +35,12 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [isMobileView, setIsMobileView] = useState(false)
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  )
   const yearRef = useRef<HTMLDivElement>(null)
 
-  // Hydration fix
-  const [mounted, setMounted] = useState(false)
-
-  const handleSaveProgress = async () => {
+  const handleSaveProgress = useMemo(() => async () => {
     if (!session) {
       // Save state to local storage to resume after login
       localStorage.setItem('pending_save', 'true')
@@ -55,26 +71,24 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     } finally {
       setIsSaving(false)
     }
-  }
+  }, [session, store])
 
   useEffect(() => {
     // Viewport detection for responsive text rendering
     const mediaQuery = window.matchMedia('(max-width: 639px)')
-    setIsMobileView(mediaQuery.matches)
     const handler = (e: MediaQueryListEvent) => setIsMobileView(e.matches)
     mediaQuery.addEventListener('change', handler)
     return () => mediaQuery.removeEventListener('change', handler)
   }, [])
 
   useEffect(() => {
-    setMounted(true)
     const isNew = searchParams.get('new') === 'true'
 
     if (isNew) {
       store.reset()
       // Clean up URL to avoid constant resetting
       router.replace('/calculator')
-    } else if (initialData && store.presetId !== initialData.presetId) {
+    } else if (initialData?.presetId && store.presetId !== initialData.presetId) {
       store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
     }
 
@@ -82,7 +96,9 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     if (session && searchParams.get('save') === 'true') {
       const pendingSave = localStorage.getItem('pending_save')
       if (pendingSave) {
-        handleSaveProgress()
+        queueMicrotask(() => {
+          void handleSaveProgress()
+        })
         localStorage.removeItem('pending_save')
         // Clean up URL
         router.replace('/calculator' + (store.presetId ? `?presetId=${store.presetId}` : ''))
@@ -96,16 +112,12 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [initialData, session, searchParams])
-
-  if (!mounted) return null
+  }, [initialData, session, searchParams, handleSaveProgress, router, store])
 
   const subjects = store.subjects
 
   const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a, b) => a - b)
   if (years.length === 0) years.push(1)
-
-  const sems = [1, 2, 3] // 1st, 2nd, Summer
 
   const currentSubjects = subjects.filter(s => s.yearLevel === activeYear && s.semester === activeSem)
 
@@ -124,6 +136,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   const handleAddSubject = () => {
     store.addSubject({
       id: Math.random().toString(36).substring(7),
+      subjectPresetId: null,
       yearLevel: activeYear,
       semester: activeSem,
       code: '',

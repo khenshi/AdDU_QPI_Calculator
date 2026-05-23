@@ -5,8 +5,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
-import { Plus, Sparkles } from 'lucide-react'
+import { Calendar, Sparkles } from 'lucide-react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
+import { gradeLabel } from '@/lib/simulator/ui'
 import type { Grade } from '@/store/useCurriculumStore'
 import type {
   AcademicRecord,
@@ -16,6 +17,7 @@ import type {
   SimulatorScenarioDto,
   SimulationSubjectOverride,
 } from '@/lib/simulator/types'
+
 import {
   buildProjectedRecord,
   calculateImpactAnalysis,
@@ -23,10 +25,10 @@ import {
   calculateTargetAnalysis,
   resolveSimulatorSummary,
 } from '@/lib/simulator/engine'
+import { useSimulatorTermNavigation } from '@/components/simulator/SimulatorPageTabs'
 import { SimulatorHeroSection } from '@/components/simulator/SimulatorHeroSection'
 import { SimulatorScenarioRail } from '@/components/simulator/SimulatorScenarioRail'
 import { SimulatorControlsCard } from '@/components/simulator/SimulatorControlsCard'
-import { SimulatorRecordSection, type SimulatorTerm } from '@/components/simulator/SimulatorRecordSection'
 import { SimulatorPlanningSection } from '@/components/simulator/SimulatorPlanningSection'
 import { SimulatorInsightsSection } from '@/components/simulator/SimulatorInsightsSection'
 
@@ -51,6 +53,7 @@ type LocalTrackerSnapshot = {
 type Props = {
   initialBootstrap: SimulatorBootstrap
   sessionAuthenticated: boolean
+  mode?: 'analytics' | 'subjects'
 }
 
 const EMPTY_RECORD: AcademicRecord = {
@@ -165,33 +168,10 @@ const createScenarioPayload = (scenario: SimulatorScenarioDto) => ({
   targetPlan: scenario.targetPlan,
 })
 
-const groupByTerm = (subjects: AcademicRecord['subjects'], rules: SimulatorRules) => {
-  const buckets = new Map<string, AcademicRecord['subjects']>()
-
-  subjects.forEach((subject) => {
-    const key = `${subject.yearLevel}-${subject.semester}`
-    const items = buckets.get(key) || []
-    items.push(subject)
-    buckets.set(key, items)
-  })
-
-  return [...buckets.entries()]
-    .map(([key, items]) => {
-      const [yearLevel, semester] = key.split('-').map(Number)
-      return {
-        key,
-        yearLevel,
-        semester,
-        subjects: items,
-        metrics: calculateMetrics(items, rules),
-      }
-    })
-    .sort((left, right) => (left.yearLevel - right.yearLevel) || (left.semester - right.semester))
-}
-
-export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Props) {
+export function SimulatorClient({ initialBootstrap, sessionAuthenticated, mode = 'analytics' }: Props) {
   const { status: sessionStatus } = useSession()
   const queryClient = useQueryClient()
+  const { activeYear, activeSem, setActiveYear } = useSimulatorTermNavigation()
   const [baseRecord, setBaseRecord] = useState<AcademicRecord | null>(initialBootstrap.baseRecord)
   const [scenarios, setScenarios] = useState<SimulatorScenarioDto[]>(initialBootstrap.scenarios.map((scenario) => normalizeScenario(scenario, initialBootstrap.rules)))
   const [rules, setRules] = useState<SimulatorRules>(initialBootstrap.rules || DEFAULT_SIMULATOR_RULES)
@@ -358,8 +338,26 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
   }, [activeScenario, editRevision, saveMutation, sessionAuthenticated])
 
   const base = baseRecord || EMPTY_RECORD
-  const projectedRecord = activeScenario ? buildProjectedRecord(base, activeScenario.projectedGrades, activeScenario.futurePlans, rules) : { current: calculateMetrics(base.subjects, rules), projected: calculateMetrics(base.subjects, rules), subjects: base.subjects }
+  const projectedRecord = activeScenario
+    ? buildProjectedRecord(base, activeScenario.projectedGrades, activeScenario.futurePlans, rules)
+    : {
+        current: calculateMetrics(base.subjects, rules),
+        projected: calculateMetrics(base.subjects, rules),
+        subjects: base.subjects,
+      }
   const summary = activeScenario ? resolveSimulatorSummary(base, activeScenario.projectedGrades, activeScenario.futurePlans, activeScenario.targetPlan, rules) : null
+  const projectedSubjects = projectedRecord.subjects
+  const availableYears = useMemo(() => {
+    const years = Array.from(new Set(projectedSubjects.map((subject) => subject.yearLevel))).sort((left, right) => left - right)
+    return years.length ? years : [1]
+  }, [projectedSubjects])
+  const currentSubjects = useMemo(
+    () => projectedSubjects.filter((subject) => subject.yearLevel === activeYear && subject.semester === activeSem),
+    [activeYear, activeSem, projectedSubjects]
+  )
+  const currentSemQpiData = useMemo(() => calculateMetrics(currentSubjects, rules), [currentSubjects, rules])
+  const currentYearQpiData = useMemo(() => calculateMetrics(projectedSubjects.filter((subject) => subject.yearLevel === activeYear), rules), [activeYear, projectedSubjects, rules])
+  const cumulativeQpiData = useMemo(() => calculateMetrics(projectedSubjects, rules), [projectedSubjects, rules])
   const scenarioSummaries = useMemo(
     () =>
       Object.fromEntries(
@@ -378,14 +376,11 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
     [base, rules, scenarios]
   )
 
-  const timeline = useMemo(() => groupByTerm(projectedRecord.subjects, rules), [projectedRecord.subjects, rules])
-  const latestTerm = timeline[timeline.length - 1] || null
-
-  const targetAnalysis = useMemo(() => {
-    if (!activeScenario) return null
-    const target = activeScenario.targetPlan || { targetQpi: Number(targetInput) || 0, remainingUnits: Number(remainingUnitsInput) || 0 }
-    return calculateTargetAnalysis(summary?.projected || projectedRecord.projected, target.targetQpi, target.remainingUnits, rules)
-  }, [activeScenario, remainingUnitsInput, projectedRecord.projected, rules, summary?.projected, targetInput])
+  useEffect(() => {
+    if (!availableYears.includes(activeYear)) {
+      setActiveYear(availableYears[0] || 1)
+    }
+  }, [activeYear, availableYears, setActiveYear])
 
   const impactAnalysis = useMemo(() => calculateImpactAnalysis(projectedRecord.subjects, rules), [projectedRecord.subjects, rules])
 
@@ -402,6 +397,12 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
       }
     })
   }, [base, rules, scenarios])
+
+  const targetAnalysis = useMemo(() => {
+    if (!activeScenario) return null
+    const target = activeScenario.targetPlan || { targetQpi: Number(targetInput) || 0, remainingUnits: Number(remainingUnitsInput) || 0 }
+    return calculateTargetAnalysis(summary?.projected || projectedRecord.projected, target.targetQpi, target.remainingUnits, rules)
+  }, [activeScenario, remainingUnitsInput, projectedRecord.projected, rules, summary?.projected, targetInput])
 
   const updateScenarioById = (scenarioId: string, transform: (scenario: SimulatorScenarioDto) => SimulatorScenarioDto) => {
     setScenarios((current) => current.map((scenario) => (scenario.id === scenarioId ? transform(scenario) : scenario)))
@@ -560,56 +561,49 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
     })
   }
 
-  const addPlannedSemesterButton = activeScenario ? (
-    <button
-      type="button"
-      onClick={addFutureSemester}
-      className="inline-flex items-center gap-2 rounded-2xl border border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
-    >
-      <Plus className="h-4 w-4" />
-      Add future semester
-    </button>
-  ) : null
-
   if (!hydratedLocal && !baseRecord && scenarios.length === 0) {
     return (
-      <div className="container mx-auto max-w-7xl px-4 py-8 sm:py-12">
-        <div className="animate-pulse space-y-4">
-          <div className="h-10 w-64 rounded-full bg-muted" />
-          <div className="h-40 rounded-4xl bg-muted/70" />
-          <div className="h-80 rounded-4xl bg-muted/70" />
+      <>
+        <div className="container mx-auto max-w-7xl px-4 py-8 sm:py-12">
+          <div className="animate-pulse space-y-4">
+            <div className="h-10 w-64 rounded-full bg-muted" />
+            <div className="h-40 rounded-4xl bg-muted/70" />
+            <div className="h-80 rounded-4xl bg-muted/70" />
+          </div>
         </div>
-      </div>
+      </>
     )
   }
 
   if (!activeScenario) {
     return (
-      <main className="container mx-auto max-w-7xl px-4 py-8 sm:py-12 pb-28">
-        <div className="rounded-4xl border border-border bg-background/90 p-6 sm:p-8 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.28em] text-muted-foreground">QPI Simulator</p>
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-foreground sm:text-5xl">Build scenarios on top of your real academic record.</h1>
-              <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-                Start from your saved Grade Tracker data, then layer projected grades, future semesters, recovery plans, and target QPI goals without re-entering past semesters.
-              </p>
+      <>
+        <main className="container mx-auto max-w-7xl px-4 py-8 sm:py-12 pb-28">
+          <div className="rounded-4xl border border-border bg-background/90 p-6 sm:p-8 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.28em] text-muted-foreground">QPI Simulator</p>
+                <h1 className="mt-2 text-3xl font-black tracking-tight text-foreground sm:text-5xl">Build scenarios on top of your real academic record.</h1>
+                <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
+                  Start from your saved Grade Tracker data, then layer projected grades, future semesters, recovery plans, and target QPI goals without re-entering past semesters.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={createScenario}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
+              >
+                <Sparkles className="h-4 w-4" />
+                Create your first scenario
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={createScenario}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary/90"
-            >
-              <Sparkles className="h-4 w-4" />
-              Create your first scenario
-            </button>
           </div>
-        </div>
-      </main>
+        </main>
+      </>
     )
   }
 
-  return (
+  const analyticsPage = (
     <main className="relative flex-1 bg-background pb-28">
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
 
@@ -645,35 +639,6 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
               onDuplicateScenario={duplicateScenario}
               onDeleteScenario={deleteScenario}
             />
-          </div>
-
-          <SimulatorInsightsSection
-            targetInput={targetInput}
-            remainingUnitsInput={remainingUnitsInput}
-            onTargetInputChange={setTargetInput}
-            onRemainingUnitsInputChange={setRemainingUnitsInput}
-            onApplyTargetPlan={() => updateTargetPlan(Number(targetInput) || 0, Number(remainingUnitsInput) || 0)}
-            targetAnalysis={targetAnalysis}
-            honors={summary?.honors || []}
-            rules={rules}
-            onUpdateRules={updateRuleField}
-            recoveryBestCase={(targetAnalysis?.bestCaseQpi ?? summary?.projected.qpi ?? base.currentQpi).toFixed(2)}
-            recoveryWorstCase={(targetAnalysis?.worstCaseQpi ?? summary?.projected.qpi ?? base.currentQpi).toFixed(2)}
-            standing={summary?.projected.standing ?? 'Good Standing'}
-            impactAnalysis={impactAnalysis}
-            compareCards={compareCards}
-          />
-        </section>
-
-        <section className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-4">
-            <SimulatorRecordSection
-              baseRecord={base}
-              activeScenario={activeScenario}
-              timeline={timeline as SimulatorTerm[]}
-              latestTerm={latestTerm as SimulatorTerm | null}
-              onUpdateSubjectProjection={updateSubjectProjection}
-            />
 
             <SimulatorPlanningSection
               futurePlans={activeScenario?.futurePlans || []}
@@ -683,6 +648,7 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
               onRemovePlannedSubject={removePlannedSubject}
             />
           </div>
+
           <SimulatorInsightsSection
             targetInput={targetInput}
             remainingUnitsInput={remainingUnitsInput}
@@ -709,7 +675,6 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
             <p className="text-2xl font-black text-foreground">{summary?.projected.qpi.toFixed(2) ?? base.currentQpi.toFixed(2)}</p>
           </div>
           <div className="flex flex-1 items-center justify-end gap-2">
-            {addPlannedSemesterButton}
             <button
               type="button"
               onClick={() => activeScenario && saveMutation.mutate(activeScenario)}
@@ -722,5 +687,143 @@ export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Prop
         </div>
       </div>
     </main>
+  )
+
+  const subjectsPage = (
+    <main className="relative flex-1 bg-background pb-28">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
+
+        <div className="container relative mx-auto max-w-7xl px-4 py-6 sm:py-8 space-y-6">
+          <section className="rounded-[2rem] border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.24em] text-muted-foreground">List of subjects</p>
+                <h2 className="mt-1 text-xl font-black tracking-tight text-foreground sm:text-3xl">Year {activeYear} · Semester {activeSem}</h2>
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                  Update projected grades for the selected term.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-border bg-muted/30 px-4 py-3 text-right">
+                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-muted-foreground">Projected QPI</p>
+                <p className="text-2xl font-black text-foreground">{summary?.projected.qpi.toFixed(2) ?? base.currentQpi.toFixed(2)}</p>
+              </div>
+            </div>
+          </section>
+
+          <div className="space-y-4">
+            {currentSubjects.length === 0 ? (
+              <div className="rounded-[1.5rem] border border-dashed border-border bg-background p-6 text-sm text-muted-foreground">
+                No subjects found for Year {activeYear} Semester {activeSem}.
+              </div>
+            ) : (
+              currentSubjects.map((subject) => {
+                const override = activeScenario?.projectedGrades.find((item) => item.subjectId === subject.id)
+                const projectedGrade = override?.grade ?? subject.grade ?? ''
+                const currentGradeLabel = gradeLabel(subject.grade)
+                const projectedGradeLabel = gradeLabel(projectedGrade)
+
+                return (
+                  <div
+                    key={subject.id}
+                    className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
+                  >
+                    <div className="absolute -top-3 left-6 flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 shadow-sm">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Code</span>
+                      <span className="w-24 max-[390px]:w-20 truncate bg-transparent text-[10px] max-[390px]:text-[9px] font-bold text-primary">
+                        {subject.code || subject.id}
+                      </span>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
+                        <h3 className="font-bold text-foreground bg-transparent border-none p-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate">
+                          {subject.name}
+                        </h3>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-sm max-[390px]:text-xs text-muted-foreground">
+                        <div className="flex items-center gap-1 cursor-default px-2 -ml-2">
+                          <Calendar className="h-3 w-3" />
+                          <span>{subject.units.toFixed(1)} Units</span>
+                        </div>
+                        <span className="rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                          Current grade: {currentGradeLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-2 sm:w-64 w-full">
+                      <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
+                        <span>Projected grade</span>
+                        <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                          {projectedGradeLabel}
+                        </span>
+                      </div>
+                      <select
+                        value={projectedGrade}
+                        onChange={(event) => updateSubjectProjection(subject.id, { grade: event.target.value as Grade })}
+                        className={`p-2 max-[390px]:p-1.5 rounded-xl border-2 ${projectedGrade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-full text-sm max-[390px]:text-xs`}
+                      >
+                        <option value="">Grade...</option>
+                        <option value="A">A (4.0)</option>
+                        <option value="B+">B+ (3.5)</option>
+                        <option value="B">B (3.0)</option>
+                        <option value="C+">C+ (2.5)</option>
+                        <option value="C">C (2.0)</option>
+                        <option value="D">D (1.0)</option>
+                        <option value="F">F (0.0)</option>
+                        <option value="FD">FD (0.0)</option>
+                        <option value="WP">WP</option>
+                        <option value="No Grade">No Grade</option>
+                      </select>
+                    </div>
+                  </div>
+                )
+              })
+            )}
+          </div>
+        </div>
+
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur-md">
+          <div className="container mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+            <div className="grid grid-cols-3 w-full sm:flex sm:w-auto gap-2 sm:gap-8 items-center pb-1 sm:pb-0">
+              <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+                <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
+                <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
+                  <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-center sm:items-start text-center sm:text-left border-x border-border sm:border-none px-2">
+                <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Yearly</p>
+                <p className="text-lg sm:text-3xl font-black text-foreground mt-0.5">{currentYearQpiData.qpi.toFixed(2)}</p>
+              </div>
+
+              <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
+                <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
+                <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
+                  <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => (activeScenario ? saveMutation.mutate(activeScenario) : createScenario())}
+              className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-10 sm:h-14 rounded-xl sm:rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
+            >
+              <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">
+                <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
+                <span className="tracking-wide">Save scenario</span>
+              </div>
+            </button>
+          </div>
+        </div>
+    </main>
+  )
+
+  return (
+    <>
+      {mode === 'subjects' ? subjectsPage : analyticsPage}
+    </>
   )
 }

@@ -1,9 +1,14 @@
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/app/api/auth/[...nextauth]/route'
+import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { GraduationCap, Calendar, ArrowRight, Trash2, BookOpen } from 'lucide-react'
+import { GraduationCap, Calendar, ArrowRight, BookOpen } from 'lucide-react'
+
+type LegacyProgressData = {
+  programName?: string
+  subjects?: unknown[]
+}
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions)
@@ -14,7 +19,12 @@ export default async function DashboardPage() {
 
   const savedProgress = await prisma.userProgress.findMany({
     where: { userId: session.user.id },
-    orderBy: { updatedAt: 'desc' }
+    orderBy: { updatedAt: 'desc' },
+    include: {
+      subjects: {
+        orderBy: { orderIndex: 'asc' }
+      }
+    }
   })
 
   return (
@@ -51,7 +61,8 @@ export default async function DashboardPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {savedProgress.map((progress) => {
-            const data = progress.data as any
+            const legacyData = progress.data as LegacyProgressData | null
+            const subjects = progress.subjects.length > 0 ? progress.subjects : legacyData?.subjects || []
             return (
               <Link
                 key={progress.id}
@@ -69,13 +80,13 @@ export default async function DashboardPage() {
                 </div>
 
                 <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                  {data.programName || 'Custom Program'}
+                  {progress.programName || legacyData?.programName || 'Custom Program'}
                 </h3>
 
                 <div className="flex items-center gap-4 mt-6">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subjects</span>
-                    <span className="text-lg font-black text-foreground">{data.subjects?.length || 0}</span>
+                    <span className="text-lg font-black text-foreground">{subjects.length || 0}</span>
                   </div>
                   <div className="w-px h-8 bg-border"></div>
                   <div className="flex flex-col">
@@ -98,7 +109,7 @@ export default async function DashboardPage() {
   )
 }
 
-function PlusIcon(props: any) {
+function PlusIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
