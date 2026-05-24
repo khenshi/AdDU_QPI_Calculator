@@ -6,7 +6,7 @@ import { SimulatorScenarioRail } from '@/components/simulator/SimulatorScenarioR
 import { SimulatorControlsCard } from '@/components/simulator/SimulatorControlsCard'
 import { SimulatorPlanningSection } from '@/components/simulator/SimulatorPlanningSection'
 import { SimulatorInsightsSection } from '@/components/simulator/SimulatorInsightsSection'
-import type { SimulatorState } from './useSimulatorState'
+import type { SimulatorState } from './hooks/useSimulatorState'
 
 export function SimulatorAnalyticsPage(state: SimulatorState) {
   return (
@@ -77,7 +77,7 @@ export function SimulatorAnalyticsPage(state: SimulatorState) {
           <div className="flex flex-1 items-center justify-end gap-2">
             <button
               type="button"
-              onClick={state.saveScenario}
+              onClick={() => state.saveCurrentScenario()}
               className="inline-flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-white transition-all hover:bg-primary/90"
             >
               <Sparkles className="h-4 w-4" />

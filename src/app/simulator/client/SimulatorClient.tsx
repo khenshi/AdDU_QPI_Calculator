@@ -2,9 +2,9 @@
 
 import type { SimulatorBootstrap } from '@/lib/simulator/types'
 
-import { SimulatorAnalyticsPage } from './SimulatorAnalyticsPage'
-import { SimulatorSubjectsPage } from './SimulatorSubjectsPage'
-import { useSimulatorState } from './useSimulatorState'
+import { SimulatorAnalyticsPage } from '../SimulatorAnalyticsPage'
+import { SimulatorSubjectsPage } from '../SimulatorSubjectsPage'
+import { useSimulatorState } from '../hooks/useSimulatorState'
 
 type Props = {
   initialBootstrap: SimulatorBootstrap

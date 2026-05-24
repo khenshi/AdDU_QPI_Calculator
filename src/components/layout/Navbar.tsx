@@ -7,7 +7,7 @@ import { GraduationCap, Moon, Sun, LayoutDashboard, LogOut, LogIn, User as UserI
 import { useState, useEffect } from 'react'
 import { useTheme } from 'next-themes'
 import { useSession, signIn, signOut } from 'next-auth/react'
-import { ConfirmationModal } from './ConfirmationModal'
+import { ConfirmationModal } from '../modals/ConfirmationModal'
 
 export function Navbar() {
   const { theme, setTheme } = useTheme()

@@ -1,5 +1,5 @@
-import { loadSimulatorBootstrap } from './bootstrap'
-import { SimulatorClient } from './SimulatorClient'
+import { loadSimulatorBootstrap } from './utils/bootstrap'
+import { SimulatorClient } from './client/SimulatorClient'
 
 export const dynamic = 'force-dynamic'
 

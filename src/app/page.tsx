@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { Edit3 } from 'lucide-react'
-import { ProgramSelector } from '@/components/ProgramSelector'
-import { RecentActivity } from '@/components/RecentActivity'
-import { LandingFooter } from '@/components/LandingFooter'
-import { ImportFeatureButton } from '@/components/ImportFeatureButton'
+import { ProgramSelector } from '@/components/home/ProgramSelector'
+import { RecentActivity } from '@/components/home/RecentActivity'
+import { LandingFooter } from '@/components/home/LandingFooter'
+import { ImportFeatureButton } from '@/components/home/ImportFeatureButton'
 import { getAllPresets } from '@/lib/curriculums'
 
 import { getServerSession } from 'next-auth'

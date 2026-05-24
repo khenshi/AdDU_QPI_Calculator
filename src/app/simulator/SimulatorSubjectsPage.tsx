@@ -1,9 +1,10 @@
 'use client'
 
-import { Calendar, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { gradeLabel } from '@/lib/simulator/ui'
 import type { Grade } from '@/store/useCurriculumStore'
 import type { SimulatorState } from './useSimulatorState'
+import SubjectCard from '@/components/simulator/SubjectCard'
 
 export function SimulatorSubjectsPage(state: SimulatorState) {
   return (
@@ -39,54 +40,14 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
               const projectedGradeLabel = gradeLabel(projectedGrade)
 
               return (
-                <div
+                <SubjectCard
                   key={subject.id}
-                  className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
-                >
-                  <div className="absolute -top-3 left-6 flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 shadow-sm">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Code</span>
-                    <span className="w-24 max-[390px]:w-20 truncate bg-transparent text-[10px] max-[390px]:text-[9px] font-bold text-primary">{subject.code || subject.id}</span>
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
-                      <h3 className="font-bold text-foreground bg-transparent border-none p-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate">{subject.name}</h3>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 text-sm max-[390px]:text-xs text-muted-foreground">
-                      <div className="flex items-center gap-1 cursor-default px-2 -ml-2">
-                        <Calendar className="h-3 w-3" />
-                        <span>{subject.units.toFixed(1)} Units</span>
-                      </div>
-                      <span className="rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                        Current grade: {currentGradeLabel}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2 sm:w-64 w-full">
-                    <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
-                      <span>Projected grade</span>
-                      <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-primary">{projectedGradeLabel}</span>
-                    </div>
-                    <select
-                      value={projectedGrade}
-                      onChange={(event) => state.updateSubjectProjection(subject.id, { grade: event.target.value as Grade })}
-                      className={`p-2 max-[390px]:p-1.5 rounded-xl border-2 ${projectedGrade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-full text-sm max-[390px]:text-xs`}
-                    >
-                      <option value="">Grade...</option>
-                      <option value="A">A (4.0)</option>
-                      <option value="B+">B+ (3.5)</option>
-                      <option value="B">B (3.0)</option>
-                      <option value="C+">C+ (2.5)</option>
-                      <option value="C">C (2.0)</option>
-                      <option value="D">D (1.0)</option>
-                      <option value="F">F (0.0)</option>
-                      <option value="FD">FD (0.0)</option>
-                      <option value="WP">WP</option>
-                      <option value="No Grade">No Grade</option>
-                    </select>
-                  </div>
-                </div>
+                  subject={subject}
+                  currentGradeLabel={currentGradeLabel}
+                  projectedGradeLabel={projectedGradeLabel}
+                  projectedGrade={projectedGrade}
+                  onChangeProjectedGrade={(g) => state.updateSubjectProjection(subject.id, { grade: g })}
+                />
               )
             })
           )}
@@ -118,7 +79,7 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
 
           <button
             type="button"
-            onClick={() => (state.activeScenario ? state.saveScenario() : state.createScenario())}
+            onClick={() => (state.activeScenario ? state.saveCurrentScenario() : state.createScenario())}
             className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-10 sm:h-14 rounded-xl sm:rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
           >
             <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">

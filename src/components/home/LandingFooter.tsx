@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { MessageSquare, Code2 } from 'lucide-react'
-import { FeedbackModal } from './FeedbackModal'
+import { FeedbackModal } from '../modals/FeedbackModal'
 
 export function LandingFooter() {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false)
