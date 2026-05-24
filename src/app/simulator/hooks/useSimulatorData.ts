@@ -1,6 +1,7 @@
-'use client'
+"use client"
 
 import { useEffect } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
@@ -71,15 +72,15 @@ const getBaseRecordFromLocalStorage = (): AcademicRecord | null => {
 
 type UseSimulatorDataDeps = {
   baseRecord: AcademicRecord | null
-  setBaseRecord: (r: AcademicRecord | null) => void
+  setBaseRecord: Dispatch<SetStateAction<AcademicRecord | null>>
   scenarios: SimulatorScenarioDto[]
-  setScenarios: (s: SimulatorScenarioDto[]) => void
+  setScenarios: Dispatch<SetStateAction<SimulatorScenarioDto[]>>
   rules: SimulatorRules
-  setRules: (r: SimulatorRules) => void
+  setRules: Dispatch<SetStateAction<SimulatorRules>>
   activeScenarioId: string
-  setActiveScenarioId: (id: string) => void
+  setActiveScenarioId: Dispatch<SetStateAction<string>>
   hydratedLocal: boolean
-  setHydratedLocal: (v: boolean) => void
+  setHydratedLocal: Dispatch<SetStateAction<boolean>>
 }
 
 export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean, deps: UseSimulatorDataDeps) {
