@@ -1,16 +1,10 @@
 'use client'
 
-import { Activity, RefreshCcw, ShieldCheck, Target } from 'lucide-react'
+import { Activity, RefreshCcw, ShieldCheck } from 'lucide-react'
 import { EmptyState, InfoPill, RuleSlider } from './SimulatorPrimitives'
 import type { SimulatorRules, SubjectImpact, TargetAnalysis } from '@/lib/simulator/types'
 
 export function SimulatorInsightsSection({
-  targetInput,
-  remainingUnitsInput,
-  onTargetInputChange,
-  onRemainingUnitsInputChange,
-  onApplyTargetPlan,
-  targetAnalysis,
   honors,
   rules,
   onUpdateRules,
@@ -20,12 +14,6 @@ export function SimulatorInsightsSection({
   impactAnalysis,
   compareCards,
 }: {
-  targetInput: string
-  remainingUnitsInput: string
-  onTargetInputChange: (value: string) => void
-  onRemainingUnitsInputChange: (value: string) => void
-  onApplyTargetPlan: () => void
-  targetAnalysis: TargetAnalysis | null
   honors: string[]
   rules: SimulatorRules
   onUpdateRules: (rules: SimulatorRules) => void
@@ -37,56 +25,6 @@ export function SimulatorInsightsSection({
 }) {
   return (
     <aside className="space-y-4">
-      <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
-        <div className="flex items-center gap-2">
-          <Target className="h-4 w-4 text-primary" />
-          <h2 className="text-xl font-black tracking-tight text-foreground">Target QPI</h2>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          <label className="block">
-            <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Target QPI</span>
-            <input
-              type="number"
-              min={0}
-              max={4}
-              step={0.01}
-              value={targetInput}
-              onChange={(event) => onTargetInputChange(event.target.value)}
-              className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground outline-none"
-            />
-          </label>
-          <label className="block">
-            <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Remaining units</span>
-            <input
-              type="number"
-              min={0}
-              step={0.5}
-              value={remainingUnitsInput}
-              onChange={(event) => onRemainingUnitsInputChange(event.target.value)}
-              className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground outline-none"
-            />
-          </label>
-
-          <button
-            type="button"
-            onClick={onApplyTargetPlan}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-white transition-all hover:bg-primary/90"
-          >
-            Calculate target requirement
-          </button>
-
-          {targetAnalysis && (
-            <div className="grid gap-3 rounded-3xl border border-border bg-muted/20 p-4">
-              <InfoPill label="Required average" value={targetAnalysis.requiredAverage.toFixed(2)} />
-              <InfoPill label="Achievable" value={targetAnalysis.achievable ? 'Yes' : 'No'} />
-              <InfoPill label="Difficulty" value={targetAnalysis.difficulty} />
-              <InfoPill label="Best case" value={targetAnalysis.bestCaseQpi.toFixed(2)} />
-            </div>
-          )}
-        </div>
-      </section>
-
       <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-primary" />

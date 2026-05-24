@@ -180,6 +180,22 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const currentSemQpiData = useMemo(() => calculateMetrics(currentSubjects, rules), [currentSubjects, rules])
   const currentYearQpiData = useMemo(() => calculateMetrics(projectedSubjects.filter((subject) => subject.yearLevel === activeYear), rules), [activeYear, projectedSubjects, rules])
   const cumulativeQpiData = useMemo(() => calculateMetrics(projectedSubjects, rules), [projectedSubjects, rules])
+  const currentSemTotalUnits = useMemo(
+    () => currentSubjects.reduce((total, subject) => total + subject.units, 0),
+    [currentSubjects]
+  )
+  const currentYearSubjects = useMemo(
+    () => projectedSubjects.filter((subject) => subject.yearLevel === activeYear),
+    [activeYear, projectedSubjects]
+  )
+  const currentYearTotalUnits = useMemo(
+    () => currentYearSubjects.reduce((total, subject) => total + subject.units, 0),
+    [currentYearSubjects]
+  )
+  const cumulativeTotalUnits = useMemo(
+    () => projectedSubjects.reduce((total, subject) => total + subject.units, 0),
+    [projectedSubjects]
+  )
   const scenarioSummaries = useMemo(() => computeScenarioSummaries(scenarios, base, rules), [scenarios, base, rules])
 
   useEffect(() => {
@@ -247,6 +263,9 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     currentSemQpiData,
     currentYearQpiData,
     cumulativeQpiData,
+    currentSemTotalUnits,
+    currentYearTotalUnits,
+    cumulativeTotalUnits,
     scenarioSummaries,
     impactAnalysis,
     compareCards,

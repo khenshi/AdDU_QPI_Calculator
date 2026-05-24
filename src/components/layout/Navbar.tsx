@@ -156,6 +156,14 @@ export function Navbar() {
                     </button>
 
                     <Link
+                      href="/dashboard"
+                      className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:bg-muted/50 rounded-xl transition-all border border-transparent hover:border-border"
+                    >
+                      <LayoutDashboard className="h-4 w-4 text-primary" />
+                      <span>Dashboard</span>
+                    </Link>
+
+                    <Link
                       href="/simulator"
                       className="flex items-center gap-2 px-5 py-2 bg-muted/30 text-foreground text-sm font-bold rounded-xl hover:bg-muted/50 transition-all border border-border"
                     >
@@ -185,6 +193,10 @@ export function Navbar() {
                             {theme === 'dark' ? <Sun className="h-4 w-4 text-primary" /> : <Moon className="h-4 w-4 text-primary" />}
                             <span className="truncate">{theme === 'dark' ? 'Light Mode' : 'Night Mode'}</span>
                           </button>
+                          <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden">
+                            <LayoutDashboard className="h-4 w-4 text-primary" />
+                            <span className="truncate">Dashboard</span>
+                          </Link>
                           <button
                             onClick={() => {
                               setMobileMenuOpen(false)

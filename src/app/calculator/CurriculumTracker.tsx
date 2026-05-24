@@ -356,7 +356,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                 <Save className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
               )}
               <span className="tracking-wide">
-                {isSaving ? 'Saving...' : 'Save Progress'}
+                {isSaving ? 'Saving...' : 'Save to Cloud'}
               </span>
             </div>
           </button>
