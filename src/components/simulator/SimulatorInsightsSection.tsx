@@ -1,11 +1,10 @@
 'use client'
 
-import { Activity, RefreshCcw, ShieldCheck } from 'lucide-react'
+import { Activity, RefreshCcw } from 'lucide-react'
 import { EmptyState, InfoPill, RuleSlider } from './SimulatorPrimitives'
-import type { SimulatorRules, SubjectImpact, TargetAnalysis } from '@/lib/simulator/types'
+import type { SimulatorRules, SubjectImpact } from '@/lib/simulator/types'
 
 export function SimulatorInsightsSection({
-  honors,
   rules,
   onUpdateRules,
   recoveryBestCase,
@@ -14,7 +13,6 @@ export function SimulatorInsightsSection({
   impactAnalysis,
   compareCards,
 }: {
-  honors: string[]
   rules: SimulatorRules
   onUpdateRules: (rules: SimulatorRules) => void
   recoveryBestCase: string
@@ -27,41 +25,7 @@ export function SimulatorInsightsSection({
     <aside className="space-y-4">
       <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-primary" />
-          <h2 className="text-xl font-black tracking-tight text-foreground">Honor tracker</h2>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          {honors.length ? (
-            honors.map((honor) => (
-              <div key={honor} className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary">
-                {honor}
-              </div>
-            ))
-          ) : (
-            <EmptyState
-              icon={<ShieldCheck className="h-9 w-9 text-primary/40" />}
-              title="No honor match yet"
-              description="Adjust projected grades, residency units, or target rules to test honors eligibility."
-            />
-          )}
-
-          <details className="rounded-3xl border border-border bg-muted/20 p-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-foreground">
-              Honor rules
-              <Activity className="h-4 w-4 text-muted-foreground" />
-            </summary>
-            <div className="mt-4 space-y-3">
-              <RuleSlider label="Minimum units" value={rules.honors.graduation[0]?.minUnits ?? 150} onChange={(value) => onUpdateRules({ ...rules, honors: { ...rules.honors, graduation: rules.honors.graduation.map((rule) => ({ ...rule, minUnits: value })) } })} />
-              <RuleSlider label="Residency units" value={rules.honors.graduation[0]?.requireResidencyUnits ?? 30} onChange={(value) => onUpdateRules({ ...rules, honors: { ...rules.honors, graduation: rules.honors.graduation.map((rule) => ({ ...rule, requireResidencyUnits: value })) } })} />
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
-        <div className="flex items-center gap-2">
-          <RefreshCcw className="h-4 w-4 text-primary" />
+          <Activity className="h-4 w-4 text-primary" />
           <h2 className="text-xl font-black tracking-tight text-foreground">Recovery</h2>
         </div>
 

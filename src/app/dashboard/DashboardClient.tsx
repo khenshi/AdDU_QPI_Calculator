@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { ArrowRight, BookOpen, Calendar, GraduationCap, Plus } from 'lucide-react'
+import { DashboardHonorsWidget } from '@/components/dashboard/DashboardHonorsWidget'
 import { DashboardQpiWidget } from '@/components/dashboard/DashboardQpiWidget'
 import type { AcademicRecord, AcademicSubject } from '@/lib/simulator/types'
 
@@ -211,13 +212,6 @@ export function DashboardClient() {
         </Link>
       </div>
 
-      <div className="mb-10">
-        <DashboardQpiWidget
-          record={progress?.record || null}
-          source={progress?.source || null}
-          updatedAt={progress?.updatedAt || null}
-        />
-      </div>
 
       {isLoading ? (
         <div className="bg-background border border-border rounded-[2rem] p-10 animate-pulse">
@@ -285,6 +279,18 @@ export function DashboardClient() {
           </Link>
         </div>
       )}
+
+      <div className="mt-10 ">
+        <DashboardQpiWidget
+          record={progress?.record || null}
+          source={progress?.source || null}
+          updatedAt={progress?.updatedAt || null}
+        />
+      </div>
+
+      <div className="mt-10">
+        <DashboardHonorsWidget record={progress?.record || null} />
+      </div>
     </main>
   )
 }

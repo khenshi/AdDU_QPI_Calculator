@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, ChevronDown, GraduationCap, Layers3, ShieldCheck, Sparkles, Target } from 'lucide-react'
+import { Activity, ChevronDown, GraduationCap, Layers3, ShieldCheck, Sparkles } from 'lucide-react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import { calculateMetrics, calculateTargetAnalysis } from '@/lib/simulator/engine'
 import { computeAvailableYears } from '@/app/simulator/utils/selectors'
@@ -94,6 +94,13 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     return calculateTargetAnalysis(targetMetrics, targetQpi, remainingUnits, rules)
   }, [remainingUnitsInput, rules, targetInput, targetMetrics])
 
+  const requiredAverageLabel =
+    targetScope === 'semestral'
+      ? 'Required average per sem'
+      : targetScope === 'yearly'
+        ? 'Required average per yr'
+        : 'Required average overall'
+
   const presets = useMemo<HonorPreset[]>(() => {
     if (targetScope === 'semestral') {
       return rules.honors.semestral.map((rule) => ({
@@ -128,7 +135,6 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     if (!preset) return
 
     setTargetInput(preset.targetQpi.toFixed(2))
-    setRemainingUnitsInput(String(Math.max(defaultRemainingUnits || preset.minUnits, preset.minUnits)))
   }
 
   return (
@@ -170,24 +176,10 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             </div>
             <p className="mt-2 text-2xl font-black text-foreground">{cumulativeMetrics.qpi.toFixed(2)}</p>
           </div>
-          <div className="rounded-[1.5rem] border border-border bg-muted/20 p-4">
-            <div className="flex items-center justify-between gap-3 text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">
-              <span>Standing</span>
-              <ShieldCheck className="h-4 w-4 text-primary" />
-            </div>
-            <p className="mt-2 text-base font-black text-primary">{targetMetrics.standing}</p>
-          </div>
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-background px-3 py-3">
-        <button
-          type="button"
-          onClick={() => setActiveYear((current) => Math.max(availableYears[0] || 1, current - 1))}
-          className="rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-bold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5"
-        >
-          Prev Year
-        </button>
         <div className="relative">
           <button
             type="button"
@@ -209,14 +201,6 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             ))}
           </select>
         </div>
-        <button
-          type="button"
-          onClick={() => setActiveYear((current) => Math.min(availableYears[availableYears.length - 1] || current, current + 1))}
-          className="rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-bold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5"
-        >
-          Next Year
-        </button>
-
         <div className="ml-0 flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2">
           <button
             type="button"
@@ -263,19 +247,27 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
           <label className="block sm:col-span-2">
             <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Honor preset</span>
             <div className="relative mt-2">
-              <select
-                value={selectedPreset}
-                onChange={(event) => applyPreset(event.target.value)}
-                className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-3 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10"
-              >
-                <option value="">Choose a preset</option>
-                {presets.map((preset) => (
-                  <option key={preset.id} value={preset.id}>
-                    {preset.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              {targetScope === 'yearly' ? (
+                <div className="flex min-h-[3.25rem] items-center rounded-2xl border border-border bg-muted/30 px-4 py-3 text-sm font-semibold text-muted-foreground">
+                  No available presets
+                </div>
+              ) : (
+                <>
+                  <select
+                    value={selectedPreset}
+                    onChange={(event) => applyPreset(event.target.value)}
+                    className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-3 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10"
+                  >
+                    <option value="">Choose a preset</option>
+                    {presets.map((preset) => (
+                      <option key={preset.id} value={preset.id}>
+                        {preset.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                </>
+              )}
             </div>
           </label>
 
@@ -306,22 +298,14 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
         </div>
 
         {targetAnalysis && (
-          <div className="mt-4 grid gap-3 rounded-3xl border border-border bg-background/80 p-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid gap-3 rounded-3xl border border-border bg-background/80 p-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Required average</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">{requiredAverageLabel}</p>
               <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.requiredAverage.toFixed(2)}</p>
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-3">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Achievable</p>
               <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.achievable ? 'Yes' : 'No'}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Difficulty</p>
-              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.difficulty}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Best case</p>
-              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.bestCaseQpi.toFixed(2)}</p>
             </div>
           </div>
         )}

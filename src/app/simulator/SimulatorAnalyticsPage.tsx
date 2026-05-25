@@ -33,7 +33,6 @@ export function SimulatorAnalyticsPage(state: SimulatorState) {
           </div>
 
           <SimulatorInsightsSection
-            honors={state.summary?.honors || []}
             rules={state.rules}
             onUpdateRules={state.updateRuleField}
             recoveryBestCase={(state.targetAnalysis?.bestCaseQpi ?? state.summary?.projected.qpi ?? state.base.currentQpi).toFixed(2)}
