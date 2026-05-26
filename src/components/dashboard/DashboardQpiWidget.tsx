@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Activity, ChevronDown, GraduationCap, Layers3, ShieldCheck, Sparkles } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Activity, ChevronDown, Eye, GraduationCap, Layers3, Sparkles } from 'lucide-react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import { calculateMetrics, calculateTargetAnalysis } from '@/lib/simulator/engine'
 import { computeAvailableYears } from '@/app/simulator/utils/selectors'
+import { PredictionPlannerModal } from '@/components/modals/PredictionPlannerModal'
 import type { AcademicRecord, AcademicSubject, SimulatorRules, TargetAnalysis } from '@/lib/simulator/types'
 
 type Scope = 'semestral' | 'yearly' | 'cumulative'
@@ -22,54 +23,30 @@ type HonorPreset = {
   minUnits: number
 }
 
-const normalizeSubjects = (subjects: Array<Record<string, unknown>>): AcademicSubject[] =>
-  subjects.map((subject, index) => {
-    const subjectPreset = (subject.subjectPreset as Record<string, unknown> | undefined) || undefined
-    const presetSubject = (subjectPreset?.subject as Record<string, unknown> | undefined) || undefined
-
-    const code = (subject.code as string | undefined) || (presetSubject?.code as string | undefined) || (subject.id as string | undefined) || `subject-${index + 1}`
-    const name = (subject.name as string | undefined) || (presetSubject?.name as string | undefined) || 'Subject'
-    const units = Number(subject.units ?? presetSubject?.units ?? 0)
-    const yearLevel = Number(subject.yearLevel ?? subjectPreset?.yearLevel ?? 1)
-    const semester = Number(subject.semester ?? subjectPreset?.semester ?? 1)
-
-    return {
-      id: (subject.id as string) || code,
-      code,
-      name,
-      units,
-      grade: (subject.grade as AcademicSubject['grade']) || '',
-      yearLevel,
-      semester,
-      completed: Boolean(subject.grade),
-      attemptGroup: (subject.subjectPresetId as string | undefined) || code,
-    }
-  })
+const isUngradedSubject = (subject: AcademicSubject) => !subject.grade || subject.grade === 'WP' || subject.grade === 'No Grade'
 
 export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const [targetScope, setTargetScope] = useState<Scope>('cumulative')
   const [activeYear, setActiveYear] = useState<number>(1)
   const [activeSem, setActiveSem] = useState<number>(1)
   const [targetInput, setTargetInput] = useState('3.5')
-  const [remainingUnitsInput, setRemainingUnitsInput] = useState('15')
+  const [remainingUnitsInput, setRemainingUnitsInput] = useState('')
   const [selectedPreset, setSelectedPreset] = useState('')
+  const [isWaysOpen, setIsWaysOpen] = useState(false)
 
   const rules: SimulatorRules = DEFAULT_SIMULATOR_RULES
-  const subjects = record?.subjects || []
+  const subjects = useMemo(() => record?.subjects || [], [record])
   const availableYears = useMemo(() => computeAvailableYears(subjects), [subjects])
 
-  useEffect(() => {
-    const nextYear = availableYears[availableYears.length - 1] || 1
-    if (!availableYears.includes(activeYear)) {
-      setActiveYear(nextYear)
-    }
-  }, [activeYear, availableYears])
+  const resolvedActiveYear = availableYears.includes(activeYear) ? activeYear : availableYears[availableYears.length - 1] || 1
 
   const semSubjects = useMemo(
-    () => subjects.filter((subject) => subject.yearLevel === activeYear && subject.semester === activeSem),
-    [activeSem, activeYear, subjects]
+    () => subjects.filter((subject) => subject.yearLevel === resolvedActiveYear && subject.semester === activeSem),
+    [activeSem, resolvedActiveYear, subjects]
   )
-  const yearSubjects = useMemo(() => subjects.filter((subject) => subject.yearLevel === activeYear), [activeYear, subjects])
+  const yearSubjects = useMemo(() => subjects.filter((subject) => subject.yearLevel === resolvedActiveYear), [resolvedActiveYear, subjects])
+  const scopeSubjects = targetScope === 'semestral' ? semSubjects : targetScope === 'yearly' ? yearSubjects : subjects
+  const predictionSubjects = useMemo(() => scopeSubjects.filter(isUngradedSubject), [scopeSubjects])
 
   const semMetrics = useMemo(() => calculateMetrics(semSubjects, rules), [rules, semSubjects])
   const yearMetrics = useMemo(() => calculateMetrics(yearSubjects, rules), [rules, yearSubjects])
@@ -88,18 +65,15 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     [targetGradedUnits, targetTotalUnits]
   )
 
+  const effectiveRemainingUnits = targetScope === 'semestral'
+    ? predictionSubjects.reduce((total, subject) => total + subject.units, 0)
+    : Number(remainingUnitsInput || defaultRemainingUnits) || 0
+
   const targetAnalysis: TargetAnalysis | null = useMemo(() => {
     const targetQpi = Number(targetInput) || 0
-    const remainingUnits = Number(remainingUnitsInput) || 0
+    const remainingUnits = effectiveRemainingUnits
     return calculateTargetAnalysis(targetMetrics, targetQpi, remainingUnits, rules)
-  }, [remainingUnitsInput, rules, targetInput, targetMetrics])
-
-  const requiredAverageLabel =
-    targetScope === 'semestral'
-      ? 'Required average per sem'
-      : targetScope === 'yearly'
-        ? 'Required average per yr'
-        : 'Required average overall'
+  }, [effectiveRemainingUnits, rules, targetInput, targetMetrics])
 
   const presets = useMemo<HonorPreset[]>(() => {
     if (targetScope === 'semestral') {
@@ -119,15 +93,32 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     }))
   }, [rules.honors.graduation, rules.honors.semestral, targetScope])
 
-  useEffect(() => {
-    setRemainingUnitsInput(String(defaultRemainingUnits))
-  }, [defaultRemainingUnits])
+  const availableYearLabel = availableYears.length ? `Year ${resolvedActiveYear}` : 'Year 1'
 
-  useEffect(() => {
+  const remainingUnitsValue = targetScope === 'semestral' ? String(effectiveRemainingUnits) : remainingUnitsInput || String(defaultRemainingUnits)
+
+  const predictionSummaryLabel = predictionSubjects.length
+    ? `${predictionSubjects.length} subject${predictionSubjects.length === 1 ? '' : 's'} need predictions`
+    : 'No predictions needed'
+
+  const handleTargetScopeChange = (nextScope: Scope) => {
+    setTargetScope(nextScope)
     setSelectedPreset('')
-  }, [targetScope])
+    setRemainingUnitsInput('')
+    setIsWaysOpen(false)
+  }
 
-  const availableYearLabel = availableYears.length ? `Year ${activeYear}` : 'Year 1'
+  const handleYearChange = (nextYear: number) => {
+    setActiveYear(nextYear)
+    setRemainingUnitsInput('')
+    setIsWaysOpen(false)
+  }
+
+  const handleSemChange = (nextSem: number) => {
+    setActiveSem(nextSem)
+    setRemainingUnitsInput('')
+    setIsWaysOpen(false)
+  }
 
   const applyPreset = (presetId: string) => {
     setSelectedPreset(presetId)
@@ -189,8 +180,8 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
           </button>
           <select
-            value={activeYear}
-            onChange={(event) => setActiveYear(Number(event.target.value) || 1)}
+            value={resolvedActiveYear}
+            onChange={(event) => handleYearChange(Number(event.target.value) || 1)}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             aria-label="Select year"
           >
@@ -204,21 +195,21 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
         <div className="ml-0 flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2">
           <button
             type="button"
-            onClick={() => setActiveSem(1)}
+            onClick={() => handleSemChange(1)}
             className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 1 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
             1st Sem
           </button>
           <button
             type="button"
-            onClick={() => setActiveSem(2)}
+            onClick={() => handleSemChange(2)}
             className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 2 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
             2nd Sem
           </button>
           <button
             type="button"
-            onClick={() => setActiveSem(3)}
+            onClick={() => handleSemChange(3)}
             className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 3 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
             Summer
@@ -233,7 +224,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             <div className="relative mt-2">
               <select
                 value={targetScope}
-                onChange={(event) => setTargetScope(event.target.value as Scope)}
+                onChange={(event) => handleTargetScopeChange(event.target.value as Scope)}
                 className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-3 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10"
               >
                 <option value="semestral">Semestral</option>
@@ -244,7 +235,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             </div>
           </label>
 
-          <label className="block sm:col-span-2">
+          <label className="block">
             <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Honor preset</span>
             <div className="relative mt-2">
               {targetScope === 'yearly' ? (
@@ -290,26 +281,64 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
               type="number"
               min={0}
               step={0.5}
-              value={remainingUnitsInput}
+              value={remainingUnitsValue}
+              readOnly={targetScope === 'semestral'}
               onChange={(event) => setRemainingUnitsInput(event.target.value)}
-              className="mt-2 w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10"
+              className={`mt-2 w-full rounded-2xl border px-4 py-3 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10 ${targetScope === 'semestral' ? 'cursor-not-allowed border-border/70 bg-muted/40' : 'border-border bg-background'}`}
             />
+            {targetScope === 'semestral' && (
+              <p className="mt-2 text-xs font-medium text-muted-foreground">
+                This is tied to the remaining subjects in the selected semester.
+              </p>
+            )}
           </label>
         </div>
 
         {targetAnalysis && (
-          <div className="mt-4 grid gap-3 rounded-3xl border border-border bg-background/80 p-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 rounded-3xl border border-border bg-background/80 p-4 sm:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">{requiredAverageLabel}</p>
-              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.requiredAverage.toFixed(2)}</p>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Prediction planner</p>
+                  <p className="mt-1 text-lg font-black text-foreground">{predictionSummaryLabel}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsWaysOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-black text-foreground transition-all hover:border-primary/40 hover:text-primary"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  Predict grades
+                </button>
+              </div>
+              <p className="mt-3 text-xs font-medium leading-relaxed text-muted-foreground">
+                Select only the subjects without grades to see if your target still holds.
+              </p>
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-3">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Achievable</p>
               <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.achievable ? 'Yes' : 'No'}</p>
             </div>
+            <div className="rounded-2xl border border-border bg-muted/20 p-3">
+              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Needed average per sem</p>
+              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.requiredAverage.toFixed(2)}</p>
+            </div>
           </div>
         )}
       </section>
+
+      {isWaysOpen && (
+        <PredictionPlannerModal
+          key={`${targetScope}:${resolvedActiveYear}:${activeSem}:${predictionSubjects.map((subject) => subject.id).join('|')}`}
+          isOpen={isWaysOpen}
+          onClose={() => setIsWaysOpen(false)}
+          subjects={predictionSubjects}
+          scopeLabel={targetScope === 'semestral' ? 'Semestral' : targetScope === 'yearly' ? 'Yearly' : 'Cumulative'}
+          targetQpi={Number(targetInput) || 0}
+          currentMetrics={targetMetrics}
+          rules={rules}
+        />
+      )}
     </section>
   )
 }
