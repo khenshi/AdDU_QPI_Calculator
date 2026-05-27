@@ -1,24 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { Calendar, ChartColumnIncreasing, ChevronDown, Check, ListChecks } from 'lucide-react'
-
-const tabs = [
-  {
-    href: '/simulator',
-    label: 'Analytics',
-    icon: ChartColumnIncreasing,
-    matches: (pathname: string) => pathname === '/simulator',
-  },
-  {
-    href: '/simulator/subjects',
-    label: 'List of Subjects',
-    icon: ListChecks,
-    matches: (pathname: string) => pathname === '/simulator/subjects',
-  },
-] as const
+import { Calendar, ChevronDown, Check } from 'lucide-react'
 
 type SimulatorTermNavigationValue = {
   activeYear: number
@@ -41,7 +24,6 @@ export function useSimulatorTermNavigation() {
 }
 
 export function SimulatorSharedHeader({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
   const [activeYear, setActiveYear] = useState(1)
   const [activeSem, setActiveSem] = useState(1)
   const [isYearOpen, setIsYearOpen] = useState(false)
@@ -66,32 +48,12 @@ export function SimulatorSharedHeader({ children }: { children: React.ReactNode 
     <SimulatorTermNavigationContext.Provider value={contextValue}>
       <div className="sticky top-16 z-40 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="container mx-auto max-w-7xl px-4 py-4 sm:py-5 space-y-3">
-          <div className="flex items-center justify-center sm:justify-start">
-            <div className="flex rounded-xl bg-muted p-0.5 sm:p-1">
-              {tabs.map((tab) => {
-                const active = tab.matches(pathname)
-                const Icon = tab.icon
-
-                return (
-                  <Link
-                    key={tab.href}
-                    href={tab.href}
-                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all sm:px-4 sm:text-sm ${active ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{tab.label}</span>
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
-
           <div className="flex items-center justify-between gap-2 sm:gap-3">
             <div className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => setIsYearOpen((current) => !current)}
-                className="flex items-center justify-between gap-2 rounded-xl border border-border bg-muted px-2.5 py-2 transition-all hover:bg-muted/80 sm:min-w-[120px] sm:px-3"
+                className="flex items-center justify-between gap-2 rounded-xl border border-border bg-muted px-2.5 py-2 transition-all hover:bg-muted/80 sm:min-w-30 sm:px-3"
               >
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-primary" />
@@ -103,7 +65,7 @@ export function SimulatorSharedHeader({ children }: { children: React.ReactNode 
               </button>
 
               {isYearOpen && (
-                <div className="absolute left-0 right-0 top-full z-50 mt-1 min-w-[90px] overflow-hidden rounded-xl border border-border bg-white p-1 shadow-xl">
+                <div className="absolute left-0 right-0 top-full z-50 mt-1 min-w-22.5 overflow-hidden rounded-xl border border-border bg-white p-1 shadow-xl">
                   {[1, 2, 3, 4, 5].map((year) => (
                     <button
                       key={year}

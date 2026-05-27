@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSimulatorData } from './useSimulatorData'
 import { useScenarioActions } from './useScenarioActions'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
-import type { Grade } from '@/store/useCurriculumStore'
 import type {
   AcademicRecord,
   FutureSemesterPlan,
@@ -17,33 +16,11 @@ import type {
 } from '@/lib/simulator/types'
 import {
   buildProjectedRecord,
-  calculateImpactAnalysis,
   calculateMetrics,
-  calculateTargetAnalysis,
   resolveSimulatorSummary,
 } from '@/lib/simulator/engine'
-import { useSimulatorTermNavigation } from '@/components/simulator/SimulatorPageTabs'
-import { computeScenarioSummaries, computeCompareCards, computeAvailableYears } from '../utils/selectors'
-
-type LocalTrackerSubject = {
-  id: string
-  code?: string
-  name: string
-  units: number
-  grade: Grade | ''
-  yearLevel: number
-  semester: number
-}
-
-type LocalTrackerSnapshot = {
-  state?: {
-    subjects?: LocalTrackerSubject[]
-    presetId?: string
-    programName?: string
-  }
-}
-
-export type SimulatorMode = 'analytics' | 'subjects'
+import { useSimulatorTermNavigation } from '@/components/simulator/SimulatorHeader'
+import { computeScenarioSummaries, computeAvailableYears } from '../utils/selectors'
 
 export type SimulatorState = ReturnType<typeof useSimulatorState>
 
@@ -110,8 +87,7 @@ const createPlannedSemester = (record: AcademicRecord, semesterIndex: number): F
 
 // network/local persistence helpers moved to useSimulatorData
 
-export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean, mode: SimulatorMode = 'analytics') {
-  
+export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean) {
   const { activeYear, activeSem, setActiveYear } = useSimulatorTermNavigation()
   const [baseRecord, setBaseRecord] = useState<AcademicRecord | null>(initialBootstrap.baseRecord)
   const [scenarios, setScenarios] = useState<SimulatorScenarioDto[]>(initialBootstrap.scenarios.map((scenario) => normalizeScenario(scenario, initialBootstrap.rules)))
@@ -119,12 +95,10 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const [activeScenarioId, setActiveScenarioId] = useState<string>(initialBootstrap.scenarios[0]?.id || '')
   const [hydratedLocal, setHydratedLocal] = useState(sessionAuthenticated)
   const [editRevision, setEditRevision] = useState(0)
-  const [targetInput, setTargetInput] = useState('3.5')
-  const [remainingUnitsInput, setRemainingUnitsInput] = useState('15')
   const lastAutosavedRevisionRef = useRef(0)
   const pendingAutosaveRevisionRef = useRef(0)
 
-  const { saveMutation, createMutation, deleteMutation, baseQuery } = useSimulatorData(initialBootstrap, sessionAuthenticated, {
+  const { saveMutation, createMutation, deleteMutation } = useSimulatorData(initialBootstrap, sessionAuthenticated, {
     baseRecord,
     setBaseRecord,
     scenarios,
@@ -180,22 +154,6 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const currentSemQpiData = useMemo(() => calculateMetrics(currentSubjects, rules), [currentSubjects, rules])
   const currentYearQpiData = useMemo(() => calculateMetrics(projectedSubjects.filter((subject) => subject.yearLevel === activeYear), rules), [activeYear, projectedSubjects, rules])
   const cumulativeQpiData = useMemo(() => calculateMetrics(projectedSubjects, rules), [projectedSubjects, rules])
-  const currentSemTotalUnits = useMemo(
-    () => currentSubjects.reduce((total, subject) => total + subject.units, 0),
-    [currentSubjects]
-  )
-  const currentYearSubjects = useMemo(
-    () => projectedSubjects.filter((subject) => subject.yearLevel === activeYear),
-    [activeYear, projectedSubjects]
-  )
-  const currentYearTotalUnits = useMemo(
-    () => currentYearSubjects.reduce((total, subject) => total + subject.units, 0),
-    [currentYearSubjects]
-  )
-  const cumulativeTotalUnits = useMemo(
-    () => projectedSubjects.reduce((total, subject) => total + subject.units, 0),
-    [projectedSubjects]
-  )
   const scenarioSummaries = useMemo(() => computeScenarioSummaries(scenarios, base, rules), [scenarios, base, rules])
 
   useEffect(() => {
@@ -204,31 +162,7 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     }
   }, [activeYear, availableYears, setActiveYear])
 
-  const impactAnalysis = useMemo(() => calculateImpactAnalysis(projectedRecord.subjects, rules), [projectedRecord.subjects, rules])
-
-  const compareCards = useMemo(() => computeCompareCards(scenarios, base, rules), [scenarios, base, rules])
-
-  const targetAnalysis = useMemo(() => {
-    if (!activeScenario) return null
-    const target = activeScenario.targetPlan || { targetQpi: Number(targetInput) || 0, remainingUnits: Number(remainingUnitsInput) || 0 }
-    return calculateTargetAnalysis(summary?.projected || projectedRecord.projected, target.targetQpi, target.remainingUnits, rules)
-  }, [activeScenario, remainingUnitsInput, projectedRecord.projected, rules, summary?.projected, targetInput])
-
-  const {
-    updateScenarioById,
-    ensureScenario,
-    upsertProjectedOverride,
-    updateSubjectProjection,
-    addFutureSemester,
-    addPlannedSubject,
-    updatePlannedSubject,
-    removePlannedSubject,
-    updateTargetPlan,
-    updateRuleField,
-    createScenario,
-    duplicateScenario,
-    deleteScenario,
-  } = useScenarioActions({
+  const { updateScenarioById, updateSubjectProjection, createScenario, saveCurrentScenario } = useScenarioActions({
     baseRecord,
     rules,
     scenarios,
@@ -247,51 +181,21 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   })
 
   return {
-    mode,
     base,
     baseRecord,
     activeScenario,
     activeScenarioId,
     setActiveScenarioId,
     scenarios,
-    rules,
     summary,
-    projectedRecord,
-    projectedSubjects,
-    availableYears,
     currentSubjects,
     currentSemQpiData,
     currentYearQpiData,
     cumulativeQpiData,
-    currentSemTotalUnits,
-    currentYearTotalUnits,
-    cumulativeTotalUnits,
     scenarioSummaries,
-    impactAnalysis,
-    compareCards,
-    targetAnalysis,
-    targetInput,
-    remainingUnitsInput,
-    setTargetInput,
-    setRemainingUnitsInput,
-    sessionAuthenticated,
     createScenario,
-    duplicateScenario,
-    deleteScenario,
     updateScenarioById,
     updateSubjectProjection,
-    addFutureSemester,
-    addPlannedSubject,
-    updatePlannedSubject,
-    removePlannedSubject,
-    // wrap updateTargetPlan to also update inputs in local UI state
-    updateTargetPlan: (targetQpi: number, remainingUnits: number) => {
-      updateTargetPlan(targetQpi, remainingUnits)
-      setTargetInput(String(targetQpi))
-      setRemainingUnitsInput(String(remainingUnits))
-    },
-    updateRuleField,
-    saveScenario: () => activeScenario && saveMutation.mutate(activeScenario),
     saveCurrentScenario: () => {
       if (sessionAuthenticated) {
         if (activeScenario) saveMutation.mutate(activeScenario)
@@ -299,7 +203,6 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
         setEditRevision((current) => current + 1)
       }
     },
-    ensureScenario,
     activeYear,
     activeSem,
     setActiveYear,

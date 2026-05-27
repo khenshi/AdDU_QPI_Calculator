@@ -1,4 +1,4 @@
-import { SimulatorSharedHeader } from '@/components/simulator/SimulatorPageTabs'
+import { SimulatorSharedHeader } from '@/components/simulator/SimulatorHeader'
 
 export default function SimulatorLayout({
   children,

@@ -216,5 +216,5 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
     )
   }, [deps.scenarios, deps.activeScenarioId, deps.rules, deps.hydratedLocal, sessionAuthenticated])
 
-  return { saveMutation, createMutation, deleteMutation, baseQuery }
+  return { saveMutation, createMutation, deleteMutation }
 }

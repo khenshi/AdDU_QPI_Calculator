@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { ArrowRight, BookOpen, Calendar, GraduationCap, Plus } from 'lucide-react'
 import { DashboardHonorsWidget } from '@/components/dashboard/DashboardHonorsWidget'
+import { DashboardSimulationsWidget } from '@/components/dashboard/DashboardSimulationsWidget'
 import { DashboardQpiWidget } from '@/components/dashboard/DashboardQpiWidget'
-import type { AcademicRecord, AcademicSubject } from '@/lib/simulator/types'
+import type { AcademicRecord, AcademicSubject, SimulatorScenarioDto } from '@/lib/simulator/types'
 
 type DashboardProgress = {
   id: string
@@ -16,6 +17,16 @@ type DashboardProgress = {
   subjectsCount: number
   source: 'cloud' | 'local'
   record: AcademicRecord | null
+}
+
+type DashboardSimulation = {
+  id: string
+  name: string
+  status: SimulatorScenarioDto['status']
+  updatedAt: string
+  projectedSubjects: number
+  plannedSemesters: number
+  description: string | null
 }
 
 const STORAGE_KEY = 'addu-qpi-storage'
@@ -94,6 +105,34 @@ const buildRecord = (id: string, programName: string, subjects: RawProgressSubje
   }
 }
 
+const normalizeSimulations = (scenarios: SimulatorScenarioDto[] | undefined): DashboardSimulation[] =>
+  (scenarios || []).map((scenario) => ({
+    id: scenario.id,
+    name: scenario.name,
+    status: scenario.status,
+    updatedAt: scenario.updatedAt,
+    projectedSubjects: scenario.projectedGrades.length,
+    plannedSemesters: scenario.futurePlans.length,
+    description: scenario.description,
+  }))
+
+const readLocalSimulations = (): DashboardSimulation[] => {
+  if (typeof window === 'undefined') return []
+
+  try {
+    const raw = localStorage.getItem('qpi-simulator-local-scenarios')
+    if (!raw) return []
+
+    const parsed = JSON.parse(raw) as { scenarios?: SimulatorScenarioDto[] }
+    return normalizeSimulations(parsed.scenarios)
+  } catch {
+    return []
+  }
+}
+
+const getLatestUpdatedAt = (simulations: DashboardSimulation[]) =>
+  simulations.length ? simulations.reduce((latest, item) => (item.updatedAt > latest ? item.updatedAt : latest), simulations[0].updatedAt) : null
+
 const readLocalProgress = (): DashboardProgress | null => {
   if (typeof window === 'undefined') return null
 
@@ -126,6 +165,9 @@ const readLocalProgress = (): DashboardProgress | null => {
 export function DashboardClient() {
   const { status } = useSession()
   const [progress, setProgress] = useState<DashboardProgress | null>(null)
+  const [simulations, setSimulations] = useState<DashboardSimulation[]>([])
+  const [simulationsSource, setSimulationsSource] = useState<'cloud' | 'local' | null>(null)
+  const [simulationsUpdatedAt, setSimulationsUpdatedAt] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -135,6 +177,9 @@ export function DashboardClient() {
       setIsLoading(true)
 
       if (status === 'authenticated') {
+        let nextProgress: DashboardProgress | null = null
+        let nextSimulations: DashboardSimulation[] = []
+
         try {
           const response = await fetch('/api/progress', { cache: 'no-store' })
           if (response.ok) {
@@ -149,10 +194,10 @@ export function DashboardClient() {
               } | null
             }
 
-            if (!cancelled && data.progress) {
+            if (data.progress) {
               const record = buildRecord(data.progress.id, data.progress.programName || 'Academic Record', data.progress.subjects)
 
-              setProgress({
+              nextProgress = {
                 id: data.progress.id,
                 programName: data.progress.programName || 'Custom Program',
                 coursePresetId: data.progress.coursePresetId || null,
@@ -160,15 +205,27 @@ export function DashboardClient() {
                 subjectsCount: record?.subjects.length || 0,
                 source: 'cloud',
                 record,
-              })
+              }
             }
           }
         } catch {
-          if (!cancelled) {
-            setProgress(null)
+          nextProgress = null
+        }
+
+        try {
+          const response = await fetch('/api/qpi-simulator', { cache: 'no-store' })
+          if (response.ok) {
+            const data = (await response.json()) as { scenarios?: SimulatorScenarioDto[] }
+            nextSimulations = normalizeSimulations(data.scenarios)
           }
+        } catch {
+          nextSimulations = []
         } finally {
           if (!cancelled) {
+            setProgress(nextProgress)
+            setSimulations(nextSimulations)
+            setSimulationsSource('cloud')
+            setSimulationsUpdatedAt(getLatestUpdatedAt(nextSimulations))
             setIsLoading(false)
           }
         }
@@ -176,8 +233,12 @@ export function DashboardClient() {
       }
 
       const localProgress = readLocalProgress()
+      const localSimulations = readLocalSimulations()
       if (!cancelled) {
         setProgress(localProgress)
+        setSimulations(localSimulations)
+        setSimulationsSource('local')
+        setSimulationsUpdatedAt(getLatestUpdatedAt(localSimulations))
         setIsLoading(false)
       }
     }
@@ -213,72 +274,73 @@ export function DashboardClient() {
       </div>
 
 
-      {isLoading ? (
-        <div className="bg-background border border-border rounded-[2rem] p-10 animate-pulse">
-          <div className="h-5 w-40 bg-muted rounded mb-4" />
-          <div className="h-4 w-64 bg-muted rounded mb-10" />
-          <div className="h-40 bg-muted/50 rounded-[1.5rem]" />
-        </div>
-      ) : progress ? (
-        <Link
-          href={`/calculator${progress.coursePresetId ? `?presetId=${progress.coursePresetId}` : '?new=true'}`}
-          className="group relative block bg-background border border-border rounded-[2rem] p-8 hover:border-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/5 cursor-pointer"
-        >
-          <div className="flex items-start justify-between mb-6">
-            <div className="bg-primary/5 p-4 rounded-2xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-              <GraduationCap className="h-8 w-8" />
-            </div>
-            <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted px-3 py-1.5 rounded-full">
-              <Calendar className="h-3 w-3" />
-              {new Date(progress.updatedAt).toLocaleDateString()}
-            </div>
+      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
+        {isLoading ? (
+          <div className="bg-background border border-border rounded-4xl p-10 animate-pulse">
+            <div className="h-5 w-40 bg-muted rounded mb-4" />
+            <div className="h-4 w-64 bg-muted rounded mb-10" />
+            <div className="h-40 bg-muted/50 rounded-3xl" />
           </div>
-
-          <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-            {progress.programName}
-          </h3>
-
-          <div className="flex items-center gap-4 mt-6">
-            <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subjects</span>
-              <span className="text-lg font-black text-foreground">{progress.subjectsCount}</span>
-            </div>
-            <div className="w-px h-8 bg-border" />
-            <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Source</span>
-              <span className="text-xs font-bold text-primary italic">
-                {progress.source === 'cloud' ? 'Saved & Synced' : 'Local Browser Data'}
-              </span>
-            </div>
-          </div>
-
-          <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
-            <div className="bg-primary text-white p-2 rounded-full shadow-lg">
-              <ArrowRight className="h-5 w-5" />
-            </div>
-          </div>
-        </Link>
-      ) : (
-        <div className="bg-muted/30 border-2 border-dashed border-border rounded-[2.5rem] p-16 text-center">
-          <div className="bg-background w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl border border-border">
-            <BookOpen className="h-10 w-10 text-primary/40" />
-          </div>
-          <h3 className="text-xl font-bold text-foreground">
-            {status === 'authenticated' ? 'No cloud progress found yet' : 'No local progress saved yet'}
-          </h3>
-          <p className="text-muted-foreground mt-2 max-w-xs mx-auto text-sm">
-            {status === 'authenticated'
-              ? 'Start a calculation and save it to see your cloud course here.'
-              : 'Start a new calculation in this browser to create your local dashboard entry.'}
-          </p>
+        ) : progress ? (
           <Link
-            href="/"
-            className="inline-flex items-center gap-2 mt-8 text-primary font-bold hover:underline"
+            href={`/calculator${progress.coursePresetId ? `?presetId=${progress.coursePresetId}` : '?new=true'}`}
+            className="group relative block bg-background border border-border rounded-4xl p-8 hover:border-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/5 cursor-pointer"
           >
-            Get started now <ArrowRight className="h-4 w-4" />
+            <div className="flex items-start justify-between mb-6">
+              <div className="bg-primary/5 p-4 rounded-2xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                <GraduationCap className="h-8 w-8" />
+              </div>
+              <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted px-3 py-1.5 rounded-full">
+                <Calendar className="h-3 w-3" />
+                {new Date(progress.updatedAt).toLocaleDateString()}
+              </div>
+            </div>
+
+            <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+              {progress.programName}
+            </h3>
+
+            <div className="flex items-center gap-4 mt-6">
+              <div className="flex flex-col">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subjects</span>
+                <span className="text-lg font-black text-foreground">{progress.subjectsCount}</span>
+              </div>
+              <div className="w-px h-8 bg-border" />
+              <div className="flex flex-col">
+                <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Source</span>
+                <span className="text-xs font-bold text-primary italic">
+                  {progress.source === 'cloud' ? 'Saved & Synced' : 'Local Browser Data'}
+                </span>
+              </div>
+            </div>
+
+            <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
+              <div className="bg-primary text-white p-2 rounded-full shadow-lg">
+                <ArrowRight className="h-5 w-5" />
+              </div>
+            </div>
           </Link>
-        </div>
-      )}
+        ) : (
+          <div className="bg-muted/30 border-2 border-dashed border-border rounded-[2.5rem] p-16 text-center">
+            <div className="bg-background w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl border border-border">
+              <BookOpen className="h-10 w-10 text-primary/40" />
+            </div>
+            <h3 className="text-xl font-bold text-foreground">
+              {status === 'authenticated' ? 'No cloud progress found yet' : 'No local progress saved yet'}
+            </h3>
+            <p className="text-muted-foreground mt-2 max-w-xs mx-auto text-sm">
+              {status === 'authenticated'
+                ? 'Start a calculation and save it to see your cloud course here.'
+                : 'Start a new calculation in this browser to create your local dashboard entry.'}
+            </p>
+            <Link href="/" className="inline-flex items-center gap-2 mt-8 text-primary font-bold hover:underline">
+              Get started now <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
+
+        <DashboardSimulationsWidget simulations={simulations} source={simulationsSource} updatedAt={simulationsUpdatedAt} />
+      </div>
 
       <div className="mt-10 ">
         <DashboardQpiWidget

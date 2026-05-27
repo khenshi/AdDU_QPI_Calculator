@@ -1,9 +1,9 @@
 'use client'
 
 import { Sparkles } from 'lucide-react'
+import { SimulatorScenarioSwitcher } from '@/components/simulator/SimulatorScenarioSwitcher'
 import { gradeLabel } from '@/lib/simulator/ui'
-import type { Grade } from '@/store/useCurriculumStore'
-import type { SimulatorState } from './useSimulatorState'
+import type { SimulatorState } from './hooks/useSimulatorState'
 import SubjectCard from '@/components/simulator/SubjectCard'
 
 export function SimulatorSubjectsPage(state: SimulatorState) {
@@ -12,12 +12,23 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
 
       <div className="container relative mx-auto max-w-7xl px-4 py-6 sm:py-8 space-y-6">
-        <section className="rounded-[2rem] border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
+        <SimulatorScenarioSwitcher
+        scenarios={state.scenarios}
+        activeScenarioId={state.activeScenarioId}
+        onSelectScenario={state.setActiveScenarioId}
+        onCreateScenario={state.createScenario}
+        onRenameScenario={(scenarioId, name) => state.updateScenarioById(scenarioId, (current) => ({ ...current, name }))}
+        scenarioSummaries={state.scenarioSummaries}
+        />
+
+        <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-muted-foreground">List of subjects</p>
               <h2 className="mt-1 text-xl font-black tracking-tight text-foreground sm:text-3xl">Year {state.activeYear} · Semester {state.activeSem}</h2>
-              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Update projected grades for the selected term.</p>
+              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                Update projected grades for the selected term. Each simulation is saved separately.
+              </p>
             </div>
             <div className="rounded-2xl border border-border bg-muted/30 px-4 py-3 text-right">
               <p className="text-[10px] font-black uppercase tracking-[0.24em] text-muted-foreground">Projected QPI</p>
@@ -28,7 +39,7 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
 
         <div className="space-y-4">
           {state.currentSubjects.length === 0 ? (
-            <div className="rounded-[1.5rem] border border-dashed border-border bg-background p-6 text-sm text-muted-foreground">
+            <div className="rounded-3xl border border-dashed border-border bg-background p-6 text-sm text-muted-foreground">
               No subjects found for Year {state.activeYear} Semester {state.activeSem}.
             </div>
           ) : (
@@ -84,7 +95,7 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
           >
             <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">
               <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
-              <span className="tracking-wide">Save scenario</span>
+              <span className="tracking-wide">{state.activeScenario ? 'Save simulation' : 'Create simulation'}</span>
             </div>
           </button>
         </div>

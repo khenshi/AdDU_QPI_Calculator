@@ -2,18 +2,16 @@
 
 import type { SimulatorBootstrap } from '@/lib/simulator/types'
 
-import { SimulatorAnalyticsPage } from '../SimulatorAnalyticsPage'
 import { SimulatorSubjectsPage } from '../SimulatorSubjectsPage'
 import { useSimulatorState } from '../hooks/useSimulatorState'
 
 type Props = {
   initialBootstrap: SimulatorBootstrap
   sessionAuthenticated: boolean
-  mode?: 'analytics' | 'subjects'
 }
 
-export function SimulatorClient({ initialBootstrap, sessionAuthenticated, mode = 'analytics' }: Props) {
-  const state = useSimulatorState(initialBootstrap, sessionAuthenticated, mode)
+export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Props) {
+  const state = useSimulatorState(initialBootstrap, sessionAuthenticated)
 
-  return <>{mode === 'subjects' ? <SimulatorSubjectsPage {...state} /> : <SimulatorAnalyticsPage {...state} />}</>
+  return <SimulatorSubjectsPage {...state} />
 }
