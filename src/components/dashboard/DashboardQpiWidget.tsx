@@ -130,7 +130,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
 
   return (
     <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-8 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] backdrop-blur-md">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-4 items-center lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-3">
           <div>
             <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-5xl">Calculate your next QPI move.</h2>
@@ -141,7 +141,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[34rem]">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[34rem] mx-auto">
           <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
             <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
               <span>Selected term</span>
@@ -166,7 +166,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-nowrap items-center gap-2 overflow-x-auto rounded-2xl border border-border bg-background px-3 py-3 sm:flex-wrap sm:overflow-visible">
+      <div className="mt-6 flex flex-nowrap items-center gap-2 overflow-x-auto rounded-2xl bg-background px-3 py-3 justify-center w-full sm:flex-wrap sm:overflow-visible sm:w-auto">
         <div className="relative">
           <button
             type="button"
@@ -295,7 +295,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
         </div>
 
         {targetAnalysis && (
-          <div className="mt-4 grid gap-3 rounded-3xl border border-border bg-background/80 p-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid gap-3 rounded-3xl bg-background/80 p-4 sm:grid-cols-2 xl:grid-cols-3">
             <div className="rounded-2xl border border-border bg-muted/20 p-3">
               <div className="flex items-start justify-between gap-3">
                 <div>

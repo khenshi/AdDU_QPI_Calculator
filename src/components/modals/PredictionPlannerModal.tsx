@@ -84,7 +84,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
 
   return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[999] flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-[999] flex items-stretch justify-center p-0 sm:items-center sm:p-4 lg:p-6">
         <motion.button
           type="button"
           aria-label="Close prediction planner"
@@ -99,13 +99,13 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 18 }}
-          className="relative z-[1000] w-full max-w-5xl overflow-hidden rounded-[2rem] border border-border bg-background shadow-2xl"
+          className="relative z-[1000] flex h-[100dvh] w-full max-w-none flex-col overflow-hidden rounded-none border-0 bg-background shadow-2xl sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:max-w-5xl sm:rounded-[2rem] sm:border lg:max-h-[calc(100dvh-3rem)]"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-border bg-muted/20 px-5 py-5 sm:px-6">
+          <div className="flex items-start justify-between gap-3 border-b border-border bg-muted/20 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
             <div className="space-y-2">
               <p className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground">Prediction planner</p>
-              <h2 className="text-xl font-black tracking-tight text-foreground sm:text-3xl">{scopeLabel} grade predictions</h2>
-              <p className="max-w-2xl text-sm font-medium leading-relaxed text-muted-foreground">
+              <h2 className="text-lg font-black tracking-tight text-foreground sm:text-3xl">{scopeLabel} grade predictions</h2>
+              <p className="hidden max-w-2xl text-xs font-medium leading-relaxed text-muted-foreground sm:block sm:text-sm">
                 Choose grades only for subjects that are still blank, then check whether your target goal remains possible.
               </p>
             </div>
@@ -120,22 +120,22 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
             </button>
           </div>
 
-          <div className="grid gap-3 border-b border-border px-5 py-4 sm:grid-cols-4 sm:px-6">
-            <div className="rounded-2xl border border-border bg-muted/20 p-4">
+          <div className="grid grid-cols-3 gap-2 border-b border-border px-4 py-4 sm:grid-cols-4 sm:gap-3 sm:px-6">
+            <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Ungraded subjects</p>
-              <p className="mt-2 text-2xl font-black text-foreground">{ungradedSubjects.length}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{ungradedSubjects.length}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-4">
+            <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Current QPI</p>
-              <p className="mt-2 text-2xl font-black text-foreground">{currentMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{currentMetrics.qpi.toFixed(2)}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-4">
+            <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Projected QPI</p>
-              <p className="mt-2 text-2xl font-black text-foreground">{projectedMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{projectedMetrics.qpi.toFixed(2)}</p>
             </div>
-            <div className={`rounded-2xl border p-4 ${isTargetStillPossible ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-red-500/20 bg-red-500/5'}`}>
+            <div className={`col-span-3 rounded-2xl border p-2.5 sm:col-span-1 sm:p-4 ${isTargetStillPossible ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-red-500/20 bg-red-500/5'}`}>
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Target status</p>
-              <p className="mt-2 text-lg font-black text-foreground">{isTargetStillPossible ? 'Still possible' : 'No longer possible'}</p>
+              <p className="mt-2 text-sm font-black text-foreground sm:text-lg">{isTargetStillPossible ? 'Still possible' : 'No longer possible'}</p>
               {missingPredictions > 0 && (
                 <p className="mt-1 text-xs font-medium text-muted-foreground">{missingPredictions} subject{missingPredictions === 1 ? '' : 's'} left to predict</p>
               )}
@@ -143,7 +143,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
             </div>
           </div>
 
-          <div className="max-h-[68vh] overflow-y-auto px-5 py-5 sm:px-6">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
             {ungradedSubjects.length ? (
               <div className="space-y-3">
                 {ungradedSubjects.map((subject) => {
@@ -153,17 +153,17 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
                     <div key={subject.id} className="rounded-[1.4rem] border border-border bg-muted/15 p-4 sm:p-5">
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-foreground">{subject.code || subject.id} · {subject.name}</p>
-                          <p className="mt-1 text-xs font-medium text-muted-foreground">{subject.units.toFixed(2)} units</p>
+                          <p className="text-sm font-black text-foreground sm:text-[15px]">{subject.code || subject.id} · {subject.name}</p>
+                          <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">{subject.units.toFixed(2)} units</p>
                         </div>
 
-                        <label className="min-w-[12rem] flex-1 sm:max-w-xs">
+                        <label className="min-w-[10rem] flex-1 sm:min-w-[12rem] sm:max-w-xs">
                           <span className="sr-only">Predicted grade for {subject.name}</span>
                           <div className="relative">
                             <select
                               value={selectedGrade}
                               onChange={(event) => setPredictions((current) => ({ ...current, [subject.id]: event.target.value as Grade | '' }))}
-                              className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-3 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10"
+                              className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-2.5 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10 sm:py-3"
                             >
                               <option value="">Predict grade</option>
                               {predictionGradeOptions.map((grade) => (
