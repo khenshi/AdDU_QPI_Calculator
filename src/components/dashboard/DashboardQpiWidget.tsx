@@ -132,12 +132,8 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-8 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] backdrop-blur-md">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-black uppercase tracking-[0.24em] text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            QPI Simulator
-          </div>
           <div>
-            <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-5xl">Simulate your next QPI move.</h2>
+            <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-5xl">Calculate your next QPI move.</h2>
             <p className="mt-2 text-sm font-medium text-muted-foreground">
               {source === 'cloud' ? 'Cloud progress' : source === 'local' ? 'Local browser data' : 'No saved progress yet'}
               {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleDateString()}` : ''}
@@ -145,38 +141,39 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:min-w-[34rem]">
-          <div className="rounded-[1.5rem] border border-border bg-muted/20 p-4">
-            <div className="flex items-center justify-between gap-3 text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[34rem]">
+          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
+            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
               <span>Selected term</span>
-              <Activity className="h-4 w-4 text-primary" />
+              <Activity className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
             </div>
-            <p className="mt-2 text-2xl font-black text-foreground">{targetMetrics.qpi.toFixed(2)}</p>
+            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{targetMetrics.qpi.toFixed(2)}</p>
           </div>
-          <div className="rounded-[1.5rem] border border-border bg-muted/20 p-4">
-            <div className="flex items-center justify-between gap-3 text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
+            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
               <span>Yearly</span>
-              <Layers3 className="h-4 w-4 text-primary" />
+              <Layers3 className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
             </div>
-            <p className="mt-2 text-2xl font-black text-foreground">{yearMetrics.qpi.toFixed(2)}</p>
+            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{yearMetrics.qpi.toFixed(2)}</p>
           </div>
-          <div className="rounded-[1.5rem] border border-border bg-muted/20 p-4">
-            <div className="flex items-center justify-between gap-3 text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">
+          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
+            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
               <span>Cumulative</span>
-              <GraduationCap className="h-4 w-4 text-primary" />
+              <GraduationCap className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
             </div>
-            <p className="mt-2 text-2xl font-black text-foreground">{cumulativeMetrics.qpi.toFixed(2)}</p>
+            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{cumulativeMetrics.qpi.toFixed(2)}</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-background px-3 py-3">
+      <div className="mt-6 flex flex-nowrap items-center gap-2 overflow-x-auto rounded-2xl border border-border bg-background px-3 py-3 sm:flex-wrap sm:overflow-visible">
         <div className="relative">
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-bold text-foreground"
+            className="flex shrink-0 items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-bold text-foreground"
           >
-            <span>{availableYearLabel}</span>
+            <span className="sm:hidden">Y{resolvedActiveYear}</span>
+            <span className="hidden sm:inline">{availableYearLabel}</span>
             <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
           </button>
           <select
@@ -192,27 +189,30 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
             ))}
           </select>
         </div>
-        <div className="ml-0 flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2">
+        <div className="ml-0 flex min-w-0 flex-nowrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2 sm:flex-wrap">
           <button
             type="button"
             onClick={() => handleSemChange(1)}
-            className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 1 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 1 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
-            1st Sem
+            <span className="sm:hidden">1st</span>
+            <span className="hidden sm:inline">1st Sem</span>
           </button>
           <button
             type="button"
             onClick={() => handleSemChange(2)}
-            className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 2 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 2 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
-            2nd Sem
+            <span className="sm:hidden">2nd</span>
+            <span className="hidden sm:inline">2nd Sem</span>
           </button>
           <button
             type="button"
             onClick={() => handleSemChange(3)}
-            className={`rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 3 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 3 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
           >
-            Summer
+            <span className="sm:hidden">Sum</span>
+            <span className="hidden sm:inline">Summer</span>
           </button>
         </div>
       </div>

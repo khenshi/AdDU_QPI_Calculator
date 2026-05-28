@@ -8,10 +8,11 @@ import { useSimulatorState } from '../hooks/useSimulatorState'
 type Props = {
   initialBootstrap: SimulatorBootstrap
   sessionAuthenticated: boolean
+  initialScenarioId?: string | null
 }
 
-export function SimulatorClient({ initialBootstrap, sessionAuthenticated }: Props) {
-  const state = useSimulatorState(initialBootstrap, sessionAuthenticated)
+export function SimulatorClient({ initialBootstrap, sessionAuthenticated, initialScenarioId }: Props) {
+  const state = useSimulatorState(initialBootstrap, sessionAuthenticated, initialScenarioId)
 
   return <SimulatorSubjectsPage {...state} />
 }

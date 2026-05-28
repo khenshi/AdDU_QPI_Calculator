@@ -87,12 +87,22 @@ const createPlannedSemester = (record: AcademicRecord, semesterIndex: number): F
 
 // network/local persistence helpers moved to useSimulatorData
 
-export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean) {
+const resolveScenarioId = (scenarios: SimulatorScenarioDto[], preferredScenarioIds: Array<string | null | undefined>) => {
+  for (const preferredScenarioId of preferredScenarioIds) {
+    if (preferredScenarioId && scenarios.some((scenario) => scenario.id === preferredScenarioId)) {
+      return preferredScenarioId
+    }
+  }
+
+  return scenarios[0]?.id || ''
+}
+
+export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean, initialScenarioId?: string | null) {
   const { activeYear, activeSem, setActiveYear } = useSimulatorTermNavigation()
   const [baseRecord, setBaseRecord] = useState<AcademicRecord | null>(initialBootstrap.baseRecord)
   const [scenarios, setScenarios] = useState<SimulatorScenarioDto[]>(initialBootstrap.scenarios.map((scenario) => normalizeScenario(scenario, initialBootstrap.rules)))
   const [rules, setRules] = useState<SimulatorRules>(initialBootstrap.rules || DEFAULT_SIMULATOR_RULES)
-  const [activeScenarioId, setActiveScenarioId] = useState<string>(initialBootstrap.scenarios[0]?.id || '')
+  const [activeScenarioId, setActiveScenarioId] = useState<string>(resolveScenarioId(initialBootstrap.scenarios, [initialScenarioId]))
   const [hydratedLocal, setHydratedLocal] = useState(sessionAuthenticated)
   const [editRevision, setEditRevision] = useState(0)
   const lastAutosavedRevisionRef = useRef(0)

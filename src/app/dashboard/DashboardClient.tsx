@@ -22,10 +22,7 @@ type DashboardProgress = {
 type DashboardSimulation = {
   id: string
   name: string
-  status: SimulatorScenarioDto['status']
   updatedAt: string
-  projectedSubjects: number
-  plannedSemesters: number
   description: string | null
 }
 
@@ -109,10 +106,7 @@ const normalizeSimulations = (scenarios: SimulatorScenarioDto[] | undefined): Da
   (scenarios || []).map((scenario) => ({
     id: scenario.id,
     name: scenario.name,
-    status: scenario.status,
     updatedAt: scenario.updatedAt,
-    projectedSubjects: scenario.projectedGrades.length,
-    plannedSemesters: scenario.futurePlans.length,
     description: scenario.description,
   }))
 
@@ -263,14 +257,6 @@ export function DashboardClient() {
               : 'View the curriculum saved in your local browser storage'}
           </p>
         </div>
-
-        <Link
-          href="/"
-          className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
-        >
-          <Plus className="h-5 w-5" />
-          New Calculation
-        </Link>
       </div>
 
 
@@ -339,7 +325,7 @@ export function DashboardClient() {
           </div>
         )}
 
-        <DashboardSimulationsWidget simulations={simulations} source={simulationsSource} updatedAt={simulationsUpdatedAt} />
+        <DashboardSimulationsWidget simulations={simulations} source={simulationsSource} updatedAt={simulationsUpdatedAt} isLoading={isLoading} />
       </div>
 
       <div className="mt-10 ">

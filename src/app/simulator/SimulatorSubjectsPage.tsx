@@ -1,6 +1,6 @@
 'use client'
 
-import { Save, Loader2 } from 'lucide-react'
+import { Save, Loader2, Plus } from 'lucide-react'
 import { SimulatorScenarioSwitcher } from '@/components/simulator/SimulatorScenarioSwitcher'
 import { gradeLabel } from '@/lib/simulator/ui'
 import { getSemestralHonors, getGraduationHonors } from '@/lib/qpi'
@@ -8,6 +8,28 @@ import type { SimulatorState } from './hooks/useSimulatorState'
 import SubjectCard from '@/components/simulator/SubjectCard'
 
 export function SimulatorSubjectsPage(state: SimulatorState) {
+  if (!state.scenarios || state.scenarios.length === 0) {
+    return (
+      <main className="relative flex-1 bg-background pb-28">
+        <div className="container relative mx-auto max-w-7xl px-4 py-20 sm:py-32">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-background/90 p-8 text-center">
+            <h2 className="text-2xl font-black text-foreground">No simulations yet</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Create your first scenario to start projecting grades and QPI.</p>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => state.createScenario()}
+                className="inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 font-bold text-white hover:bg-primary/90"
+              >
+                <Plus className="h-4 w-4" />
+                Create first simulation
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    )
+  }
   const semHonors = getSemestralHonors(state.currentSemQpiData.qpi, state.currentSemQpiData.hasFailingGrade)
   const gradHonors = getGraduationHonors(state.cumulativeQpiData.qpi)
 

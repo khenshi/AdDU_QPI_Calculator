@@ -202,7 +202,17 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
 
       if (localStoreScenarios.length) {
         deps.setScenarios(localStoreScenarios.map((scenario) => normalizeScenario(scenario, localStoreRules || DEFAULT_SIMULATOR_RULES)))
-        deps.setActiveScenarioId(localStoreActiveScenarioId || localStoreScenarios[0].id)
+        deps.setActiveScenarioId((current) => {
+          const preferredScenarioIds = [current, localStoreActiveScenarioId]
+
+          for (const preferredScenarioId of preferredScenarioIds) {
+            if (preferredScenarioId && localStoreScenarios.some((scenario) => scenario.id === preferredScenarioId)) {
+              return preferredScenarioId
+            }
+          }
+
+          return localStoreScenarios[0]?.id || ''
+        })
       }
 
       deps.setRules(localStoreRules || DEFAULT_SIMULATOR_RULES)
@@ -231,7 +241,13 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       deps.setBaseRecord(baseQuery.data.baseRecord)
       deps.setScenarios(baseQuery.data.scenarios.map((scenario) => normalizeScenario(scenario, baseQuery.data.rules)))
       deps.setRules(baseQuery.data.rules)
-      deps.setActiveScenarioId((current) => current || baseQuery.data.scenarios[0]?.id || '')
+      deps.setActiveScenarioId((current) => {
+        if (current && baseQuery.data.scenarios.some((scenario) => scenario.id === current)) {
+          return current
+        }
+
+        return baseQuery.data.scenarios[0]?.id || ''
+      })
       deps.setHydratedLocal(true)
     }
   }, [baseQuery.data, sessionAuthenticated])
