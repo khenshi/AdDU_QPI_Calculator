@@ -123,8 +123,8 @@ const readLocalSimulations = (): DashboardSimulation[] => {
     const raw = localStorage.getItem('qpi-simulator-local-scenarios')
     if (!raw) return []
 
-    const parsed = JSON.parse(raw) as { scenarios?: SimulatorScenarioDto[] }
-    return normalizeSimulations(parsed.scenarios)
+    const parsed = JSON.parse(raw) as { scenarios?: SimulatorScenarioDto[]; state?: { scenarios?: SimulatorScenarioDto[] } }
+    return normalizeSimulations(parsed.state?.scenarios || parsed.scenarios)
   } catch {
     return []
   }

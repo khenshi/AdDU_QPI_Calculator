@@ -1,14 +1,13 @@
 "use client"
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import type { AcademicRecord, SimulatorBootstrap, SimulatorRules, SimulatorScenarioDto } from '@/lib/simulator/types'
 import { calculateMetrics } from '@/lib/simulator/engine'
-
-const LOCAL_SCENARIOS_KEY = 'qpi-simulator-local-scenarios'
+import { useSimulatorLocalStore } from '@/store/useSimulatorLocalStore'
 
 const normalizeScenario = (scenario: SimulatorScenarioDto, rules: SimulatorRules = DEFAULT_SIMULATOR_RULES): SimulatorScenarioDto => ({
   ...scenario,
@@ -81,11 +80,37 @@ type UseSimulatorDataDeps = {
   setActiveScenarioId: Dispatch<SetStateAction<string>>
   hydratedLocal: boolean
   setHydratedLocal: Dispatch<SetStateAction<boolean>>
+  setIsLocalAutosaving: Dispatch<SetStateAction<boolean>>
 }
 
 export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean, deps: UseSimulatorDataDeps) {
   const { status: sessionStatus } = useSession()
   const queryClient = useQueryClient()
+  const localAutosaveTimeoutRef = useRef<number | null>(null)
+  const lastLocalSavedSnapshotRef = useRef('')
+  const localStoreHasHydrated = useSimulatorLocalStore((state) => state.hasHydrated)
+  const localStoreScenarios = useSimulatorLocalStore((state) => state.scenarios)
+  const localStoreActiveScenarioId = useSimulatorLocalStore((state) => state.activeScenarioId)
+  const localStoreRules = useSimulatorLocalStore((state) => state.rules)
+  const setLocalStoreSnapshot = useSimulatorLocalStore((state) => state.setSnapshot)
+
+  const buildLocalSnapshot = () =>
+    JSON.stringify({
+      scenarios: deps.scenarios,
+      activeScenarioId: deps.activeScenarioId,
+      rules: deps.rules,
+    })
+
+  const syncBootstrapScenarios = (updater: (current: SimulatorScenarioDto[]) => SimulatorScenarioDto[]) => {
+    queryClient.setQueryData<{ baseRecord: AcademicRecord | null; scenarios: SimulatorScenarioDto[]; rules: SimulatorRules }>(['qpi-simulator-bootstrap'], (current) =>
+      current
+        ? {
+            ...current,
+            scenarios: updater(current.scenarios),
+          }
+        : current
+    )
+  }
 
   const baseQuery = useQuery({
     queryKey: ['qpi-simulator-bootstrap'],
@@ -115,15 +140,9 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       return (await response.json()).scenario as SimulatorScenarioDto
     },
     onSuccess: (savedScenario) => {
-      deps.setScenarios((current) => current.map((scenario) => (scenario.id === savedScenario.id ? normalizeScenario(savedScenario, deps.rules) : scenario)))
-      queryClient.setQueryData<{ baseRecord: AcademicRecord | null; scenarios: SimulatorScenarioDto[]; rules: SimulatorRules }>(['qpi-simulator-bootstrap'], (current) =>
-        current
-          ? {
-              ...current,
-              scenarios: current.scenarios.map((scenario) => (scenario.id === savedScenario.id ? normalizeScenario(savedScenario, deps.rules) : scenario)),
-            }
-          : current
-      )
+      const normalized = normalizeScenario(savedScenario, deps.rules)
+      deps.setScenarios((current) => current.map((scenario) => (scenario.id === normalized.id ? normalized : scenario)))
+      syncBootstrapScenarios((current) => current.map((scenario) => (scenario.id === normalized.id ? normalized : scenario)))
     },
   })
 
@@ -145,6 +164,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       const normalized = normalizeScenario(createdScenario, deps.rules)
       deps.setScenarios((current) => [normalized, ...current])
       deps.setActiveScenarioId(normalized.id)
+      syncBootstrapScenarios((current) => [normalized, ...current.filter((scenario) => scenario.id !== normalized.id)])
     },
   })
 
@@ -163,6 +183,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
           if (currentId !== scenarioId) return currentId
           return nextScenarios[0]?.id || ''
         })
+        syncBootstrapScenarios((bootstrapScenarios) => bootstrapScenarios.filter((scenario) => scenario.id !== scenarioId))
         return nextScenarios
       })
     },
@@ -175,23 +196,35 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
         deps.setBaseRecord(localBase)
       }
 
-      try {
-        const stored = localStorage.getItem(LOCAL_SCENARIOS_KEY)
-        if (stored) {
-          const parsed = JSON.parse(stored) as { scenarios?: SimulatorScenarioDto[]; activeScenarioId?: string; rules?: SimulatorRules }
-          if (parsed.scenarios?.length) {
-            deps.setScenarios(parsed.scenarios.map((scenario) => normalizeScenario(scenario, parsed.rules || DEFAULT_SIMULATOR_RULES)))
-            deps.setActiveScenarioId(parsed.activeScenarioId || parsed.scenarios[0].id)
-          }
-          if (parsed.rules) deps.setRules(parsed.rules)
-        }
-      } catch {
-        // Keep default local state if persistence parsing fails.
+      if (!localStoreHasHydrated) {
+        return
       }
 
+      if (localStoreScenarios.length) {
+        deps.setScenarios(localStoreScenarios.map((scenario) => normalizeScenario(scenario, localStoreRules || DEFAULT_SIMULATOR_RULES)))
+        deps.setActiveScenarioId(localStoreActiveScenarioId || localStoreScenarios[0].id)
+      }
+
+      deps.setRules(localStoreRules || DEFAULT_SIMULATOR_RULES)
+      lastLocalSavedSnapshotRef.current = JSON.stringify({
+        scenarios: localStoreScenarios,
+        activeScenarioId: localStoreActiveScenarioId,
+        rules: localStoreRules || DEFAULT_SIMULATOR_RULES,
+      })
       deps.setHydratedLocal(true)
     }
-  }, [sessionAuthenticated])
+  }, [
+    deps.setActiveScenarioId,
+    deps.setBaseRecord,
+    deps.setHydratedLocal,
+    deps.setRules,
+    deps.setScenarios,
+    localStoreActiveScenarioId,
+    localStoreHasHydrated,
+    localStoreRules,
+    localStoreScenarios,
+    sessionAuthenticated,
+  ])
 
   useEffect(() => {
     if (sessionAuthenticated && baseQuery.data) {
@@ -204,17 +237,50 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
   }, [baseQuery.data, sessionAuthenticated])
 
   useEffect(() => {
-    if (sessionAuthenticated || !deps.hydratedLocal) return
+    if (sessionAuthenticated || !deps.hydratedLocal) {
+      deps.setIsLocalAutosaving(false)
+      if (localAutosaveTimeoutRef.current) {
+        window.clearTimeout(localAutosaveTimeoutRef.current)
+        localAutosaveTimeoutRef.current = null
+      }
+      return
+    }
 
-    localStorage.setItem(
-      LOCAL_SCENARIOS_KEY,
-      JSON.stringify({
+    const currentSnapshot = buildLocalSnapshot()
+
+    if (currentSnapshot === lastLocalSavedSnapshotRef.current) {
+      deps.setIsLocalAutosaving(false)
+      if (localAutosaveTimeoutRef.current) {
+        window.clearTimeout(localAutosaveTimeoutRef.current)
+        localAutosaveTimeoutRef.current = null
+      }
+      return
+    }
+
+    deps.setIsLocalAutosaving(true)
+
+    if (localAutosaveTimeoutRef.current) {
+      window.clearTimeout(localAutosaveTimeoutRef.current)
+    }
+
+    localAutosaveTimeoutRef.current = window.setTimeout(() => {
+      localAutosaveTimeoutRef.current = null
+      const snapshotToSave = buildLocalSnapshot()
+      setLocalStoreSnapshot({
         scenarios: deps.scenarios,
         activeScenarioId: deps.activeScenarioId,
         rules: deps.rules,
       })
-    )
-  }, [deps.scenarios, deps.activeScenarioId, deps.rules, deps.hydratedLocal, sessionAuthenticated])
+      lastLocalSavedSnapshotRef.current = snapshotToSave
+      deps.setIsLocalAutosaving(false)
+    }, 2000)
+
+    return () => {
+      if (localAutosaveTimeoutRef.current) {
+        window.clearTimeout(localAutosaveTimeoutRef.current)
+      }
+    }
+  }, [deps.scenarios, deps.activeScenarioId, deps.rules, deps.hydratedLocal, sessionAuthenticated, setLocalStoreSnapshot])
 
   return { saveMutation, createMutation, deleteMutation }
 }

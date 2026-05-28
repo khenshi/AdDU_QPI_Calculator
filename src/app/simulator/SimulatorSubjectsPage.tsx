@@ -1,12 +1,16 @@
 'use client'
 
-import { Sparkles } from 'lucide-react'
+import { Save, Loader2 } from 'lucide-react'
 import { SimulatorScenarioSwitcher } from '@/components/simulator/SimulatorScenarioSwitcher'
 import { gradeLabel } from '@/lib/simulator/ui'
+import { getSemestralHonors, getGraduationHonors } from '@/lib/qpi'
 import type { SimulatorState } from './hooks/useSimulatorState'
 import SubjectCard from '@/components/simulator/SubjectCard'
 
 export function SimulatorSubjectsPage(state: SimulatorState) {
+  const semHonors = getSemestralHonors(state.currentSemQpiData.qpi, state.currentSemQpiData.hasFailingGrade)
+  const gradHonors = getGraduationHonors(state.cumulativeQpiData.qpi)
+
   return (
     <main className="relative flex-1 bg-background pb-28">
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
@@ -18,6 +22,7 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
         onSelectScenario={state.setActiveScenarioId}
         onCreateScenario={state.createScenario}
         onRenameScenario={(scenarioId, name) => state.updateScenarioById(scenarioId, (current) => ({ ...current, name }))}
+        onDeleteScenario={state.deleteScenario}
         scenarioSummaries={state.scenarioSummaries}
         />
 
@@ -65,13 +70,14 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur-md">
-        <div className="container mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
+        <div className="container mx-auto px-4 py-2 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
           <div className="grid grid-cols-3 w-full sm:flex sm:w-auto gap-2 sm:gap-8 items-center pb-1 sm:pb-0">
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{state.currentSemQpiData.qpi.toFixed(2)}</p>
+                {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full ml-2">{semHonors}</span>}
               </div>
             </div>
 
@@ -84,6 +90,7 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
                 <p className="text-lg sm:text-3xl font-black text-foreground">{state.cumulativeQpiData.qpi.toFixed(2)}</p>
+                {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full ml-2">{gradHonors}</span>}
               </div>
             </div>
           </div>
@@ -92,10 +99,15 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
             type="button"
             onClick={() => (state.activeScenario ? state.saveCurrentScenario() : state.createScenario())}
             className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-10 sm:h-14 rounded-xl sm:rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
+            disabled={state.isAutosaving}
           >
             <div className="flex items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">
-              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
-              <span className="tracking-wide">{state.activeScenario ? 'Save simulation' : 'Create simulation'}</span>
+              {state.isAutosaving ? (
+                <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
+              )}
+              <span className="tracking-wide">{state.isAutosaving ? 'Auto saving...' : state.activeScenario ? 'Save simulation' : 'Create simulation'}</span>
             </div>
           </button>
         </div>

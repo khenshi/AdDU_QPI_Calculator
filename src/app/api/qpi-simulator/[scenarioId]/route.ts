@@ -5,10 +5,26 @@ import { prisma } from '@/lib/prisma'
 import { Prisma } from '@prisma/client'
 import { handleApiError } from '@/lib/errors'
 import { simulatorScenarioUpdateSchema } from '@/lib/simulator/schemas'
-import { serializeScenario } from '@/lib/simulator/server'
 import type { FutureSemesterPlan, SimulationSubjectOverride } from '@/lib/simulator/types'
 
 const toJsonInput = (value: unknown) => value as Prisma.InputJsonValue
+
+const isSameProjection = (existing: Prisma.SimulationProjectionGetPayload<{}>, next: SimulationSubjectOverride) =>
+  existing.subjectCode === (next.code ?? null) &&
+  existing.subjectName === (next.name ?? null) &&
+  existing.grade === (next.grade ?? null) &&
+  existing.units === (next.units ?? null) &&
+  existing.yearLevel === (next.yearLevel ?? null) &&
+  existing.semester === (next.semester ?? null) &&
+  existing.attemptGroup === (next.attemptGroup ?? null) &&
+  JSON.stringify(existing.payload) === JSON.stringify(next)
+
+const isSamePlan = (existing: Prisma.SimulationPlanGetPayload<{}>, next: FutureSemesterPlan) =>
+  existing.label === next.label &&
+  existing.yearLevel === next.yearLevel &&
+  existing.semester === next.semester &&
+  existing.status === next.status &&
+  JSON.stringify(existing.payload) === JSON.stringify(next)
 
 export async function PATCH(req: Request, context: { params: Promise<{ scenarioId: string }> }) {
   try {
@@ -40,6 +56,23 @@ export async function PATCH(req: Request, context: { params: Promise<{ scenarioI
     const nextProjectedGrades = (payload.projectedGrades ?? existing.projections.map((projection) => projection.payload)) as unknown as SimulationSubjectOverride[]
     const nextFuturePlans = (payload.futurePlans ?? existing.plans.map((plan) => plan.payload)) as unknown as FutureSemesterPlan[]
 
+    const nextProjectionIds = new Set(nextProjectedGrades.map((projection) => projection.subjectId))
+    const nextPlanIds = new Set(nextFuturePlans.map((plan) => plan.id))
+
+    const projectionCreates = nextProjectedGrades.filter((projection) => !existing.projections.some((current) => current.subjectId === projection.subjectId))
+    const projectionUpdates = nextProjectedGrades.filter((projection) => {
+      const current = existing.projections.find((item) => item.subjectId === projection.subjectId)
+      return current ? !isSameProjection(current, projection) : false
+    })
+    const projectionDeletes = existing.projections.filter((projection) => !nextProjectionIds.has(projection.subjectId))
+
+    const planCreates = nextFuturePlans.filter((plan) => !existing.plans.some((current) => current.id === plan.id))
+    const planUpdates = nextFuturePlans.filter((plan) => {
+      const current = existing.plans.find((item) => item.id === plan.id)
+      return current ? !isSamePlan(current, plan) : false
+    })
+    const planDeletes = existing.plans.filter((plan) => !nextPlanIds.has(plan.id))
+
     const updated = await prisma.simulationScenario.update({
       where: { id: scenarioId },
       data: {
@@ -55,38 +88,113 @@ export async function PATCH(req: Request, context: { params: Promise<{ scenarioI
               ? toJsonInput(payload.targetPlan)
               : Prisma.JsonNull,
         baseProgressId: payload.baseProgressId ?? existing.baseProgressId,
-        projections: {
-          deleteMany: {},
-          create: nextProjectedGrades.map((projection) => ({
-            subjectId: projection.subjectId,
-            subjectCode: projection.code ?? null,
-            subjectName: projection.name ?? null,
-            grade: projection.grade ?? null,
-            units: projection.units ?? null,
-            yearLevel: projection.yearLevel ?? null,
-            semester: projection.semester ?? null,
-            attemptGroup: projection.attemptGroup ?? null,
-            payload: toJsonInput(projection),
-          })),
-        },
-        plans: {
-          deleteMany: {},
-          create: nextFuturePlans.map((plan) => ({
-            label: plan.label,
-            yearLevel: plan.yearLevel,
-            semester: plan.semester,
-            status: plan.status,
-            payload: toJsonInput(plan),
-          })),
-        },
-      },
-      include: {
-        projections: true,
-        plans: true,
       },
     })
 
-    return NextResponse.json({ scenario: serializeScenario(updated) })
+    await prisma.$transaction([
+      ...(projectionCreates.length
+        ? [
+            prisma.simulationProjection.createMany({
+              data: projectionCreates.map((projection) => ({
+                scenarioId,
+                subjectId: projection.subjectId,
+                subjectCode: projection.code ?? null,
+                subjectName: projection.name ?? null,
+                grade: projection.grade ?? null,
+                units: projection.units ?? null,
+                yearLevel: projection.yearLevel ?? null,
+                semester: projection.semester ?? null,
+                attemptGroup: projection.attemptGroup ?? null,
+                payload: toJsonInput(projection),
+              })),
+            }),
+          ]
+        : []),
+      ...(projectionUpdates.length
+        ? projectionUpdates.map((projection) =>
+            prisma.simulationProjection.updateMany({
+              where: { scenarioId, subjectId: projection.subjectId },
+              data: {
+                subjectCode: projection.code ?? null,
+                subjectName: projection.name ?? null,
+                grade: projection.grade ?? null,
+                units: projection.units ?? null,
+                yearLevel: projection.yearLevel ?? null,
+                semester: projection.semester ?? null,
+                attemptGroup: projection.attemptGroup ?? null,
+                payload: toJsonInput(projection),
+              },
+            })
+          )
+        : []),
+      ...(projectionDeletes.length
+        ? [
+            prisma.simulationProjection.deleteMany({
+              where: {
+                scenarioId,
+                subjectId: { in: projectionDeletes.map((projection) => projection.subjectId) },
+              },
+            }),
+          ]
+        : []),
+      ...(planCreates.length
+        ? [
+            prisma.simulationPlan.createMany({
+              data: planCreates.map((plan) => ({
+                id: plan.id,
+                scenarioId,
+                label: plan.label,
+                yearLevel: plan.yearLevel,
+                semester: plan.semester,
+                status: plan.status,
+                payload: toJsonInput(plan),
+              })),
+            }),
+          ]
+        : []),
+      ...(planUpdates.length
+        ? planUpdates.map((plan) =>
+            prisma.simulationPlan.updateMany({
+              where: { id: plan.id, scenarioId },
+              data: {
+                label: plan.label,
+                yearLevel: plan.yearLevel,
+                semester: plan.semester,
+                status: plan.status,
+                payload: toJsonInput(plan),
+              },
+            })
+          )
+        : []),
+      ...(planDeletes.length
+        ? [
+            prisma.simulationPlan.deleteMany({
+              where: {
+                scenarioId,
+                id: { in: planDeletes.map((plan) => plan.id) },
+              },
+            }),
+          ]
+        : []),
+    ])
+
+    return NextResponse.json({
+      scenario: {
+        id: updated.id,
+        userId: updated.userId,
+        baseProgressId: updated.baseProgressId,
+        name: updated.name,
+        description: updated.description,
+        status: updated.status as 'draft' | 'saved' | 'archived',
+        settings: updated.settings,
+        metadata: updated.metadata,
+        projectedGrades: nextProjectedGrades,
+        futurePlans: nextFuturePlans,
+        targetPlan: updated.targetPlan,
+        createdAt: updated.createdAt.toISOString(),
+        updatedAt: updated.updatedAt.toISOString(),
+      },
+    })
   } catch (error) {
     return handleApiError(error, 'PATCH /api/qpi-simulator/[scenarioId]')
   }

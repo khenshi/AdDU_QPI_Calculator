@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, PencilLine, Plus } from 'lucide-react'
+import { Check, ChevronDown, PencilLine, Plus, Trash2 } from 'lucide-react'
 import type { SimulatorScenarioDto } from '@/lib/simulator/types'
+import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
 
 type ScenarioSummary = {
   projectedQpi: number
@@ -14,14 +15,17 @@ type Props = {
   scenarios: SimulatorScenarioDto[]
   activeScenarioId: string
   onSelectScenario: (scenarioId: string) => void
-  onCreateScenario: () => void
+  onCreateScenario: (name: string) => void
   onRenameScenario: (scenarioId: string, name: string) => void
+  onDeleteScenario: (scenarioId: string) => void
   scenarioSummaries: Record<string, ScenarioSummary>
 }
 
-export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelectScenario, onCreateScenario, onRenameScenario, scenarioSummaries }: Props) {
+export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelectScenario, onCreateScenario, onRenameScenario, onDeleteScenario, scenarioSummaries }: Props) {
   const [isOpen, setIsOpen] = useState(false)
-  const [editingScenario, setEditingScenario] = useState<SimulatorScenarioDto | null>(null)
+  const [dialogMode, setDialogMode] = useState<'create' | 'edit' | null>(null)
+  const [dialogScenario, setDialogScenario] = useState<SimulatorScenarioDto | null>(null)
+  const [deletingScenario, setDeletingScenario] = useState<SimulatorScenarioDto | null>(null)
   const [draftName, setDraftName] = useState('')
   const dropdownRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -40,21 +44,38 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
   }, [])
 
   useEffect(() => {
-    if (!editingScenario) return
-    setDraftName(editingScenario.name)
+    if (dialogMode === null) return
+    setDraftName(dialogMode === 'edit' && dialogScenario ? dialogScenario.name : '')
     window.setTimeout(() => inputRef.current?.focus(), 0)
-  }, [editingScenario])
+  }, [dialogMode, dialogScenario])
 
   const closeEditor = () => {
-    setEditingScenario(null)
+    setDialogMode(null)
+    setDialogScenario(null)
     setDraftName('')
+  }
+
+  const closeDeleteDialog = () => {
+    setDeletingScenario(null)
   }
 
   const saveScenarioName = () => {
     const nextName = draftName.trim()
-    if (!editingScenario || !nextName) return
-    onRenameScenario(editingScenario.id, nextName)
+    if (!dialogMode || !nextName) return
+
+    if (dialogMode === 'create') {
+      onCreateScenario(nextName)
+    } else if (dialogScenario) {
+      onRenameScenario(dialogScenario.id, nextName)
+    }
+
     closeEditor()
+  }
+
+  const confirmDeleteScenario = () => {
+    if (!deletingScenario) return
+    onDeleteScenario(deletingScenario.id)
+    closeDeleteDialog()
   }
 
   return (
@@ -72,7 +93,9 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
               <p className="text-[9px] font-black uppercase tracking-[0.22em] text-muted-foreground">Simulation</p>
               <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
                 <span className="truncate text-sm font-black text-foreground sm:text-base">{activeScenario?.name || 'No simulation'}</span>
-                {activeScenario && <span className="rounded-full bg-muted/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-muted-foreground">{activeScenario.status}</span>}
+                {activeScenario && activeScenario.status !== 'draft' && (
+                  <span className="rounded-full bg-muted/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.16em] text-muted-foreground">{activeScenario.status}</span>
+                )}
               </div>
             </div>
             <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -103,18 +126,14 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                           <span className="truncate text-sm font-black text-foreground">{scenario.name}</span>
                           {isActive && <Check className="h-3.5 w-3.5 shrink-0 text-primary" />}
                         </div>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                          <span>{scenario.status}</span>
-                          <span>QPI {summary.projectedQpi.toFixed(2)}</span>
-                          <span>{summary.projectedUnits.toFixed(1)} units</span>
-                          {summary.honors.length > 0 && <span className="truncate">{summary.honors[0]}</span>}
-                        </div>
+                        {/* Only show scenario name in the dropdown — remove QPI/units/honors */}
                       </button>
 
                       <button
                         type="button"
                         onClick={() => {
-                          setEditingScenario(scenario)
+                          setDialogMode('edit')
+                          setDialogScenario(scenario)
                           setIsOpen(false)
                         }}
                         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
@@ -122,6 +141,19 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                         title={`Edit ${scenario.name}`}
                       >
                         <PencilLine className="h-3.5 w-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeletingScenario(scenario)
+                          setIsOpen(false)
+                        }}
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-red-300 hover:bg-red-500/5 hover:text-red-600"
+                        aria-label={`Delete ${scenario.name}`}
+                        title={`Delete ${scenario.name}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   )
@@ -133,7 +165,11 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
 
         <button
           type="button"
-          onClick={onCreateScenario}
+          onClick={() => {
+            setDialogMode('create')
+            setDialogScenario(null)
+            setIsOpen(false)
+          }}
           className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-background px-3 py-2.5 text-sm font-bold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary sm:min-w-32"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -141,12 +177,12 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
         </button>
       </div>
 
-      {editingScenario && (
+      {dialogMode !== null && (
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
           <button type="button" className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={closeEditor} aria-label="Close edit scenario dialog" />
           <div className="relative z-101 w-full max-w-md rounded-4xl border border-border bg-background p-6 shadow-[0_36px_120px_-48px_rgba(0,0,0,0.55)]">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-muted-foreground">Edit Scenario</p>
-            <h3 className="mt-2 text-xl font-black tracking-tight text-foreground">Rename scenario</h3>
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-muted-foreground">{dialogMode === 'create' ? 'New Scenario' : 'Edit Scenario'}</p>
+            <h3 className="mt-2 text-xl font-black tracking-tight text-foreground">{dialogMode === 'create' ? 'Name your scenario' : 'Rename scenario'}</h3>
             <label className="mt-5 block">
               <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Scenario name</span>
               <input
@@ -176,12 +212,23 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                 disabled={!draftName.trim()}
                 className="rounded-2xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Save
+                {dialogMode === 'create' ? 'Create' : 'Save'}
               </button>
             </div>
           </div>
         </div>
       )}
+
+      <ConfirmationModal
+        isOpen={deletingScenario !== null}
+        title="Delete scenario?"
+        message={deletingScenario ? `This will permanently delete "${deletingScenario.name}".` : 'This will permanently delete this scenario.'}
+        confirmText="Delete"
+        cancelText="Cancel"
+        isDangerous={true}
+        onConfirm={confirmDeleteScenario}
+        onCancel={closeDeleteDialog}
+      />
     </section>
   )
 }

@@ -48,7 +48,7 @@ export function SimulatorSharedHeader({ children }: { children: React.ReactNode 
     <SimulatorTermNavigationContext.Provider value={contextValue}>
       <div className="sticky top-16 z-40 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="container mx-auto max-w-7xl px-4 py-4 sm:py-5 space-y-3">
-          <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
             <div className="relative shrink-0">
               <button
                 type="button"
@@ -84,7 +84,7 @@ export function SimulatorSharedHeader({ children }: { children: React.ReactNode 
               )}
             </div>
 
-            <div className="flex min-w-0 flex-1 rounded-xl bg-muted p-0.5 sm:flex-none sm:p-1">
+            <div className="flex min-w-0 flex-1 rounded-xl bg-muted p-0.5 sm:flex-none sm:p-1 justify-center">
               <button
                 type="button"
                 onClick={() => setActiveSem(1)}

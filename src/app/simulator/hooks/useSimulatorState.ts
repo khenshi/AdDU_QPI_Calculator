@@ -97,6 +97,9 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const [editRevision, setEditRevision] = useState(0)
   const lastAutosavedRevisionRef = useRef(0)
   const pendingAutosaveRevisionRef = useRef(0)
+  const autosaveTimeoutRef = useRef<number | null>(null)
+  const autosaveQueuedAfterPendingRef = useRef(false)
+  const [isLocalAutosaving, setIsLocalAutosaving] = useState(false)
 
   const { saveMutation, createMutation, deleteMutation } = useSimulatorData(initialBootstrap, sessionAuthenticated, {
     baseRecord,
@@ -109,32 +112,61 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     setActiveScenarioId,
     hydratedLocal,
     setHydratedLocal,
+    setIsLocalAutosaving,
   })
+
+  const flushAutosave = () => {
+    if (!sessionAuthenticated || saveMutation.isPending) {
+      autosaveQueuedAfterPendingRef.current = true
+      return
+    }
+
+    const scenarioToSave = scenarios.find((scenario) => scenario.id === activeScenarioId) || scenarios[0] || null
+    const revisionToSave = pendingAutosaveRevisionRef.current
+
+    if (!scenarioToSave || revisionToSave <= lastAutosavedRevisionRef.current) return
+
+    saveMutation.mutate(scenarioToSave, {
+      onSuccess: () => {
+        lastAutosavedRevisionRef.current = Math.max(lastAutosavedRevisionRef.current, revisionToSave)
+      },
+      onSettled: () => {
+        if (autosaveQueuedAfterPendingRef.current) {
+          autosaveQueuedAfterPendingRef.current = false
+          if (pendingAutosaveRevisionRef.current > lastAutosavedRevisionRef.current) {
+            autosaveTimeoutRef.current = window.setTimeout(() => {
+              autosaveTimeoutRef.current = null
+              flushAutosave()
+            }, 150)
+          }
+        }
+      },
+    })
+  }
 
   const activeScenario = scenarios.find((scenario) => scenario.id === activeScenarioId) || scenarios[0] || null
 
   useEffect(() => {
     if (!sessionAuthenticated || !activeScenario || editRevision === 0) return
     if (editRevision <= lastAutosavedRevisionRef.current) return
-    if (editRevision === pendingAutosaveRevisionRef.current) return
 
     pendingAutosaveRevisionRef.current = editRevision
-    const revisionToSave = editRevision
 
-    const timeout = window.setTimeout(() => {
-      saveMutation.mutate(activeScenario, {
-        onSuccess: () => {
-          lastAutosavedRevisionRef.current = Math.max(lastAutosavedRevisionRef.current, revisionToSave)
-          pendingAutosaveRevisionRef.current = 0
-        },
-        onError: () => {
-          pendingAutosaveRevisionRef.current = 0
-        },
-      })
-    }, 700)
+    if (autosaveTimeoutRef.current) {
+      window.clearTimeout(autosaveTimeoutRef.current)
+    }
 
-    return () => window.clearTimeout(timeout)
-  }, [activeScenario, editRevision, saveMutation, sessionAuthenticated])
+    autosaveTimeoutRef.current = window.setTimeout(() => {
+      autosaveTimeoutRef.current = null
+      flushAutosave()
+    }, 2000)
+
+    return () => {
+      if (autosaveTimeoutRef.current) {
+        window.clearTimeout(autosaveTimeoutRef.current)
+      }
+    }
+  }, [activeScenario, editRevision, saveMutation, scenarios, activeScenarioId, sessionAuthenticated])
 
   const base = baseRecord || EMPTY_RECORD
   const projectedRecord = activeScenario
@@ -162,7 +194,7 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     }
   }, [activeYear, availableYears, setActiveYear])
 
-  const { updateScenarioById, updateSubjectProjection, createScenario, saveCurrentScenario } = useScenarioActions({
+  const { updateScenarioById, updateSubjectProjection, createScenario, deleteScenario, saveCurrentScenario } = useScenarioActions({
     baseRecord,
     rules,
     scenarios,
@@ -194,8 +226,10 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     cumulativeQpiData,
     scenarioSummaries,
     createScenario,
+    deleteScenario,
     updateScenarioById,
     updateSubjectProjection,
+    isAutosaving: sessionAuthenticated ? saveMutation.isPending : isLocalAutosaving,
     saveCurrentScenario: () => {
       if (sessionAuthenticated) {
         if (activeScenario) saveMutation.mutate(activeScenario)

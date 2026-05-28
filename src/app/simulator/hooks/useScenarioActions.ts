@@ -141,8 +141,8 @@ export function useScenarioActions(deps: UseScenarioActionsDeps) {
     updateScenarioById(scenario.id, (current) => ({ ...current, settings: nextRules }))
   }
 
-  const createScenario = () => {
-    const draft = deps.createDraftScenario(deps.baseRecord, deps.rules, `Scenario ${deps.scenarios.length + 1}`)
+  const createScenario = (name?: string) => {
+    const draft = deps.createDraftScenario(deps.baseRecord, deps.rules, name || `Scenario ${deps.scenarios.length + 1}`)
     if (deps.sessionAuthenticated) {
       deps.createMutation.mutate(draft)
     } else {
@@ -176,10 +176,13 @@ export function useScenarioActions(deps: UseScenarioActionsDeps) {
       return
     }
 
-    deps.setScenarios((current) => current.filter((scenario) => scenario.id !== scenarioId))
-    deps.setActiveScenarioId((current) => {
-      if (current !== scenarioId) return current
-      return deps.scenarios.find((scenario) => scenario.id !== scenarioId)?.id || ''
+    deps.setScenarios((current) => {
+      const nextScenarios = current.filter((scenario) => scenario.id !== scenarioId)
+      deps.setActiveScenarioId((currentId) => {
+        if (currentId !== scenarioId) return currentId
+        return nextScenarios[0]?.id || ''
+      })
+      return nextScenarios
     })
   }
 
