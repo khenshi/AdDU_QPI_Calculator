@@ -5,6 +5,7 @@ export type Grade = 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F' | 'FD' | 'WP' | 'N
 
 export interface CurriculumSubject {
   id: string
+  subjectPresetId?: string | null
   yearLevel: number
   semester: number
   code?: string

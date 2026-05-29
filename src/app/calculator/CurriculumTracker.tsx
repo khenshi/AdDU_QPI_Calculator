@@ -1,14 +1,31 @@
 'use client'
 
-import { useEffect, useState, useMemo, useRef } from 'react'
-import { useCurriculumStore, CurriculumSubject, Grade } from '@/store/useCurriculumStore'
+import { useEffect, useState, useMemo, useRef, useCallback } from 'react'
+import { useCurriculumStore, Grade } from '@/store/useCurriculumStore'
 import { calculateQPI, getSemestralHonors, getGraduationHonors, calculateAnnualQPI } from '@/lib/qpi'
 import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown, Loader2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession, signIn } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
 
-export function CurriculumTracker({ initialData }: { initialData: any }) {
+export type CurriculumTrackerSubject = {
+  id: string
+  subjectPresetId?: string | null
+  yearLevel: number
+  semester: number
+  code?: string
+  name: string
+  units: number
+  grade: Grade | ''
+}
+
+export type CurriculumTrackerInitialData = {
+  presetId: string | null
+  programName: string
+  subjects: CurriculumTrackerSubject[]
+}
+
+export function CurriculumTracker({ initialData }: { initialData: CurriculumTrackerInitialData | null }) {
   const store = useCurriculumStore()
   const { data: session } = useSession()
   const searchParams = useSearchParams()
@@ -18,15 +35,26 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [isMobileView, setIsMobileView] = useState(false)
+  const [isAutosaveReady, setIsAutosaveReady] = useState(false)
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  )
   const yearRef = useRef<HTMLDivElement>(null)
+  const autosaveTimeoutRef = useRef<number | null>(null)
+  const lastSavedPayloadRef = useRef('')
 
-  // Hydration fix
-  const [mounted, setMounted] = useState(false)
+  const savePayload = useMemo(
+    () =>
+      JSON.stringify({
+        presetId: store.presetId,
+        programName: store.programName,
+        subjects: store.subjects,
+      }),
+    [store.presetId, store.programName, store.subjects]
+  )
 
-  const handleSaveProgress = async () => {
+  const handleSaveProgress = useCallback(async () => {
     if (!session) {
-      // Save state to local storage to resume after login
       localStorage.setItem('pending_save', 'true')
       signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
       return
@@ -40,54 +68,70 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
         body: JSON.stringify({
           presetId: store.presetId,
           programName: store.programName,
-          subjects: store.subjects
-        })
+          subjects: store.subjects,
+        }),
       })
 
       if (res.ok) {
-        // You could add a toast here instead of alert
+        lastSavedPayloadRef.current = savePayload
       } else {
-        alert("Failed to save progress.")
+        alert('Failed to save progress.')
       }
     } catch (e) {
       console.error(e)
-      alert("An error occurred while saving.")
+      alert('An error occurred while saving.')
     } finally {
       setIsSaving(false)
     }
-  }
+  }, [savePayload, session, store.programName, store.presetId, store.subjects])
+
+  const handleManualSave = useCallback(() => {
+    if (autosaveTimeoutRef.current) {
+      window.clearTimeout(autosaveTimeoutRef.current)
+      autosaveTimeoutRef.current = null
+    }
+
+    void handleSaveProgress()
+  }, [handleSaveProgress])
 
   useEffect(() => {
     // Viewport detection for responsive text rendering
     const mediaQuery = window.matchMedia('(max-width: 639px)')
-    setIsMobileView(mediaQuery.matches)
     const handler = (e: MediaQueryListEvent) => setIsMobileView(e.matches)
     mediaQuery.addEventListener('change', handler)
     return () => mediaQuery.removeEventListener('change', handler)
   }, [])
 
   useEffect(() => {
-    setMounted(true)
     const isNew = searchParams.get('new') === 'true'
 
     if (isNew) {
       store.reset()
       // Clean up URL to avoid constant resetting
       router.replace('/calculator')
-    } else if (initialData && store.presetId !== initialData.presetId) {
+    } else if (initialData?.presetId && store.presetId !== initialData.presetId) {
       store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
+      lastSavedPayloadRef.current = JSON.stringify({
+        presetId: initialData.presetId,
+        programName: initialData.programName,
+        subjects: initialData.subjects,
+      })
     }
 
     // Handle auto-save after login
     if (session && searchParams.get('save') === 'true') {
       const pendingSave = localStorage.getItem('pending_save')
       if (pendingSave) {
-        handleSaveProgress()
+        queueMicrotask(() => {
+          void handleSaveProgress()
+        })
         localStorage.removeItem('pending_save')
         // Clean up URL
         router.replace('/calculator' + (store.presetId ? `?presetId=${store.presetId}` : ''))
       }
     }
+
+    setIsAutosaveReady(true)
 
     const handleClickOutside = (event: MouseEvent) => {
       if (yearRef.current && !yearRef.current.contains(event.target as Node)) {
@@ -96,16 +140,46 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [initialData, session, searchParams])
+  }, [initialData, session, searchParams, handleSaveProgress, router, store])
 
-  if (!mounted) return null
+  useEffect(() => {
+    if (!isAutosaveReady) return
+
+    if (!session) {
+      if (autosaveTimeoutRef.current) {
+        window.clearTimeout(autosaveTimeoutRef.current)
+        autosaveTimeoutRef.current = null
+      }
+      return
+    }
+
+    if (!lastSavedPayloadRef.current) {
+      lastSavedPayloadRef.current = savePayload
+      return
+    }
+
+    if (savePayload === lastSavedPayloadRef.current) return
+
+    if (autosaveTimeoutRef.current) {
+      window.clearTimeout(autosaveTimeoutRef.current)
+    }
+
+    autosaveTimeoutRef.current = window.setTimeout(() => {
+      autosaveTimeoutRef.current = null
+      void handleSaveProgress()
+    }, 2000)
+
+    return () => {
+      if (autosaveTimeoutRef.current) {
+        window.clearTimeout(autosaveTimeoutRef.current)
+      }
+    }
+  }, [handleSaveProgress, isAutosaveReady, savePayload, session])
 
   const subjects = store.subjects
 
   const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a, b) => a - b)
   if (years.length === 0) years.push(1)
-
-  const sems = [1, 2, 3] // 1st, 2nd, Summer
 
   const currentSubjects = subjects.filter(s => s.yearLevel === activeYear && s.semester === activeSem)
 
@@ -124,6 +198,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
   const handleAddSubject = () => {
     store.addSubject({
       id: Math.random().toString(36).substring(7),
+      subjectPresetId: null,
       yearLevel: activeYear,
       semester: activeSem,
       code: '',
@@ -277,7 +352,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                     <option value="C">C (2.0)</option>
                     <option value="D">D (1.0)</option>
                     <option value="F">F (0.0)</option>
-                    <option value="FD">FD (0.0)</option>
+                    <option value="FD">FD (0.0)</option> 
                     <option value="WP">WP</option>
                     <option value="No Grade">No Grade</option>
                   </select>
@@ -332,7 +407,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
           </div>
 
           <button
-            onClick={handleSaveProgress}
+            onClick={handleManualSave}
             disabled={isSaving}
             className="w-full sm:w-80 bg-primary hover:bg-primary/90 text-white h-10 sm:h-14 rounded-xl sm:rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-80 disabled:cursor-not-allowed overflow-hidden group"
           >
@@ -343,7 +418,7 @@ export function CurriculumTracker({ initialData }: { initialData: any }) {
                 <Save className="h-4 w-4 sm:h-5 sm:w-5 group-hover:scale-110 transition-transform" />
               )}
               <span className="tracking-wide">
-                {isSaving ? 'Saving...' : 'Save Progress'}
+                {isSaving ? 'Saving...' : 'Save to Cloud'}
               </span>
             </div>
           </button>

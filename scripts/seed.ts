@@ -5,6 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import 'dotenv/config'
 import * as fs from 'fs'
 import * as path from 'path'
+import { fileURLToPath } from 'url'
 
 const connectionString = process.env.DATABASE_URL
 const pool = new Pool({ 
@@ -14,17 +15,27 @@ const pool = new Pool({
 const adapter = new PrismaPg(pool)
 const prisma = new PrismaClient({ adapter })
 
+const normalizeSemester = (value: unknown) => {
+  if (typeof value === 'number') return value
+  if (typeof value === 'string') {
+    const lower = value.toLowerCase()
+    if (lower.includes('summer')) return 3
+    if (lower.includes('1')) return 1
+    if (lower.includes('2')) return 2
+  }
+  return 1
+}
+
 async function main() {
   console.log('🌱 Starting Dynamic Database Seed...')
 
-  // Clean up existing data
-  console.log('🧹 Cleaning up old data...')
-  await prisma.userProgress.deleteMany({})
-  await prisma.subjectPreset.deleteMany({})
-  await prisma.subject.deleteMany({})
-  await prisma.coursePreset.deleteMany({})
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+  const dataDir = path.join(scriptDir, '..', 'src', 'data', 'curriculums')
+  const subjectsFile = path.join(scriptDir, '..', 'src', 'data', 'subjects.json')
 
-  const dataDir = path.join(__dirname, 'data')
+  const subjectsMaster = fs.existsSync(subjectsFile)
+    ? JSON.parse(fs.readFileSync(subjectsFile, 'utf8')) as Record<string, { name: string; units: number }>
+    : {}
   
   if (!fs.existsSync(dataDir)) {
     console.error('❌ Data directory not found at:', dataDir)
@@ -39,22 +50,51 @@ async function main() {
     const filePath = path.join(dataDir, file)
     const content = fs.readFileSync(filePath, 'utf-8')
     const curriculum = JSON.parse(content)
+    const presetKey = file.replace('.json', '')
 
     console.log(`📦 Seeding: ${curriculum.programName} (${curriculum.yearVersion})...`)
 
-    const course = await prisma.coursePreset.create({
-      data: {
-        programName: curriculum.programName,
-        yearVersion: curriculum.yearVersion
-      }
+    const existingCourse = await prisma.coursePreset.findFirst({
+      where: {
+        OR: [
+          { presetKey },
+          {
+            programName: curriculum.programName,
+            yearVersion: curriculum.yearVersion,
+          },
+        ],
+      },
+    })
+
+    const course = existingCourse
+      ? await prisma.coursePreset.update({
+          where: { id: existingCourse.id },
+          data: {
+            presetKey,
+            programName: curriculum.programName,
+            yearVersion: curriculum.yearVersion,
+          },
+        })
+      : await prisma.coursePreset.create({
+          data: {
+            presetKey,
+            programName: curriculum.programName,
+            yearVersion: curriculum.yearVersion,
+          },
+        })
+
+    await prisma.subjectPreset.deleteMany({
+      where: { coursePresetId: course.id },
     })
 
     for (const item of curriculum.subjects) {
+      const details = subjectsMaster[item.code] || { name: item.name || 'Unknown Subject', units: item.units || 0 }
+
       // 1. Create or Find the Subject in the Library
       const subject = await prisma.subject.upsert({
         where: { code: item.code },
-        update: { name: item.name, units: item.units },
-        create: { code: item.code, name: item.name, units: item.units }
+        update: { name: details.name, units: details.units },
+        create: { code: item.code, name: details.name, units: details.units }
       })
 
       // 2. Link it to the Course via SubjectPreset
@@ -63,7 +103,7 @@ async function main() {
           coursePresetId: course.id,
           subjectId: subject.id,
           yearLevel: item.yearLevel,
-          semester: item.semester
+          semester: normalizeSemester(item.semester)
         }
       })
     }

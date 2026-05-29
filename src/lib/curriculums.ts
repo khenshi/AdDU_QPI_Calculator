@@ -2,19 +2,37 @@ import fs from 'fs'
 import path from 'path'
 import { cache } from 'react'
 
+type SubjectDetails = {
+  name: string
+  units: number
+}
+
+type SubjectsMaster = Record<string, SubjectDetails>
+
+type RawSubject = {
+  code: string
+  [key: string]: unknown
+}
+
+type RawCurriculum = {
+  programName: string
+  yearVersion: string
+  subjects: RawSubject[]
+}
+
 export interface CurriculumPreset {
   id: string
   programName: string
   yearVersion: string
-  subjects: any[]
+  subjects: RawSubject[]
 }
 
 const DATA_DIR = path.join(process.cwd(), 'src/data/curriculums')
 const SUBJECTS_FILE = path.join(process.cwd(), 'src/data/subjects.json')
 
-const getMasterSubjects = cache(() => {
+const getMasterSubjects = cache((): SubjectsMaster => {
   if (!fs.existsSync(SUBJECTS_FILE)) return {}
-  return JSON.parse(fs.readFileSync(SUBJECTS_FILE, 'utf8'))
+  return JSON.parse(fs.readFileSync(SUBJECTS_FILE, 'utf8')) as SubjectsMaster
 })
 
 export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
@@ -25,10 +43,10 @@ export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
   
   const presets = files.map(file => {
     const filePath = path.join(DATA_DIR, file)
-    const content = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+    const content = JSON.parse(fs.readFileSync(filePath, 'utf8')) as RawCurriculum
     
     // Join subject data
-    const enrichedSubjects = content.subjects.map((s: any) => {
+    const enrichedSubjects = content.subjects.map((s) => {
       const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
       return {
         ...s,
@@ -54,10 +72,10 @@ export const getPresetById = cache(async (id: string): Promise<CurriculumPreset 
   if (!fs.existsSync(filePath)) return null
   
   const subjectsMaster = getMasterSubjects()
-  const content = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+  const content = JSON.parse(fs.readFileSync(filePath, 'utf8')) as RawCurriculum
 
   // Join subject data
-  const enrichedSubjects = content.subjects.map((s: any) => {
+  const enrichedSubjects = content.subjects.map((s) => {
     const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
     return {
       ...s,

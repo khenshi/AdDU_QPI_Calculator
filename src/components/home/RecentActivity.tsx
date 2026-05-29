@@ -4,8 +4,16 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Sparkles } from 'lucide-react'
 
-export function RecentActivity({ serverRecent }: { serverRecent: any }) {
-  const [recent, setRecent] = useState<{ id: string, name: string, isServer?: boolean } | null>(serverRecent || null)
+type RecentActivityEntry = {
+  id: string
+  name: string
+  isServer?: boolean
+}
+
+type ServerRecent = RecentActivityEntry | null
+
+export function RecentActivity({ serverRecent }: { serverRecent: ServerRecent }) {
+  const [recent, setRecent] = useState<RecentActivityEntry | null>(serverRecent)
 
   useEffect(() => {
     // If we already have server recent, don't bother with local storage
@@ -16,10 +24,12 @@ export function RecentActivity({ serverRecent }: { serverRecent: any }) {
       try {
         const parsed = JSON.parse(saved)
         if (parsed.state?.subjects?.length > 0) {
-          setRecent({
-            id: parsed.state.presetId || '',
-            name: parsed.state.programName || 'Custom Program',
-            isServer: false
+          requestAnimationFrame(() => {
+            setRecent({
+              id: parsed.state.presetId || '',
+              name: parsed.state.programName || 'Custom Program',
+              isServer: false,
+            })
           })
         }
       } catch (e) {
