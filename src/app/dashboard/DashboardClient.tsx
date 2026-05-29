@@ -270,10 +270,10 @@ export function DashboardClient() {
         ) : progress ? (
           <Link
             href={`/calculator${progress.coursePresetId ? `?presetId=${progress.coursePresetId}` : '?new=true'}`}
-            className="group relative block bg-background border border-border rounded-4xl p-8 hover:border-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/5 cursor-pointer"
+            className="group relative block bg-background border border-border rounded-4xl p-8 hover:border-primary/30 transition-all hover:shadow-2xl hover:shadow-primary/5 cursor-pointer shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]"
           >
             <div className="flex items-start justify-between mb-6">
-              <div className="bg-primary/5 p-4 rounded-2xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <div className="bg-primary p-4 rounded-2xl text-primary text-white transition-colors">
                 <GraduationCap className="h-8 w-8" />
               </div>
               <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest bg-muted px-3 py-1.5 rounded-full">
@@ -282,9 +282,9 @@ export function DashboardClient() {
               </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+            <h2 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
               {progress.programName}
-            </h3>
+            </h2>
 
             <div className="flex items-center gap-4 mt-6">
               <div className="flex flex-col">
@@ -300,7 +300,7 @@ export function DashboardClient() {
               </div>
             </div>
 
-            <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
+            <div className="absolute bottom-8 right-8 opacity-0 opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all">
               <div className="bg-primary text-white p-2 rounded-full shadow-lg">
                 <ArrowRight className="h-5 w-5" />
               </div>

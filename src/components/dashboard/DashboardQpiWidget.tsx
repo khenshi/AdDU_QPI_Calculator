@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Activity, ChevronDown, Eye, GraduationCap, Layers3, Sparkles } from 'lucide-react'
+import { CalendarDays, ChevronDown, Eye, GraduationCap, Layers3 } from 'lucide-react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import { calculateMetrics, calculateTargetAnalysis } from '@/lib/simulator/engine'
 import { computeAvailableYears } from '@/app/simulator/utils/selectors'
@@ -57,6 +57,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const cumulativeTotalUnits = useMemo(() => subjects.reduce((total, subject) => total + subject.units, 0), [subjects])
 
   const targetMetrics = targetScope === 'semestral' ? semMetrics : targetScope === 'yearly' ? yearMetrics : cumulativeMetrics
+  const selectedTermMetrics = semMetrics
   const targetTotalUnits = targetScope === 'semestral' ? semTotalUnits : targetScope === 'yearly' ? yearTotalUnits : cumulativeTotalUnits
   const targetGradedUnits = targetScope === 'semestral' ? semMetrics.totalUnits : targetScope === 'yearly' ? yearMetrics.totalUnits : cumulativeMetrics.totalUnits
 
@@ -97,9 +98,8 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
 
   const remainingUnitsValue = targetScope === 'semestral' ? String(effectiveRemainingUnits) : remainingUnitsInput || String(defaultRemainingUnits)
 
-  const predictionSummaryLabel = predictionSubjects.length
-    ? `${predictionSubjects.length} subject${predictionSubjects.length === 1 ? '' : 's'} need predictions`
-    : 'No predictions needed'
+  const predictableSubjectsCount = predictionSubjects.length
+  const isAchievable = targetAnalysis?.achievable ?? false
 
   const handleTargetScopeChange = (nextScope: Scope) => {
     setTargetScope(nextScope)
@@ -129,96 +129,97 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   }
 
   return (
-    <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-8 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] backdrop-blur-md">
+    <section className="rounded-[2rem] border border-border bg-background/90 p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-8">
       <div className="flex flex-col gap-4 items-center lg:flex-row lg:items-start lg:justify-between">
-        <div className="space-y-3">
+        <div className="space-y-4 w-full">
           <div>
-            <h2 className="text-2xl font-black tracking-tight text-foreground sm:text-5xl">Calculate your next QPI move.</h2>
+            <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">Calculate your next QPI move.</h2> 
             <p className="mt-2 text-sm font-medium text-muted-foreground">
               {source === 'cloud' ? 'Cloud progress' : source === 'local' ? 'Local browser data' : 'No saved progress yet'}
               {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleDateString()}` : ''}
             </p>
           </div>
+
+          <div className="flex w-full flex-nowrap items-center justify-center gap-2 overflow-x-auto rounded-2xl px-3 py-3 sm:w-auto sm:flex-wrap sm:overflow-visible">
+            <div className="relative">
+              <button
+                type="button"
+                className="flex shrink-0 items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground"
+              >
+                <span className="sm:hidden">Y{resolvedActiveYear}</span>
+                <span className="hidden sm:inline">{availableYearLabel}</span>
+                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+              </button>
+              <select
+                value={resolvedActiveYear}
+                onChange={(event) => handleYearChange(Number(event.target.value) || 1)}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                aria-label="Select year"
+              >
+                {availableYears.map((year) => (
+                  <option key={year} value={year}>
+                    Year {year}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="ml-0 flex min-w-0 flex-nowrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2 sm:flex-wrap">
+              <button
+                type="button"
+                onClick={() => handleSemChange(1)}
+                className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 1 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+              >
+                <span className="sm:hidden">1st</span>
+                <span className="hidden sm:inline">1st Sem</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSemChange(2)}
+                className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 2 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+              >
+                <span className="sm:hidden">2nd</span>
+                <span className="hidden sm:inline">2nd Sem</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSemChange(3)}
+                className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 3 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
+              >
+                <span className="sm:hidden">Sum</span>
+                <span className="hidden sm:inline">Summer</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="mx-auto grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[34rem]">
+            <div className="min-w-0 rounded-[1.15rem] border border-border bg-muted/20 p-2 text-center sm:rounded-[1.5rem] sm:p-4 sm:text-left">
+              <div className="flex items-center justify-center gap-1 text-[8px] font-black uppercase tracking-[0.14em] text-muted-foreground sm:justify-between sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
+                <span>Selected term</span>
+                <CalendarDays className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
+              </div>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{selectedTermMetrics.qpi.toFixed(2)}</p>
+            </div>
+            <div className="min-w-0 rounded-[1.15rem] border border-border bg-muted/20 p-2 text-center sm:rounded-[1.5rem] sm:p-4 sm:text-left">
+              <div className="flex items-center justify-center gap-1 text-[8px] font-black uppercase tracking-[0.14em] text-muted-foreground sm:justify-between sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
+                <span>Yearly</span>
+                <Layers3 className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
+              </div>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{yearMetrics.qpi.toFixed(2)}</p>
+            </div>
+            <div className="min-w-0 rounded-[1.15rem] border border-border bg-muted/20 p-2 text-center sm:rounded-[1.5rem] sm:p-4 sm:text-left">
+              <div className="flex items-center justify-center gap-1 text-[8px] font-black uppercase tracking-[0.14em] text-muted-foreground sm:justify-between sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
+                <span>Cumulative</span>
+                <GraduationCap className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
+              </div>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-3xl">{cumulativeMetrics.qpi.toFixed(2)}</p>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[34rem] mx-auto">
-          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
-            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
-              <span>Selected term</span>
-              <Activity className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
-            </div>
-            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{targetMetrics.qpi.toFixed(2)}</p>
-          </div>
-          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
-            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
-              <span>Yearly</span>
-              <Layers3 className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
-            </div>
-            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{yearMetrics.qpi.toFixed(2)}</p>
-          </div>
-          <div className="rounded-[1.25rem] border border-border bg-muted/20 p-3 sm:rounded-[1.5rem] sm:p-4">
-            <div className="flex items-center justify-between gap-2 text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
-              <span>Cumulative</span>
-              <GraduationCap className="h-3.5 w-3.5 text-primary sm:h-4 sm:w-4" />
-            </div>
-            <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{cumulativeMetrics.qpi.toFixed(2)}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-nowrap items-center gap-2 overflow-x-auto rounded-2xl bg-background px-3 py-3 justify-center w-full sm:flex-wrap sm:overflow-visible sm:w-auto">
-        <div className="relative">
-          <button
-            type="button"
-            className="flex shrink-0 items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs font-bold text-foreground"
-          >
-            <span className="sm:hidden">Y{resolvedActiveYear}</span>
-            <span className="hidden sm:inline">{availableYearLabel}</span>
-            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-          </button>
-          <select
-            value={resolvedActiveYear}
-            onChange={(event) => handleYearChange(Number(event.target.value) || 1)}
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            aria-label="Select year"
-          >
-            {availableYears.map((year) => (
-              <option key={year} value={year}>
-                Year {year}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="ml-0 flex min-w-0 flex-nowrap items-center gap-1 rounded-xl bg-muted p-1 sm:ml-2 sm:flex-wrap">
-          <button
-            type="button"
-            onClick={() => handleSemChange(1)}
-            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 1 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
-          >
-            <span className="sm:hidden">1st</span>
-            <span className="hidden sm:inline">1st Sem</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSemChange(2)}
-            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 2 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
-          >
-            <span className="sm:hidden">2nd</span>
-            <span className="hidden sm:inline">2nd Sem</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSemChange(3)}
-            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition-all ${activeSem === 3 ? 'border border-border bg-background text-primary shadow-sm' : 'text-muted-foreground hover:text-primary'}`}
-          >
-            <span className="sm:hidden">Sum</span>
-            <span className="hidden sm:inline">Summer</span>
-          </button>
-        </div>
       </div>
 
       <section className="mt-6 rounded-[1.75rem] border border-border bg-muted/20 p-4 sm:p-5">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <label className="block">
             <span className="text-[11px] font-black uppercase tracking-[0.22em] text-muted-foreground">Target scope</span>
             <div className="relative mt-2">
@@ -286,42 +287,42 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
               onChange={(event) => setRemainingUnitsInput(event.target.value)}
               className={`mt-2 w-full rounded-2xl border px-4 py-3 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10 ${targetScope === 'semestral' ? 'cursor-not-allowed border-border/70 bg-muted/40' : 'border-border bg-background'}`}
             />
-            {targetScope === 'semestral' && (
-              <p className="mt-2 text-xs font-medium text-muted-foreground">
-                This is tied to the remaining subjects in the selected semester.
-              </p>
-            )}
           </label>
         </div>
 
         {targetAnalysis && (
-          <div className="mt-4 grid gap-3 rounded-3xl bg-background/80 p-4 sm:grid-cols-2 xl:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Prediction planner</p>
-                  <p className="mt-1 text-lg font-black text-foreground">{predictionSummaryLabel}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsWaysOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-black text-foreground transition-all hover:border-primary/40 hover:text-primary"
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  Predict grades
-                </button>
+          <div className="mt-5 rounded-3xl bg-background/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ring-1 ring-border/70 backdrop-blur-sm">
+            <div className="mb-3 flex items-center justify-between mb-5">
+              <p className="text-[11px] font-black uppercase tracking-[0.22em] text-foreground/70">Prediction results</p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              <div className="flex flex-col items-center justify-center py-1 text-center">
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Achievable</p>
+                <p className={`mt-1 text-xl font-black sm:text-2xl ${isAchievable ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  {isAchievable ? 'Yes' : 'No'}
+                </p>
               </div>
-              <p className="mt-3 text-xs font-medium leading-relaxed text-muted-foreground">
-                Select only the subjects without grades to see if your target still holds.
-              </p>
+              <div className="flex flex-col items-center justify-center py-1 text-center">
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Needed average per sem</p>
+                <p className="mt-1 text-xl font-black text-foreground sm:text-2xl">{targetAnalysis.requiredAverage.toFixed(2)}</p>
+              </div>
+              <div className="flex flex-col items-center justify-center py-1 text-center">
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Subjects to be predicted</p>
+                <div className="mt-2">
+                  <p className="text-xl font-black text-foreground sm:text-2xl">{predictableSubjectsCount}</p>
+                </div>
+              </div>
             </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Achievable</p>
-              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.achievable ? 'Yes' : 'No'}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-muted/20 p-3">
-              <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Needed average per sem</p>
-              <p className="mt-1 text-lg font-black text-foreground">{targetAnalysis.requiredAverage.toFixed(2)}</p>
+
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setIsWaysOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-black text-primary-foreground shadow-md shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary/90"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                Predict grades
+              </button>
             </div>
           </div>
         )}

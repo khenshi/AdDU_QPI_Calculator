@@ -92,7 +92,6 @@ export function DashboardHonorsWidget({ record }: Props) {
     <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-muted-foreground">Honor tracker</p>
           <h2 className="mt-1 text-xl font-black tracking-tight text-foreground">Total honors earned</h2>
         </div>
         <div className="rounded-full bg-muted/40 px-3 py-1 text-[11px] font-bold text-muted-foreground">

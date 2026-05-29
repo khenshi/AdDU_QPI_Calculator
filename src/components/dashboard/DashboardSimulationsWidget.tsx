@@ -57,11 +57,8 @@ export function DashboardSimulationsWidget({ simulations, source, updatedAt, isL
     <section className="rounded-4xl border border-border bg-background/90 p-5 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1 text-[11px] font-black uppercase tracking-[0.24em] text-muted-foreground">
-            Simulation list
-          </div>
           <h2 className="mt-3 text-xl font-black tracking-tight text-foreground">Saved simulations</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm font-medium text-muted-foreground">
             {source === 'cloud' ? 'Loaded from your synced scenarios.' : source === 'local' ? 'Stored in this browser.' : 'No saved simulations yet.'}
             {updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleDateString()}` : ''}
           </p>
