@@ -1,4 +1,4 @@
-import { getQualityPoints } from '@/lib/qpi'
+import { getQualityPoints, isExcludedFromQPI } from '@/lib/qpi'
 import type {
   AcademicRecord,
   AcademicStanding,
@@ -84,9 +84,11 @@ export const calculateMetrics = (subjects: AcademicRecord['subjects'], rules: Si
   let hasFailingGrade = false
 
   resolvedSubjects.forEach((subject) => {
-    if (!subject.grade || subject.grade === 'WP') return
+    // Exclude ASF subjects from simulator QPI calculations
+    if (isExcludedFromQPI(subject)) return
+    if (subject.grade === 'WP') return
 
-    const points = scaleToPoints(subject.grade, rules.gradingScale)
+    const points = subject.grade ? scaleToPoints(subject.grade, rules.gradingScale) : 0
     if (points === null) return
 
     const unitsScaled = normalizeUnits(subject.units)

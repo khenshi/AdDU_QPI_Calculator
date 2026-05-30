@@ -47,30 +47,31 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
   )
 
   const projectedMetrics = useMemo(() => {
-    const totalUnits = subjects.reduce((sum, subject) => sum + subject.units, 0)
-    const weightedPoints = predictedSubjects.reduce((sum, subject) => sum + subject.units * getPoints(subject.grade, rules.gradingScale), 0)
+    const addedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
+      const selectedGrade = predictions[subject.id]
+      return sum + (selectedGrade ? subject.units * getPoints(selectedGrade, rules.gradingScale) : 0)
+    }, 0)
+    const totalUnits = currentMetrics.totalUnits
+    const weightedPoints = currentMetrics.weightedPoints + addedWeightedPoints
     return {
       ...currentMetrics,
       qpi: totalUnits > 0 ? roundTo(weightedPoints / totalUnits, rules.precision) : 0,
       totalUnits: roundTo(totalUnits, rules.precision),
       weightedPoints: roundTo(weightedPoints, rules.precision),
     }
-  }, [currentMetrics, predictedSubjects, rules.gradingScale, rules.precision, subjects])
+  }, [currentMetrics, predictions, rules.gradingScale, rules.precision, ungradedSubjects])
 
   const bestCaseMetrics = useMemo(() => {
-    const totalUnits = subjects.reduce((sum, subject) => sum + subject.units, 0)
-    const weightedPoints = subjects.reduce((sum, subject) => {
-      const selectedGrade = predictions[subject.id] ?? subject.grade
-      if (selectedGrade) return sum + subject.units * getPoints(selectedGrade as Grade | '', rules.gradingScale)
-      return sum + subject.units * 4
-    }, 0)
+    const addedWeightedPoints = ungradedSubjects.reduce((sum, subject) => sum + subject.units * 4, 0)
+    const totalUnits = currentMetrics.totalUnits
+    const weightedPoints = currentMetrics.weightedPoints + addedWeightedPoints
 
     return {
       qpi: totalUnits > 0 ? roundTo(weightedPoints / totalUnits, rules.precision) : 0,
       totalUnits,
       weightedPoints,
     }
-  }, [predictions, rules.gradingScale, rules.precision, subjects])
+  }, [currentMetrics, rules.precision, ungradedSubjects])
 
   const selectedPredictionCount = useMemo(
     () => ungradedSubjects.filter((subject) => Boolean(predictions[subject.id])).length,

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { CalendarDays, ChevronDown, Eye, GraduationCap, Layers3 } from 'lucide-react'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import { calculateMetrics, calculateTargetAnalysis } from '@/lib/simulator/engine'
+import { isExcludedFromQPI } from '@/lib/qpi'
 import { computeAvailableYears } from '@/app/simulator/utils/selectors'
 import { PredictionPlannerModal } from '@/components/modals/PredictionPlannerModal'
 import type { AcademicRecord, AcademicSubject, SimulatorRules, TargetAnalysis } from '@/lib/simulator/types'
@@ -44,9 +45,18 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     () => subjects.filter((subject) => subject.yearLevel === resolvedActiveYear && subject.semester === activeSem),
     [activeSem, resolvedActiveYear, subjects]
   )
-  const yearSubjects = useMemo(() => subjects.filter((subject) => subject.yearLevel === resolvedActiveYear), [resolvedActiveYear, subjects])
+  const yearSubjects = useMemo(
+    () =>
+      subjects.filter(
+        (subject) => (subject.yearLevel === resolvedActiveYear && subject.semester !== 3) || (subject.yearLevel === resolvedActiveYear - 1 && subject.semester === 3)
+      ),
+    [resolvedActiveYear, subjects]
+  )
   const scopeSubjects = targetScope === 'semestral' ? semSubjects : targetScope === 'yearly' ? yearSubjects : subjects
-  const predictionSubjects = useMemo(() => scopeSubjects.filter(isUngradedSubject), [scopeSubjects])
+  const predictionSubjects = useMemo(
+    () => scopeSubjects.filter((subject) => isUngradedSubject(subject) && !isExcludedFromQPI(subject)),
+    [scopeSubjects]
+  )
 
   const semMetrics = useMemo(() => calculateMetrics(semSubjects, rules), [rules, semSubjects])
   const yearMetrics = useMemo(() => calculateMetrics(yearSubjects, rules), [rules, yearSubjects])

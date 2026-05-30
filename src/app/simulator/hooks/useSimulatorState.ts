@@ -194,7 +194,14 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     [activeYear, activeSem, projectedSubjects]
   )
   const currentSemQpiData = useMemo(() => calculateMetrics(currentSubjects, rules), [currentSubjects, rules])
-  const currentYearQpiData = useMemo(() => calculateMetrics(projectedSubjects.filter((subject) => subject.yearLevel === activeYear), rules), [activeYear, projectedSubjects, rules])
+  const currentYearSubjects = useMemo(
+    () =>
+      projectedSubjects.filter(
+        (subject) => (subject.yearLevel === activeYear && subject.semester !== 3) || (subject.yearLevel === activeYear - 1 && subject.semester === 3)
+      ),
+    [activeYear, projectedSubjects]
+  )
+  const currentYearQpiData = useMemo(() => calculateMetrics(currentYearSubjects, rules), [currentYearSubjects, rules])
   const cumulativeQpiData = useMemo(() => calculateMetrics(projectedSubjects, rules), [projectedSubjects, rules])
   const scenarioSummaries = useMemo(() => computeScenarioSummaries(scenarios, base, rules), [scenarios, base, rules])
 

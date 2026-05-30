@@ -1,6 +1,6 @@
 import { CurriculumSubject, Grade } from '@/store/useCurriculumStore'
 
-const isExcludedFromQPI = (subject: CurriculumSubject) => {
+export const isExcludedFromQPI = (subject: CurriculumSubject) => {
   const code = subject.code?.trim().toUpperCase()
   return Boolean(code && code.startsWith('ASF'))
 }
@@ -28,9 +28,9 @@ export const calculateQPI = (subjects: CurriculumSubject[]) => {
 
   subjects.forEach(subject => {
     if (isExcludedFromQPI(subject)) return
-    if (!subject.grade) return
+    if (subject.grade === 'WP') return
 
-    const qp = getQualityPoints(subject.grade)
+    const qp = subject.grade ? getQualityPoints(subject.grade) : 0
     
     if (qp !== null) {
       totalUnits += subject.units
