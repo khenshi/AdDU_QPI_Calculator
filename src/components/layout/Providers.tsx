@@ -2,10 +2,16 @@
 
 import { useState } from 'react'
 import { SessionProvider } from 'next-auth/react'
+import type { Session } from 'next-auth'
 import { ThemeProvider } from 'next-themes'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-export function Providers({ children }: { children: React.ReactNode }) {
+type ProvidersProps = {
+  children: React.ReactNode
+  session: Session | null
+}
+
+export function Providers({ children, session }: ProvidersProps) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -25,7 +31,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light">
       <QueryClientProvider client={queryClient}>
-        <SessionProvider>{children}</SessionProvider>
+        <SessionProvider
+          session={session}
+          refetchInterval={0}
+          refetchOnWindowFocus={false}
+          refetchWhenOffline={false}
+        >
+          {children}
+        </SessionProvider>
       </QueryClientProvider>
     </ThemeProvider>
   )

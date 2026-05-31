@@ -9,7 +9,7 @@ export default async function SimulatorPage({
   searchParams: Promise<{ scenarioId?: string }>
 }) {
   const { scenarioId } = await searchParams
-  const { initialBootstrap, sessionAuthenticated } = await loadSimulatorBootstrap()
+  const { initialBootstrap, sessionAuthenticated } = await loadSimulatorBootstrap(scenarioId)
 
   return <SimulatorClient initialBootstrap={initialBootstrap} sessionAuthenticated={sessionAuthenticated} initialScenarioId={scenarioId} />
 }

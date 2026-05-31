@@ -37,15 +37,43 @@ export function SimulatorSubjectsPage(state: SimulatorState) {
     <main className="relative flex-1 bg-background pb-28">
       <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
 
+      {state.isScenarioLoading && (
+        <div className="absolute inset-0 z-40 flex items-start justify-center bg-background/70 px-4 pt-6 backdrop-blur-sm">
+          <div className="w-full max-w-7xl space-y-4">
+            <div className="rounded-4xl border border-border bg-background/95 p-4 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] animate-pulse">
+              <div className="flex items-center justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="h-3 w-28 rounded-full bg-muted" />
+                  <div className="h-7 w-72 max-w-full rounded-full bg-muted/80" />
+                </div>
+                <div className="h-10 w-28 rounded-2xl bg-muted/80" />
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="h-24 rounded-3xl bg-muted/70" />
+                <div className="h-24 rounded-3xl bg-muted/70" />
+                <div className="h-24 rounded-3xl bg-muted/70" />
+              </div>
+            </div>
+            <div className="rounded-4xl border border-border bg-background/95 p-4 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] animate-pulse">
+              <div className="h-6 w-44 rounded-full bg-muted" />
+              <div className="mt-4 space-y-3">
+                <div className="h-24 rounded-3xl bg-muted/70" />
+                <div className="h-24 rounded-3xl bg-muted/70" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="container relative mx-auto max-w-7xl px-4 py-6 sm:py-8 space-y-6">
         <SimulatorScenarioSwitcher
-        scenarios={state.scenarios}
-        activeScenarioId={state.activeScenarioId}
-        onSelectScenario={state.setActiveScenarioId}
-        onCreateScenario={state.createScenario}
-        onRenameScenario={(scenarioId, name) => state.updateScenarioById(scenarioId, (current) => ({ ...current, name }))}
-        onDeleteScenario={state.deleteScenario}
-        scenarioSummaries={state.scenarioSummaries}
+          scenarios={state.scenarios}
+          activeScenarioId={state.activeScenarioId}
+          onSelectScenario={state.selectScenario}
+          onCreateScenario={state.createScenario}
+          onRenameScenario={(scenarioId, name) => state.updateScenarioById(scenarioId, (current) => ({ ...current, name }))}
+          onDeleteScenario={state.deleteScenario}
+          isLoading={state.isScenarioLoading}
         />
 
         <section className="rounded-4xl border border-border bg-background/90 p-4 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">

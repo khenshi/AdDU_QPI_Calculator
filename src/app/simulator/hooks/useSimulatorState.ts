@@ -20,7 +20,7 @@ import {
   resolveSimulatorSummary,
 } from '@/lib/simulator/engine'
 import { useSimulatorTermNavigation } from '@/components/simulator/SimulatorHeader'
-import { computeScenarioSummaries, computeAvailableYears } from '../utils/selectors'
+import { computeAvailableYears } from '../utils/selectors'
 
 export type SimulatorState = ReturnType<typeof useSimulatorState>
 
@@ -102,7 +102,9 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const [baseRecord, setBaseRecord] = useState<AcademicRecord | null>(initialBootstrap.baseRecord)
   const [scenarios, setScenarios] = useState<SimulatorScenarioDto[]>(initialBootstrap.scenarios.map((scenario) => normalizeScenario(scenario, initialBootstrap.rules)))
   const [rules, setRules] = useState<SimulatorRules>(initialBootstrap.rules || DEFAULT_SIMULATOR_RULES)
-  const [activeScenarioId, setActiveScenarioId] = useState<string>(resolveScenarioId(initialBootstrap.scenarios, [initialScenarioId]))
+  const initialResolvedScenarioId = resolveScenarioId(initialBootstrap.scenarios, [initialScenarioId])
+  const [activeScenarioId, setActiveScenarioId] = useState<string>(initialResolvedScenarioId)
+  const [loadedScenarioIds, setLoadedScenarioIds] = useState<string[]>(initialResolvedScenarioId ? [initialResolvedScenarioId] : [])
   const [hydratedLocal, setHydratedLocal] = useState(sessionAuthenticated)
   const [editRevision, setEditRevision] = useState(0)
   const lastAutosavedRevisionRef = useRef(0)
@@ -110,8 +112,9 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   const autosaveTimeoutRef = useRef<number | null>(null)
   const autosaveQueuedAfterPendingRef = useRef(false)
   const [isLocalAutosaving, setIsLocalAutosaving] = useState(false)
+  const [isScenarioLoading, setIsScenarioLoading] = useState(false)
 
-  const { saveMutation, createMutation, deleteMutation } = useSimulatorData(initialBootstrap, sessionAuthenticated, {
+  const { saveMutation, createMutation, deleteMutation, loadScenarioById } = useSimulatorData(sessionAuthenticated, {
     baseRecord,
     setBaseRecord,
     scenarios,
@@ -122,8 +125,34 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     setActiveScenarioId,
     hydratedLocal,
     setHydratedLocal,
+    setLoadedScenarioIds,
     setIsLocalAutosaving,
   })
+
+  const selectScenario = async (scenarioId: string) => {
+    if (!scenarioId || scenarioId === activeScenarioId || isScenarioLoading) return
+
+    if (!sessionAuthenticated || loadedScenarioIds.includes(scenarioId)) {
+      setActiveScenarioId(scenarioId)
+      return
+    }
+
+    setIsScenarioLoading(true)
+
+    try {
+      const loadedScenario = await loadScenarioById(scenarioId)
+
+      if (!loadedScenario) return
+
+      setScenarios((current) => current.map((scenario) => (scenario.id === scenarioId ? loadedScenario : scenario)))
+      setLoadedScenarioIds((current) => (current.includes(scenarioId) ? current : [scenarioId, ...current]))
+      setActiveScenarioId(scenarioId)
+    } catch (error) {
+      console.error('Failed to load simulator scenario', error)
+    } finally {
+      setIsScenarioLoading(false)
+    }
+  }
 
   const flushAutosave = () => {
     if (!sessionAuthenticated || saveMutation.isPending) {
@@ -203,8 +232,6 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
   )
   const currentYearQpiData = useMemo(() => calculateMetrics(currentYearSubjects, rules), [currentYearSubjects, rules])
   const cumulativeQpiData = useMemo(() => calculateMetrics(projectedSubjects, rules), [projectedSubjects, rules])
-  const scenarioSummaries = useMemo(() => computeScenarioSummaries(scenarios, base, rules), [scenarios, base, rules])
-
   useEffect(() => {
     if (!availableYears.includes(activeYear)) {
       setActiveYear(availableYears[0] || 1)
@@ -235,17 +262,18 @@ export function useSimulatorState(initialBootstrap: SimulatorBootstrap, sessionA
     activeScenario,
     activeScenarioId,
     setActiveScenarioId,
+    selectScenario,
     scenarios,
     summary,
     currentSubjects,
     currentSemQpiData,
     currentYearQpiData,
     cumulativeQpiData,
-    scenarioSummaries,
     createScenario,
     deleteScenario,
     updateScenarioById,
     updateSubjectProjection,
+    isScenarioLoading,
     isAutosaving: sessionAuthenticated ? saveMutation.isPending : isLocalAutosaving,
     saveCurrentScenario: () => {
       if (sessionAuthenticated) {

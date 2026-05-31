@@ -17,8 +17,10 @@ type LegacyProgressData = {
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const session = await getServerSession(authOptions)
-  const presets = await getAllPresets()
+  const [session, presets] = await Promise.all([
+    getServerSession(authOptions),
+    getAllPresets(),
+  ])
   
   let serverRecent = null
   if (session?.user?.id) {

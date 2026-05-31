@@ -4,7 +4,7 @@ import { getSimulatorBootstrap } from '@/lib/simulator/server'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import type { SimulatorBootstrap } from '@/lib/simulator/types'
 
-export async function loadSimulatorBootstrap(): Promise<{ initialBootstrap: SimulatorBootstrap; sessionAuthenticated: boolean }> {
+export async function loadSimulatorBootstrap(scenarioId?: string | null): Promise<{ initialBootstrap: SimulatorBootstrap; sessionAuthenticated: boolean }> {
   const session = await getServerSession(authOptions)
 
   let initialBootstrap: SimulatorBootstrap = {
@@ -14,7 +14,7 @@ export async function loadSimulatorBootstrap(): Promise<{ initialBootstrap: Simu
   }
 
   if (session?.user?.id) {
-    const data = await getSimulatorBootstrap(session.user.id)
+    const data = await getSimulatorBootstrap(session.user.id, scenarioId)
     initialBootstrap = {
       baseRecord: data.baseRecord,
       scenarios: data.scenarios,

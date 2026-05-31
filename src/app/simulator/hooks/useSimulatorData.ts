@@ -1,13 +1,30 @@
-"use client"
+'use client'
 
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useSession } from 'next-auth/react'
+import { useMutation } from '@tanstack/react-query'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
-import type { AcademicRecord, SimulatorBootstrap, SimulatorRules, SimulatorScenarioDto } from '@/lib/simulator/types'
+import type { AcademicRecord, SimulatorRules, SimulatorScenarioDto } from '@/lib/simulator/types'
 import { calculateMetrics } from '@/lib/simulator/engine'
 import { useSimulatorLocalStore } from '@/store/useSimulatorLocalStore'
+
+type PersistedSubject = {
+  id: string
+  code?: string
+  name?: string
+  units?: number
+  grade?: string
+  yearLevel?: number
+  semester?: number
+}
+
+type PersistedCurriculumStorage = {
+  state?: {
+    presetId?: string | null
+    programName?: string
+    subjects?: PersistedSubject[]
+  }
+}
 
 const normalizeScenario = (scenario: SimulatorScenarioDto, rules: SimulatorRules = DEFAULT_SIMULATOR_RULES): SimulatorScenarioDto => ({
   ...scenario,
@@ -37,17 +54,17 @@ const getBaseRecordFromLocalStorage = (): AcademicRecord | null => {
   if (!raw) return null
 
   try {
-    const parsed = JSON.parse(raw) as any
-    const subjects = parsed?.state?.subjects || []
+    const parsed = JSON.parse(raw) as PersistedCurriculumStorage
+    const subjects = parsed.state?.subjects || []
 
     if (!subjects.length) return null
 
-    const normalizedSubjects = subjects.map((subject: any) => ({
+    const normalizedSubjects: AcademicRecord['subjects'] = subjects.map((subject) => ({
       id: subject.id,
       code: subject.code || subject.id,
-      name: subject.name,
+      name: subject.name || 'Subject',
       units: Number(subject.units) || 0,
-      grade: (subject.grade as any) || '',
+      grade: subject.grade || '',
       yearLevel: Number(subject.yearLevel) || 1,
       semester: Number(subject.semester) || 1,
       completed: Boolean(subject.grade),
@@ -80,50 +97,69 @@ type UseSimulatorDataDeps = {
   setActiveScenarioId: Dispatch<SetStateAction<string>>
   hydratedLocal: boolean
   setHydratedLocal: Dispatch<SetStateAction<boolean>>
+  setLoadedScenarioIds: Dispatch<SetStateAction<string[]>>
   setIsLocalAutosaving: Dispatch<SetStateAction<boolean>>
 }
 
-export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAuthenticated: boolean, deps: UseSimulatorDataDeps) {
-  const { status: sessionStatus } = useSession()
-  const queryClient = useQueryClient()
+export function useSimulatorData(sessionAuthenticated: boolean, deps: UseSimulatorDataDeps) {
   const localAutosaveTimeoutRef = useRef<number | null>(null)
   const lastLocalSavedSnapshotRef = useRef('')
+  const scenarioLoadPromisesRef = useRef(new Map<string, Promise<SimulatorScenarioDto | null>>())
+  const {
+    setBaseRecord,
+    scenarios,
+    setScenarios,
+    rules,
+    setRules,
+    activeScenarioId,
+    setActiveScenarioId,
+    hydratedLocal,
+    setHydratedLocal,
+    setLoadedScenarioIds,
+    setIsLocalAutosaving,
+  } = deps
   const localStoreHasHydrated = useSimulatorLocalStore((state) => state.hasHydrated)
   const localStoreScenarios = useSimulatorLocalStore((state) => state.scenarios)
   const localStoreActiveScenarioId = useSimulatorLocalStore((state) => state.activeScenarioId)
   const localStoreRules = useSimulatorLocalStore((state) => state.rules)
   const setLocalStoreSnapshot = useSimulatorLocalStore((state) => state.setSnapshot)
 
-  const buildLocalSnapshot = () =>
-    JSON.stringify({
-      scenarios: deps.scenarios,
-      activeScenarioId: deps.activeScenarioId,
-      rules: deps.rules,
-    })
+  const buildLocalSnapshot = useCallback(
+    () =>
+      JSON.stringify({
+        scenarios,
+        activeScenarioId,
+        rules,
+      }),
+    [activeScenarioId, rules, scenarios]
+  )
 
-  const syncBootstrapScenarios = (updater: (current: SimulatorScenarioDto[]) => SimulatorScenarioDto[]) => {
-    queryClient.setQueryData<{ baseRecord: AcademicRecord | null; scenarios: SimulatorScenarioDto[]; rules: SimulatorRules }>(['qpi-simulator-bootstrap'], (current) =>
-      current
-        ? {
-            ...current,
-            scenarios: updater(current.scenarios),
-          }
-        : current
-    )
-  }
+  const loadScenarioById = async (scenarioId: string) => {
+    if (!sessionAuthenticated) return null
 
-  const baseQuery = useQuery({
-    queryKey: ['qpi-simulator-bootstrap'],
-    queryFn: async () => {
-      const response = await fetch('/api/qpi-simulator')
+    const existingLoad = scenarioLoadPromisesRef.current.get(scenarioId)
+    if (existingLoad) {
+      return existingLoad
+    }
+
+    const loadPromise = (async () => {
+      const response = await fetch(`/api/qpi-simulator/${scenarioId}`)
       if (!response.ok) {
-        throw new Error('Failed to load simulator data')
+        throw new Error('Failed to load scenario')
       }
-      return (await response.json()) as { baseRecord: AcademicRecord | null; scenarios: SimulatorScenarioDto[]; rules: SimulatorRules }
-    },
-    initialData: initialBootstrap,
-    enabled: sessionAuthenticated && sessionStatus === 'authenticated',
-  })
+
+      const data = (await response.json()) as { scenario: SimulatorScenarioDto }
+      return normalizeScenario(data.scenario, deps.rules)
+    })()
+
+    scenarioLoadPromisesRef.current.set(scenarioId, loadPromise)
+
+    try {
+      return await loadPromise
+    } finally {
+      scenarioLoadPromisesRef.current.delete(scenarioId)
+    }
+  }
 
   const saveMutation = useMutation({
     mutationFn: async (scenario: SimulatorScenarioDto) => {
@@ -140,9 +176,9 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       return (await response.json()).scenario as SimulatorScenarioDto
     },
     onSuccess: (savedScenario) => {
-      const normalized = normalizeScenario(savedScenario, deps.rules)
-      deps.setScenarios((current) => current.map((scenario) => (scenario.id === normalized.id ? normalized : scenario)))
-      syncBootstrapScenarios((current) => current.map((scenario) => (scenario.id === normalized.id ? normalized : scenario)))
+      const normalized = normalizeScenario(savedScenario, rules)
+      setScenarios((current) => current.map((scenario) => (scenario.id === normalized.id ? normalized : scenario)))
+      setLoadedScenarioIds((current) => (current.includes(normalized.id) ? current : [normalized.id, ...current]))
     },
   })
 
@@ -161,10 +197,10 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       return (await response.json()).scenario as SimulatorScenarioDto
     },
     onSuccess: (createdScenario) => {
-      const normalized = normalizeScenario(createdScenario, deps.rules)
-      deps.setScenarios((current) => [normalized, ...current])
-      deps.setActiveScenarioId(normalized.id)
-      syncBootstrapScenarios((current) => [normalized, ...current.filter((scenario) => scenario.id !== normalized.id)])
+      const normalized = normalizeScenario(createdScenario, rules)
+      setScenarios((current) => [normalized, ...current])
+      setActiveScenarioId(normalized.id)
+      setLoadedScenarioIds((current) => (current.includes(normalized.id) ? current : [normalized.id, ...current]))
     },
   })
 
@@ -177,13 +213,13 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       return scenarioId
     },
     onSuccess: (scenarioId) => {
-      deps.setScenarios((current) => {
+      setScenarios((current) => {
         const nextScenarios = current.filter((scenario) => scenario.id !== scenarioId)
-        deps.setActiveScenarioId((currentId) => {
+        setActiveScenarioId((currentId) => {
           if (currentId !== scenarioId) return currentId
           return nextScenarios[0]?.id || ''
         })
-        syncBootstrapScenarios((bootstrapScenarios) => bootstrapScenarios.filter((scenario) => scenario.id !== scenarioId))
+        setLoadedScenarioIds((current) => current.filter((loadedScenarioId) => loadedScenarioId !== scenarioId))
         return nextScenarios
       })
     },
@@ -193,7 +229,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
     if (!sessionAuthenticated) {
       const localBase = getBaseRecordFromLocalStorage()
       if (localBase) {
-        deps.setBaseRecord(localBase)
+        setBaseRecord(localBase)
       }
 
       if (!localStoreHasHydrated) {
@@ -201,8 +237,10 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       }
 
       if (localStoreScenarios.length) {
-        deps.setScenarios(localStoreScenarios.map((scenario) => normalizeScenario(scenario, localStoreRules || DEFAULT_SIMULATOR_RULES)))
-        deps.setActiveScenarioId((current) => {
+        const hydratedScenarios = localStoreScenarios.map((scenario) => normalizeScenario(scenario, localStoreRules || DEFAULT_SIMULATOR_RULES))
+        setScenarios(hydratedScenarios)
+        setLoadedScenarioIds(hydratedScenarios.map((scenario) => scenario.id))
+        setActiveScenarioId((current) => {
           const preferredScenarioIds = [current, localStoreActiveScenarioId]
 
           for (const preferredScenarioId of preferredScenarioIds) {
@@ -215,46 +253,31 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
         })
       }
 
-      deps.setRules(localStoreRules || DEFAULT_SIMULATOR_RULES)
+      setRules(localStoreRules || DEFAULT_SIMULATOR_RULES)
       lastLocalSavedSnapshotRef.current = JSON.stringify({
         scenarios: localStoreScenarios,
         activeScenarioId: localStoreActiveScenarioId,
         rules: localStoreRules || DEFAULT_SIMULATOR_RULES,
       })
-      deps.setHydratedLocal(true)
+      setHydratedLocal(true)
     }
   }, [
-    deps.setActiveScenarioId,
-    deps.setBaseRecord,
-    deps.setHydratedLocal,
-    deps.setRules,
-    deps.setScenarios,
     localStoreActiveScenarioId,
     localStoreHasHydrated,
     localStoreRules,
     localStoreScenarios,
+    setActiveScenarioId,
+    setBaseRecord,
+    setHydratedLocal,
+    setRules,
+    setScenarios,
+    setLoadedScenarioIds,
     sessionAuthenticated,
   ])
 
   useEffect(() => {
-    if (sessionAuthenticated && baseQuery.data) {
-      deps.setBaseRecord(baseQuery.data.baseRecord)
-      deps.setScenarios(baseQuery.data.scenarios.map((scenario) => normalizeScenario(scenario, baseQuery.data.rules)))
-      deps.setRules(baseQuery.data.rules)
-      deps.setActiveScenarioId((current) => {
-        if (current && baseQuery.data.scenarios.some((scenario) => scenario.id === current)) {
-          return current
-        }
-
-        return baseQuery.data.scenarios[0]?.id || ''
-      })
-      deps.setHydratedLocal(true)
-    }
-  }, [baseQuery.data, sessionAuthenticated])
-
-  useEffect(() => {
-    if (sessionAuthenticated || !deps.hydratedLocal) {
-      deps.setIsLocalAutosaving(false)
+    if (sessionAuthenticated || !hydratedLocal) {
+      setIsLocalAutosaving(false)
       if (localAutosaveTimeoutRef.current) {
         window.clearTimeout(localAutosaveTimeoutRef.current)
         localAutosaveTimeoutRef.current = null
@@ -265,7 +288,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
     const currentSnapshot = buildLocalSnapshot()
 
     if (currentSnapshot === lastLocalSavedSnapshotRef.current) {
-      deps.setIsLocalAutosaving(false)
+      setIsLocalAutosaving(false)
       if (localAutosaveTimeoutRef.current) {
         window.clearTimeout(localAutosaveTimeoutRef.current)
         localAutosaveTimeoutRef.current = null
@@ -273,7 +296,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       return
     }
 
-    deps.setIsLocalAutosaving(true)
+    setIsLocalAutosaving(true)
 
     if (localAutosaveTimeoutRef.current) {
       window.clearTimeout(localAutosaveTimeoutRef.current)
@@ -283,12 +306,12 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
       localAutosaveTimeoutRef.current = null
       const snapshotToSave = buildLocalSnapshot()
       setLocalStoreSnapshot({
-        scenarios: deps.scenarios,
-        activeScenarioId: deps.activeScenarioId,
-        rules: deps.rules,
+        scenarios,
+        activeScenarioId,
+        rules,
       })
       lastLocalSavedSnapshotRef.current = snapshotToSave
-      deps.setIsLocalAutosaving(false)
+      setIsLocalAutosaving(false)
     }, 2000)
 
     return () => {
@@ -296,7 +319,7 @@ export function useSimulatorData(initialBootstrap: SimulatorBootstrap, sessionAu
         window.clearTimeout(localAutosaveTimeoutRef.current)
       }
     }
-  }, [deps.scenarios, deps.activeScenarioId, deps.rules, deps.hydratedLocal, sessionAuthenticated, setLocalStoreSnapshot])
+  }, [activeScenarioId, buildLocalSnapshot, hydratedLocal, rules, scenarios, sessionAuthenticated, setIsLocalAutosaving, setLocalStoreSnapshot])
 
-  return { saveMutation, createMutation, deleteMutation }
+  return { saveMutation, createMutation, deleteMutation, loadScenarioById }
 }

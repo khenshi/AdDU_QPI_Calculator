@@ -95,8 +95,47 @@ export const serializeScenario = (scenario: ScenarioWithRelations): SimulatorSce
   updatedAt: toIsoString(scenario.updatedAt),
 })
 
-export const getSimulatorBootstrap = async (userId: string) => {
-  const [progress, scenarios] = await Promise.all([
+type ScenarioPreview = {
+  id: string
+  userId: string
+  baseProgressId: string | null
+  name: string
+  description: string | null
+  status: SimulatorScenarioDto['status']
+  createdAt: Date | string
+  updatedAt: Date | string
+}
+
+const serializeScenarioPreview = (scenario: ScenarioPreview): SimulatorScenarioDto => ({
+  id: scenario.id,
+  userId: scenario.userId,
+  baseProgressId: scenario.baseProgressId,
+  name: scenario.name,
+  description: scenario.description,
+  status: scenario.status,
+  settings: DEFAULT_SIMULATOR_RULES,
+  metadata: {},
+  projectedGrades: [],
+  futurePlans: [],
+  targetPlan: null,
+  createdAt: toIsoString(scenario.createdAt),
+  updatedAt: toIsoString(scenario.updatedAt),
+})
+
+export const getSimulatorScenarioById = async (userId: string, scenarioId: string) => {
+  const scenario = await prisma.simulationScenario.findFirst({
+    where: { id: scenarioId, userId },
+    include: {
+      projections: true,
+      plans: true,
+    },
+  })
+
+  return scenario ? serializeScenario(scenario) : null
+}
+
+export const getSimulatorBootstrap = async (userId: string, scenarioId?: string | null) => {
+  const [progress, scenarioPreviews] = await Promise.all([
     prisma.userProgress.findFirst({
       where: { userId },
       orderBy: { updatedAt: 'desc' },
@@ -104,15 +143,26 @@ export const getSimulatorBootstrap = async (userId: string) => {
     prisma.simulationScenario.findMany({
       where: { userId },
       orderBy: { updatedAt: 'desc' },
-      include: {
-        projections: true,
-        plans: true,
+      select: {
+        id: true,
+        userId: true,
+        baseProgressId: true,
+        name: true,
+        description: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
       },
     }),
   ])
 
-  const progressSubjects = progress
-    ? await prisma.userProgressSubject.findMany({
+  const selectedScenarioId =
+    (scenarioId && scenarioPreviews.some((scenario) => scenario.id === scenarioId) ? scenarioId : null) ||
+    scenarioPreviews[0]?.id ||
+    null
+
+  const progressSubjectsPromise = progress
+    ? prisma.userProgressSubject.findMany({
         where: { progressId: progress.id },
         orderBy: { orderIndex: 'asc' },
         include: {
@@ -123,7 +173,11 @@ export const getSimulatorBootstrap = async (userId: string) => {
           },
         },
       })
-    : []
+    : Promise.resolve([])
+
+  const selectedScenarioPromise = selectedScenarioId ? getSimulatorScenarioById(userId, selectedScenarioId) : Promise.resolve(null)
+
+  const [progressSubjects, selectedScenario] = await Promise.all([progressSubjectsPromise, selectedScenarioPromise])
 
   const baseRecord = progress
     ? buildAcademicRecordFromProgress(
@@ -150,7 +204,12 @@ export const getSimulatorBootstrap = async (userId: string) => {
 
   return {
     baseRecord,
-    scenarios: scenarios.map(serializeScenario),
+    scenarios: [
+      ...(selectedScenario ? [selectedScenario] : []),
+      ...scenarioPreviews
+        .filter((scenario) => scenario.id !== selectedScenarioId)
+        .map(serializeScenarioPreview),
+    ],
     progress,
   }
 }

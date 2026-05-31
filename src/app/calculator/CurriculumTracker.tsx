@@ -42,6 +42,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   const yearRef = useRef<HTMLDivElement>(null)
   const autosaveTimeoutRef = useRef<number | null>(null)
   const lastSavedPayloadRef = useRef('')
+  const saveInFlightRef = useRef(false)
 
   const savePayload = useMemo(
     () =>
@@ -54,6 +55,8 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   )
 
   const handleSaveProgress = useCallback(async () => {
+    if (saveInFlightRef.current) return
+
     if (!session) {
       localStorage.setItem('pending_save', 'true')
       signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
@@ -61,6 +64,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
     }
 
     setIsSaving(true)
+    saveInFlightRef.current = true
     try {
       const res = await fetch('/api/progress', {
         method: 'POST',
@@ -82,6 +86,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
       alert('An error occurred while saving.')
     } finally {
       setIsSaving(false)
+      saveInFlightRef.current = false
     }
   }, [savePayload, session, store.programName, store.presetId, store.subjects])
 
@@ -131,7 +136,9 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
       }
     }
 
-    setIsAutosaveReady(true)
+    const readyTimeout = window.setTimeout(() => {
+      setIsAutosaveReady(true)
+    }, 0)
 
     const handleClickOutside = (event: MouseEvent) => {
       if (yearRef.current && !yearRef.current.contains(event.target as Node)) {
@@ -139,13 +146,16 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    return () => {
+      window.clearTimeout(readyTimeout)
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
   }, [initialData, session, searchParams, handleSaveProgress, router, store])
 
   useEffect(() => {
     if (!isAutosaveReady) return
 
-    if (!session) {
+    if (!session || isSaving) {
       if (autosaveTimeoutRef.current) {
         window.clearTimeout(autosaveTimeoutRef.current)
         autosaveTimeoutRef.current = null
@@ -174,7 +184,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
         window.clearTimeout(autosaveTimeoutRef.current)
       }
     }
-  }, [handleSaveProgress, isAutosaveReady, savePayload, session])
+  }, [handleSaveProgress, isAutosaveReady, isSaving, savePayload, session])
 
   const subjects = store.subjects
 

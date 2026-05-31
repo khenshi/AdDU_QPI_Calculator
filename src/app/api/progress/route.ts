@@ -151,7 +151,10 @@ export async function POST(req: Request) {
       where: {
         userId: session.user.id,
         coursePresetId: presetId || null,
-      }
+      },
+      select: {
+        id: true,
+      },
     })
 
     const progress = await prisma.$transaction(async (tx) => {
@@ -212,6 +215,13 @@ export async function GET(req: Request) {
     const progress = await prisma.userProgress.findFirst({
       where: { userId: session.user.id },
       orderBy: { updatedAt: 'desc' },
+      select: {
+        id: true,
+        programName: true,
+        coursePresetId: true,
+        updatedAt: true,
+        data: true,
+      },
     })
 
     const subjects = progress

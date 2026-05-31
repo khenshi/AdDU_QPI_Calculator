@@ -28,7 +28,10 @@ export default async function CalculatorPage({
   searchParams: Promise<{ presetId?: string; new?: string }>
 }) {
   const { presetId, new: isNew } = await searchParams
-  const session = await getServerSession(authOptions)
+  const [session, preset] = await Promise.all([
+    getServerSession(authOptions),
+    isNew === 'true' || !presetId ? Promise.resolve(null) : getPresetById(presetId),
+  ])
 
   let initialData: CurriculumTrackerInitialData | null = null
 
@@ -145,8 +148,6 @@ export default async function CalculatorPage({
 
     // 2. Fallback to default preset if no saved progress or not logged in
     if (!initialData) {
-      const preset = await getPresetById(presetId)
-
       if (preset) {
         const presetLinks = await resolvePresetSubjectLinks(preset.programName, preset.yearVersion)
         initialData = {

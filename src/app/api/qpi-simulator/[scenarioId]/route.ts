@@ -6,6 +6,7 @@ import { Prisma } from '@prisma/client'
 import { handleApiError } from '@/lib/errors'
 import { simulatorScenarioUpdateSchema } from '@/lib/simulator/schemas'
 import type { FutureSemesterPlan, SimulationSubjectOverride } from '@/lib/simulator/types'
+import { getSimulatorScenarioById } from '@/lib/simulator/server'
 
 const toJsonInput = (value: unknown) => value as Prisma.InputJsonValue
 
@@ -197,6 +198,27 @@ export async function PATCH(req: Request, context: { params: Promise<{ scenarioI
     })
   } catch (error) {
     return handleApiError(error, 'PATCH /api/qpi-simulator/[scenarioId]')
+  }
+}
+
+export async function GET(_req: Request, context: { params: Promise<{ scenarioId: string }> }) {
+  try {
+    const session = await getServerSession(authOptions)
+
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { scenarioId } = await context.params
+    const scenario = await getSimulatorScenarioById(session.user.id, scenarioId)
+
+    if (!scenario) {
+      return NextResponse.json({ error: 'Scenario not found' }, { status: 404 })
+    }
+
+    return NextResponse.json({ scenario })
+  } catch (error) {
+    return handleApiError(error, 'GET /api/qpi-simulator/[scenarioId]')
   }
 }
 

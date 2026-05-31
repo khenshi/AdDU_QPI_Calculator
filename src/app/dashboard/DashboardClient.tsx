@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { ArrowRight, BookOpen, Calendar, GraduationCap, Plus } from 'lucide-react'
+import { ArrowRight, BookOpen, Calendar, GraduationCap } from 'lucide-react'
 import { DashboardHonorsWidget } from '@/components/dashboard/DashboardHonorsWidget'
 import { DashboardSimulationsWidget } from '@/components/dashboard/DashboardSimulationsWidget'
 import { DashboardQpiWidget } from '@/components/dashboard/DashboardQpiWidget'
@@ -171,57 +171,52 @@ export function DashboardClient() {
       setIsLoading(true)
 
       if (status === 'authenticated') {
+        const [progressResult, simulationsResult] = await Promise.allSettled([
+          fetch('/api/progress', { cache: 'no-store' }),
+          fetch('/api/qpi-simulator', { cache: 'no-store' }),
+        ])
+
         let nextProgress: DashboardProgress | null = null
         let nextSimulations: DashboardSimulation[] = []
 
-        try {
-          const response = await fetch('/api/progress', { cache: 'no-store' })
-          if (response.ok) {
-            const data = (await response.json()) as {
-              progress: {
-                id: string
-                programName?: string
-                coursePresetId?: string | null
-                updatedAt: string
-                data?: unknown
-                subjects?: RawProgressSubject[]
-              } | null
-            }
+        if (progressResult.status === 'fulfilled' && progressResult.value.ok) {
+          const data = (await progressResult.value.json()) as {
+            progress: {
+              id: string
+              programName?: string
+              coursePresetId?: string | null
+              updatedAt: string
+              data?: unknown
+              subjects?: RawProgressSubject[]
+            } | null
+          }
 
-            if (data.progress) {
-              const record = buildRecord(data.progress.id, data.progress.programName || 'Academic Record', data.progress.subjects)
+          if (data.progress) {
+            const record = buildRecord(data.progress.id, data.progress.programName || 'Academic Record', data.progress.subjects)
 
-              nextProgress = {
-                id: data.progress.id,
-                programName: data.progress.programName || 'Custom Program',
-                coursePresetId: data.progress.coursePresetId || null,
-                updatedAt: data.progress.updatedAt,
-                subjectsCount: record?.subjects.length || 0,
-                source: 'cloud',
-                record,
-              }
+            nextProgress = {
+              id: data.progress.id,
+              programName: data.progress.programName || 'Custom Program',
+              coursePresetId: data.progress.coursePresetId || null,
+              updatedAt: data.progress.updatedAt,
+              subjectsCount: record?.subjects.length || 0,
+              source: 'cloud',
+              record,
             }
           }
-        } catch {
-          nextProgress = null
         }
 
-        try {
-          const response = await fetch('/api/qpi-simulator', { cache: 'no-store' })
-          if (response.ok) {
-            const data = (await response.json()) as { scenarios?: SimulatorScenarioDto[] }
-            nextSimulations = normalizeSimulations(data.scenarios)
-          }
-        } catch {
-          nextSimulations = []
-        } finally {
-          if (!cancelled) {
-            setProgress(nextProgress)
-            setSimulations(nextSimulations)
-            setSimulationsSource('cloud')
-            setSimulationsUpdatedAt(getLatestUpdatedAt(nextSimulations))
-            setIsLoading(false)
-          }
+        if (simulationsResult.status === 'fulfilled' && simulationsResult.value.ok) {
+          const data = (await simulationsResult.value.json()) as { scenarios?: SimulatorScenarioDto[] }
+          nextSimulations = normalizeSimulations(data.scenarios)
+        }
+
+        if (!cancelled) {
+          setProgress(nextProgress)
+          setSimulations(nextSimulations)
+          setSimulationsSource('cloud')
+          setSimulationsUpdatedAt(getLatestUpdatedAt(nextSimulations))
+          setIsLoading(false)
         }
         return
       }

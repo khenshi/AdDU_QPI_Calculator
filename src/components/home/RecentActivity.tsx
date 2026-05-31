@@ -19,23 +19,28 @@ export function RecentActivity({ serverRecent }: { serverRecent: ServerRecent })
     // If we already have server recent, don't bother with local storage
     if (serverRecent) return
 
-    const saved = localStorage.getItem('addu-qpi-storage') // Use the zustand storage key
-    if (saved) {
+    const schedule = window.requestIdleCallback || ((callback: IdleRequestCallback) => window.setTimeout(() => callback({ didTimeout: false, timeRemaining: () => 0 }), 1))
+    const cancel = window.cancelIdleCallback || window.clearTimeout
+
+    const handle = schedule(() => {
+      const saved = localStorage.getItem('addu-qpi-storage') // Use the zustand storage key
+      if (!saved) return
+
       try {
         const parsed = JSON.parse(saved)
         if (parsed.state?.subjects?.length > 0) {
-          requestAnimationFrame(() => {
-            setRecent({
-              id: parsed.state.presetId || '',
-              name: parsed.state.programName || 'Custom Program',
-              isServer: false,
-            })
+          setRecent({
+            id: parsed.state.presetId || '',
+            name: parsed.state.programName || 'Custom Program',
+            isServer: false,
           })
         }
       } catch (e) {
-        console.error("Failed to parse local storage", e)
+        console.error('Failed to parse local storage', e)
       }
-    }
+    })
+
+    return () => cancel(handle)
   }, [serverRecent])
 
   if (!recent) return null

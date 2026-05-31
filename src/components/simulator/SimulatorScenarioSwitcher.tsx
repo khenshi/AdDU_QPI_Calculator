@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, PencilLine, Plus, Trash2 } from 'lucide-react'
+import { Check, ChevronDown, Loader2, PencilLine, Plus, Trash2 } from 'lucide-react'
 import type { SimulatorScenarioDto } from '@/lib/simulator/types'
 import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
 
@@ -18,10 +18,10 @@ type Props = {
   onCreateScenario: (name: string) => void
   onRenameScenario: (scenarioId: string, name: string) => void
   onDeleteScenario: (scenarioId: string) => void
-  scenarioSummaries: Record<string, ScenarioSummary>
+  isLoading?: boolean
 }
 
-export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelectScenario, onCreateScenario, onRenameScenario, onDeleteScenario, scenarioSummaries }: Props) {
+export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelectScenario, onCreateScenario, onRenameScenario, onDeleteScenario, isLoading = false }: Props) {
   const [isOpen, setIsOpen] = useState(false)
   const [dialogMode, setDialogMode] = useState<'create' | 'edit' | null>(null)
   const [dialogScenario, setDialogScenario] = useState<SimulatorScenarioDto | null>(null)
@@ -85,7 +85,8 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
           <button
             type="button"
             onClick={() => setIsOpen((current) => !current)}
-            className="flex w-full items-center justify-between gap-2 rounded-2xl border border-border bg-background px-3 py-2.5 text-left transition-all hover:border-primary/30 hover:bg-primary/5"
+            disabled={isLoading}
+            className="flex w-full items-center justify-between gap-2 rounded-2xl border border-border bg-background px-3 py-2.5 text-left transition-all hover:border-primary/30 hover:bg-primary/5 disabled:cursor-wait disabled:opacity-80"
             aria-haspopup="listbox"
             aria-expanded={isOpen}
           >
@@ -98,14 +99,13 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                 )}
               </div>
             </div>
-            <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            {isLoading ? <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-primary" /> : <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} />}
           </button>
 
           {isOpen && (
             <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-2xl border border-border bg-background shadow-[0_24px_80px_-48px_rgba(0,0,0,0.45)]">
               <div className="max-h-72 overflow-auto p-1.5">
                 {scenarios.map((scenario) => {
-                  const summary = scenarioSummaries[scenario.id] || { projectedQpi: 0, projectedUnits: 0, honors: [] }
                   const isActive = scenario.id === activeScenarioId
 
                   return (
@@ -119,7 +119,8 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                           onSelectScenario(scenario.id)
                           setIsOpen(false)
                         }}
-                        className="min-w-0 flex-1 text-left"
+                        disabled={isLoading}
+                        className="min-w-0 flex-1 text-left disabled:cursor-wait"
                         aria-label={`Select ${scenario.name}`}
                       >
                         <div className="flex items-center gap-2">
@@ -136,7 +137,8 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                           setDialogScenario(scenario)
                           setIsOpen(false)
                         }}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                        disabled={isLoading}
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:cursor-wait disabled:opacity-70"
                         aria-label={`Edit ${scenario.name}`}
                         title={`Edit ${scenario.name}`}
                       >
@@ -149,7 +151,8 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
                           setDeletingScenario(scenario)
                           setIsOpen(false)
                         }}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-red-300 hover:bg-red-500/5 hover:text-red-600"
+                        disabled={isLoading}
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-all hover:border-red-300 hover:bg-red-500/5 hover:text-red-600 disabled:cursor-wait disabled:opacity-70"
                         aria-label={`Delete ${scenario.name}`}
                         title={`Delete ${scenario.name}`}
                       >
@@ -170,7 +173,8 @@ export function SimulatorScenarioSwitcher({ scenarios, activeScenarioId, onSelec
             setDialogScenario(null)
             setIsOpen(false)
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-background px-3 py-2.5 text-sm font-bold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary sm:min-w-32"
+          disabled={isLoading}
+          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-background px-3 py-2.5 text-sm font-bold text-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary disabled:cursor-wait disabled:opacity-70 sm:min-w-32"
         >
           <Plus className="h-3.5 w-3.5" />
           Add
