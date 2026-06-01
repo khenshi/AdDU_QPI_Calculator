@@ -24,7 +24,7 @@ type HonorPreset = {
   minUnits: number
 }
 
-const isUngradedSubject = (subject: AcademicSubject) => !subject.grade || subject.grade === 'WP' || subject.grade === 'No Grade'
+const isRemainingUnitSubject = (subject: AcademicSubject) => !subject.grade || subject.grade === 'No Grade'
 
 export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const [targetScope, setTargetScope] = useState<Scope>('cumulative')
@@ -54,7 +54,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   )
   const scopeSubjects = targetScope === 'semestral' ? semSubjects : targetScope === 'yearly' ? yearSubjects : subjects
   const predictionSubjects = useMemo(
-    () => scopeSubjects.filter((subject) => isUngradedSubject(subject) && !isExcludedFromQPI(subject)),
+    () => scopeSubjects.filter((subject) => isRemainingUnitSubject(subject) && !isExcludedFromQPI(subject)),
     [scopeSubjects]
   )
 
@@ -69,16 +69,14 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const targetMetrics = targetScope === 'semestral' ? semMetrics : targetScope === 'yearly' ? yearMetrics : cumulativeMetrics
   const selectedTermMetrics = semMetrics
   const targetTotalUnits = targetScope === 'semestral' ? semTotalUnits : targetScope === 'yearly' ? yearTotalUnits : cumulativeTotalUnits
-  const targetGradedUnits = targetScope === 'semestral' ? semMetrics.totalUnits : targetScope === 'yearly' ? yearMetrics.totalUnits : cumulativeMetrics.totalUnits
-
-  const defaultRemainingUnits = useMemo(
-    () => Math.max(targetTotalUnits - targetGradedUnits, 0),
-    [targetGradedUnits, targetTotalUnits]
+  const remainingUnitsByScope = useMemo(
+    () => predictionSubjects.reduce((total, subject) => total + subject.units, 0),
+    [predictionSubjects]
   )
 
   const effectiveRemainingUnits = targetScope === 'semestral'
-    ? predictionSubjects.reduce((total, subject) => total + subject.units, 0)
-    : Number(remainingUnitsInput || defaultRemainingUnits) || 0
+    ? remainingUnitsByScope
+    : Number(remainingUnitsInput || remainingUnitsByScope) || 0
 
   const targetAnalysis: TargetAnalysis | null = useMemo(() => {
     const targetQpi = Number(targetInput) || 0
@@ -106,7 +104,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
 
   const availableYearLabel = availableYears.length ? `Year ${resolvedActiveYear}` : 'Year 1'
 
-  const remainingUnitsValue = targetScope === 'semestral' ? String(effectiveRemainingUnits) : remainingUnitsInput || String(defaultRemainingUnits)
+  const remainingUnitsValue = targetScope === 'semestral' ? String(remainingUnitsByScope) : remainingUnitsInput || String(remainingUnitsByScope)
 
   const predictableSubjectsCount = predictionSubjects.length
   const isAchievable = targetAnalysis?.achievable ?? false
@@ -313,10 +311,9 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
                 </p>
               </div>
               <div className="flex flex-col items-center justify-center py-1 text-center">
-                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">QPI gap to goal</p>
-                <p className={`mt-1 text-xl font-black sm:text-2xl ${targetAnalysis.deltaToTarget >= 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
-                  {targetAnalysis.deltaToTarget > 0 ? '+' : ''}
-                  {targetAnalysis.deltaToTarget.toFixed(2)}
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Highest possible QPI</p>
+                <p className="mt-1 text-xl font-black text-foreground sm:text-2xl">
+                  {targetAnalysis.bestCaseQpi.toFixed(2)}
                 </p>
               </div>
               <div className="flex flex-col items-center justify-center py-1 text-center">

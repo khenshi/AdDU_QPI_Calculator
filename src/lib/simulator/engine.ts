@@ -173,6 +173,7 @@ export const calculateTargetAnalysis = (
   remainingUnits: number,
   rules: SimulatorRules,
 ): TargetAnalysis => {
+
   if (remainingUnits <= 0) {
     return {
       requiredAverage: 0,
@@ -184,11 +185,11 @@ export const calculateTargetAnalysis = (
     }
   }
 
-  const requiredAverage = ((targetQpi * (current.totalUnits + remainingUnits)) - current.weightedPoints) / remainingUnits
-  const bestCaseWeighted = current.weightedPoints + remainingUnits * 4
-  const worstCaseWeighted = current.weightedPoints + remainingUnits * 0
-  const bestCaseQpi = round(bestCaseWeighted / (current.totalUnits + remainingUnits), rules.precision)
-  const worstCaseQpi = round(worstCaseWeighted / (current.totalUnits + remainingUnits), rules.precision)
+  const requiredAverage = ((targetQpi * current.totalUnits) - current.gradePoints) / remainingUnits
+  const bestCaseWeighted = (current.totalUnits - remainingUnits) * current.qpi + remainingUnits * 4
+  const worstCaseWeighted = (current.totalUnits - remainingUnits) * current.qpi + remainingUnits * 0
+  const bestCaseQpi = round(bestCaseWeighted / current.totalUnits, rules.precision)
+  const worstCaseQpi = round(worstCaseWeighted / current.totalUnits, rules.precision)
 
   let difficulty: DifficultyLevel = 'Nearly Impossible'
   if (requiredAverage <= 2.5) difficulty = 'Easy'
