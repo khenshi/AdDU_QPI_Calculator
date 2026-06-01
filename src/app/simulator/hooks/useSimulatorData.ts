@@ -6,6 +6,7 @@ import { useMutation } from '@tanstack/react-query'
 import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
 import type { AcademicRecord, SimulatorRules, SimulatorScenarioDto } from '@/lib/simulator/types'
 import { calculateMetrics } from '@/lib/simulator/engine'
+import type { Grade } from '@/store/useCurriculumStore'
 import { useSimulatorLocalStore } from '@/store/useSimulatorLocalStore'
 
 type PersistedSubject = {
@@ -24,6 +25,13 @@ type PersistedCurriculumStorage = {
     programName?: string
     subjects?: PersistedSubject[]
   }
+}
+
+const VALID_GRADES: readonly Grade[] = ['A', 'B+', 'B', 'C+', 'C', 'D', 'F', 'FD', 'WP', 'No Grade', '']
+
+const toGrade = (value?: string): Grade | '' => {
+  if (!value) return ''
+  return VALID_GRADES.includes(value as Grade) ? (value as Grade) : ''
 }
 
 const normalizeScenario = (scenario: SimulatorScenarioDto, rules: SimulatorRules = DEFAULT_SIMULATOR_RULES): SimulatorScenarioDto => ({
@@ -59,17 +67,21 @@ const getBaseRecordFromLocalStorage = (): AcademicRecord | null => {
 
     if (!subjects.length) return null
 
-    const normalizedSubjects: AcademicRecord['subjects'] = subjects.map((subject) => ({
-      id: subject.id,
-      code: subject.code || subject.id,
-      name: subject.name || 'Subject',
-      units: Number(subject.units) || 0,
-      grade: subject.grade || '',
-      yearLevel: Number(subject.yearLevel) || 1,
-      semester: Number(subject.semester) || 1,
-      completed: Boolean(subject.grade),
-      attemptGroup: subject.code || subject.id,
-    }))
+    const normalizedSubjects: AcademicRecord['subjects'] = subjects.map((subject) => {
+      const grade = toGrade(subject.grade)
+
+      return {
+        id: subject.id,
+        code: subject.code || subject.id,
+        name: subject.name || 'Subject',
+        units: Number(subject.units) || 0,
+        grade,
+        yearLevel: Number(subject.yearLevel) || 1,
+        semester: Number(subject.semester) || 1,
+        completed: Boolean(grade),
+        attemptGroup: subject.code || subject.id,
+      }
+    })
 
     const metrics = calculateMetrics(normalizedSubjects, DEFAULT_SIMULATOR_RULES)
 

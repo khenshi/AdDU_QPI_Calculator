@@ -101,7 +101,7 @@ type ScenarioPreview = {
   baseProgressId: string | null
   name: string
   description: string | null
-  status: SimulatorScenarioDto['status']
+  status: string
   createdAt: Date | string
   updatedAt: Date | string
 }
@@ -112,7 +112,7 @@ const serializeScenarioPreview = (scenario: ScenarioPreview): SimulatorScenarioD
   baseProgressId: scenario.baseProgressId,
   name: scenario.name,
   description: scenario.description,
-  status: scenario.status,
+  status: scenario.status as SimulatorScenarioDto['status'],
   settings: DEFAULT_SIMULATOR_RULES,
   metadata: {},
   projectedGrades: [],
