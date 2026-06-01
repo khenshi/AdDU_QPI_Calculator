@@ -3,8 +3,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { gradeLabel, gradeOptions } from '@/lib/simulator/ui'
+import { calculateTargetAnalysis } from '@/lib/simulator/engine'
 import type { AcademicSubject, GradeScaleEntry, QpiMetrics, SimulatorRules } from '@/lib/simulator/types'
 import type { Grade } from '@/store/useCurriculumStore'
 
@@ -36,6 +37,21 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
   const [predictions, setPredictions] = useState<Record<string, Grade | ''>>({})
 
   const ungradedSubjects = useMemo(() => subjects.filter(isUngradedSubject), [subjects])
+  const totalRemainingUnits = useMemo(
+    () => ungradedSubjects.reduce((sum, subject) => sum + subject.units, 0),
+    [ungradedSubjects]
+  )
+  const gradedUnits = useMemo(
+    () => currentMetrics.totalUnits - totalRemainingUnits,
+    [currentMetrics.totalUnits, totalRemainingUnits]
+  )
+
+  const predictedUnits = useMemo(
+    () => ungradedSubjects.reduce((sum, subject) => (predictions[subject.id] ? sum + subject.units : sum), 0),
+    [predictions, ungradedSubjects]
+  )
+
+  const gradedPlusPredictedUnits = useMemo(() => gradedUnits + predictedUnits, [gradedUnits, predictedUnits])
 
   const predictedSubjects = useMemo(
     () =>
@@ -47,37 +63,44 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
   )
 
   const projectedMetrics = useMemo(() => {
-    const addedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
+    const predictedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
       const selectedGrade = predictions[subject.id]
       return sum + (selectedGrade ? subject.units * getPoints(selectedGrade, rules.gradingScale) : 0)
     }, 0)
-    const totalUnits = currentMetrics.totalUnits
-    const weightedPoints = currentMetrics.weightedPoints + addedWeightedPoints
+    const totalUnitsAll = currentMetrics.totalUnits
+    const currentWeightedPoints = totalUnitsAll * currentMetrics.qpi
+    const projectedWeightedPoints = currentWeightedPoints + predictedWeightedPoints
+
     return {
       ...currentMetrics,
-      qpi: totalUnits > 0 ? roundTo(weightedPoints / totalUnits, rules.precision) : 0,
-      totalUnits: roundTo(totalUnits, rules.precision),
-      weightedPoints: roundTo(weightedPoints, rules.precision),
+      qpi: totalUnitsAll > 0 ? roundTo(projectedWeightedPoints / totalUnitsAll, rules.precision) : 0,
+      totalUnits: roundTo(totalUnitsAll, rules.precision),
+      weightedPoints: roundTo(projectedWeightedPoints, rules.precision),
     }
-  }, [currentMetrics, predictions, rules.gradingScale, rules.precision, ungradedSubjects])
+  }, [currentMetrics, predictions, rules.gradingScale, rules.precision, totalRemainingUnits, ungradedSubjects])
 
-  const bestCaseMetrics = useMemo(() => {
-    const addedWeightedPoints = ungradedSubjects.reduce((sum, subject) => sum + subject.units * 4, 0)
-    const totalUnits = currentMetrics.totalUnits
-    const weightedPoints = currentMetrics.weightedPoints + addedWeightedPoints
+  const bestCaseQpiWithPredictions = useMemo(() => {
+    const predictedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
+      const selectedGrade = predictions[subject.id]
+      return sum + (selectedGrade ? subject.units * getPoints(selectedGrade, rules.gradingScale) : 0)
+    }, 0)
+    const unpredictedUnits = Math.max(totalRemainingUnits - predictedUnits, 0)
+    const totalUnitsAll = currentMetrics.totalUnits
+    const currentWeightedPoints = totalUnitsAll * currentMetrics.qpi
+    const bestCaseWeightedPoints = currentWeightedPoints + predictedWeightedPoints + unpredictedUnits * 4
 
-    return {
-      qpi: totalUnits > 0 ? roundTo(weightedPoints / totalUnits, rules.precision) : 0,
-      totalUnits,
-      weightedPoints,
-    }
-  }, [currentMetrics, rules.precision, ungradedSubjects])
+    return totalUnitsAll > 0 ? roundTo(bestCaseWeightedPoints / totalUnitsAll, rules.precision) : 0
+  }, [currentMetrics, predictedUnits, predictions, rules.gradingScale, rules.precision, totalRemainingUnits, ungradedSubjects])
+
+  const targetAnalysis = useMemo(() => {
+    return calculateTargetAnalysis(projectedMetrics, targetQpi, totalRemainingUnits, rules)
+  }, [projectedMetrics, totalRemainingUnits, rules, targetQpi])
 
   const selectedPredictionCount = useMemo(
     () => ungradedSubjects.filter((subject) => Boolean(predictions[subject.id])).length,
     [predictions, ungradedSubjects]
   )
-  const isTargetStillPossible = bestCaseMetrics.qpi >= targetQpi
+  const isTargetStillPossible = bestCaseQpiWithPredictions >= targetQpi
   const missingPredictions = Math.max(ungradedSubjects.length - selectedPredictionCount, 0)
   const portalContainer = typeof document === 'undefined' ? null : document.body
 

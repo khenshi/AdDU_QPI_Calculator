@@ -78,6 +78,7 @@ const applyRetakeRule = (subjects: AcademicRecord['subjects'], retakeMode: Simul
 
 export const calculateMetrics = (subjects: AcademicRecord['subjects'], rules: SimulatorRules): QpiMetrics => {
   const resolvedSubjects = applyRetakeRule(subjects, rules.retakeMode)
+  let overallTotalUnits = 0
   let totalUnitsScaled = 0
   let weightedPointsScaled = 0
   let gradePointsTotal = 0
@@ -87,6 +88,8 @@ export const calculateMetrics = (subjects: AcademicRecord['subjects'], rules: Si
     // Exclude ASF subjects from simulator QPI calculations
     if (isExcludedFromQPI(subject)) return
     if (subject.grade === 'WP') return
+
+    overallTotalUnits += subject.units
 
     const points = subject.grade ? scaleToPoints(subject.grade, rules.gradingScale) : 0
     if (points === null) return
@@ -103,8 +106,8 @@ export const calculateMetrics = (subjects: AcademicRecord['subjects'], rules: Si
     }
   })
 
-  const qpi = totalUnitsScaled === 0 ? 0 : round(weightedPointsScaled / totalUnitsScaled / 1000, rules.precision)
-  const totalUnits = round(totalUnitsScaled / 1000, rules.precision)
+  const qpi = overallTotalUnits === 0 ? 0 : round((weightedPointsScaled / 1_000_000) / overallTotalUnits, rules.precision)
+  const totalUnits = round(overallTotalUnits, rules.precision)
   const weightedPoints = round(weightedPointsScaled / 1_000_000, rules.precision)
 
   return {
@@ -174,6 +177,12 @@ export const calculateTargetAnalysis = (
   rules: SimulatorRules,
 ): TargetAnalysis => {
 
+  const requiredAverage = ((targetQpi * current.totalUnits) - current.gradePoints) / remainingUnits
+  const bestCaseWeighted = (current.totalUnits * current.qpi) + remainingUnits * 4
+  const worstCaseWeighted = (current.totalUnits - remainingUnits) * current.qpi + remainingUnits * 0
+  const bestCaseQpi = round(bestCaseWeighted / current.totalUnits, rules.precision)
+  const worstCaseQpi = round(worstCaseWeighted / current.totalUnits, rules.precision)
+
   if (remainingUnits <= 0) {
     return {
       requiredAverage: 0,
@@ -185,12 +194,6 @@ export const calculateTargetAnalysis = (
     }
   }
 
-  const requiredAverage = ((targetQpi * current.totalUnits) - current.gradePoints) / remainingUnits
-  const bestCaseWeighted = (current.totalUnits - remainingUnits) * current.qpi + remainingUnits * 4
-  const worstCaseWeighted = (current.totalUnits - remainingUnits) * current.qpi + remainingUnits * 0
-  const bestCaseQpi = round(bestCaseWeighted / current.totalUnits, rules.precision)
-  const worstCaseQpi = round(worstCaseWeighted / current.totalUnits, rules.precision)
-
   let difficulty: DifficultyLevel = 'Nearly Impossible'
   if (requiredAverage <= 2.5) difficulty = 'Easy'
   else if (requiredAverage <= 3) difficulty = 'Moderate'
@@ -198,7 +201,7 @@ export const calculateTargetAnalysis = (
 
   return {
     requiredAverage: round(requiredAverage, rules.precision),
-    achievable: requiredAverage <= 4,
+    achievable: bestCaseQpi >= targetQpi,
     difficulty,
     bestCaseQpi,
     worstCaseQpi,
