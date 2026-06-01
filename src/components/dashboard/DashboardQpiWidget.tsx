@@ -313,8 +313,11 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
                 </p>
               </div>
               <div className="flex flex-col items-center justify-center py-1 text-center">
-                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Needed average per sem</p>
-                <p className="mt-1 text-xl font-black text-foreground sm:text-2xl">{targetAnalysis.requiredAverage.toFixed(2)}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">QPI gap to goal</p>
+                <p className={`mt-1 text-xl font-black sm:text-2xl ${targetAnalysis.deltaToTarget >= 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                  {targetAnalysis.deltaToTarget > 0 ? '+' : ''}
+                  {targetAnalysis.deltaToTarget.toFixed(2)}
+                </p>
               </div>
               <div className="flex flex-col items-center justify-center py-1 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Subjects to be predicted</p>

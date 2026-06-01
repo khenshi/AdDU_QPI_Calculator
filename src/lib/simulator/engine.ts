@@ -176,8 +176,8 @@ export const calculateTargetAnalysis = (
   if (remainingUnits <= 0) {
     return {
       requiredAverage: 0,
-      achievable: false,
-      difficulty: 'Nearly Impossible',
+      achievable: current.qpi >= targetQpi,
+      difficulty: current.qpi >= targetQpi ? 'Easy' : 'Nearly Impossible',
       bestCaseQpi: current.qpi,
       worstCaseQpi: current.qpi,
       deltaToTarget: round(targetQpi - current.qpi, rules.precision),
