@@ -7,6 +7,7 @@ import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown, Loader2 } from
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession, signIn } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
+import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
 
 export type CurriculumTrackerSubject = {
   id: string
@@ -39,6 +40,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   const [isMobileView, setIsMobileView] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
   )
+  const [pendingDeleteSubject, setPendingDeleteSubject] = useState<{ id: string; name: string } | null>(null)
   const yearRef = useRef<HTMLDivElement>(null)
   const autosaveTimeoutRef = useRef<number | null>(null)
   const lastSavedPayloadRef = useRef('')
@@ -218,6 +220,13 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
     })
   }
 
+  const handleConfirmDeleteSubject = () => {
+    if (!pendingDeleteSubject) return
+
+    store.removeSubject(pendingDeleteSubject.id)
+    setPendingDeleteSubject(null)
+  }
+
 
 
   return (
@@ -368,7 +377,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                   </select>
 
                   <button
-                    onClick={() => store.removeSubject(sub.id)}
+                    onClick={() => setPendingDeleteSubject({ id: sub.id, name: sub.name || 'this subject' })}
                     className="text-red-400 text-red-600 p-2 opacity-0 opacity-100 focus:opacity-100"
                   >
                     <Trash2 className="h-5 w-5" />
@@ -387,6 +396,17 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
           </button>
         </div>
       </div>
+
+      <ConfirmationModal
+        isOpen={pendingDeleteSubject !== null}
+        title="Delete subject?"
+        message={pendingDeleteSubject ? `This will permanently delete "${pendingDeleteSubject.name}" from your curriculum.` : 'This will permanently delete this subject from your curriculum.'}
+        confirmText="Delete"
+        cancelText="Cancel"
+        isDangerous={true}
+        onConfirm={handleConfirmDeleteSubject}
+        onCancel={() => setPendingDeleteSubject(null)}
+      />
 
       {/* Fixed Bottom Bar Dashboard */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
