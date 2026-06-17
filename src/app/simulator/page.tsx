@@ -10,6 +10,6 @@ export default async function SimulatorPage({
 }) {
   const { scenarioId } = await searchParams
   const { initialBootstrap, sessionAuthenticated } = await loadSimulatorBootstrap(scenarioId)
-
+  //test commit
   return <SimulatorClient initialBootstrap={initialBootstrap} sessionAuthenticated={sessionAuthenticated} initialScenarioId={scenarioId} />
 }
