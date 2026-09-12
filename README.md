@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QPI Calculator
+
+A QPI (Quality Point Index) calculator and academic planning tool designed specifically for **Ateneo de Davao University (AdDU) students**.
+
+The app helps students keep track of their grades, monitor their academic progress, set QPI goals, and determine the grades they need to achieve their target QPI.
+
+## Features
+
+### QPI & Grade Tracking
+
+Keep track of subjects, grades, units, and overall QPI in one place. The calculator automatically computes your QPI based on your academic records.
+
+### QPI Goal Setting
+
+Set a target QPI and monitor how close you are to reaching your academic goal.
+
+### Grade Prediction
+
+Plan ahead by entering your desired QPI. The app calculates the grades you may need in your remaining subjects to reach that target.
+
+This makes it easier to answer questions such as:
+
+> "What grades do I need this semester to reach my target QPI?"
+
+### Google Cloud Sync
+
+Sign in with Google to synchronize your academic data across devices. Your grades, subjects, and goals stay connected to your account instead of being limited to a single device.
+
+## Built For AdDU Students
+
+The calculator is designed around the **Quality Point Index (QPI)** system used by Ateneo de Davao University, making it easier for AdDU students to understand their current academic standing and plan toward their desired QPI.
+
+## Tech Stack
+
+* **Next.js**
+* **React**
+* **TypeScript**
+* **Tailwind CSS**
+* **Google Authentication**
+* **Cloud Synchronization**
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository and install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start modifying the application from:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+app/page.tsx
+```
 
-## Learn More
+## Purpose
 
-To learn more about Next.js, take a look at the following resources:
+QPI Calculator was created to make academic planning easier for AdDU students. Instead of manually calculating possible grade combinations, students can track where they currently stand, define where they want to be, and use grade predictions to better understand what they need to achieve their goals.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Disclaimer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This application is an independent student project and is **not an official Ateneo de Davao University system**. Calculations and predictions should be used as academic planning references and should not replace official academic records.
