@@ -2,9 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { ChevronDown, ShieldCheck } from 'lucide-react'
-import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
-import { calculateMetrics } from '@/lib/simulator/engine'
-import type { AcademicRecord, AcademicSubject, SimulatorRules } from '@/lib/simulator/types'
+import { calculateQPI, getSemestralHonors, getGraduationHonors, type AcademicRecord, type AcademicSubject } from '@/lib/academic'
 
 type Props = {
   record: AcademicRecord | null
@@ -17,88 +15,48 @@ type HonorItem = {
   honor: string
 }
 
-const normalizeSubjects = (subjects: AcademicSubject[]) => subjects
 
 const semesterLabel = (semester: number) => (semester === 1 ? 'Sem 1' : semester === 2 ? 'Sem 2' : 'Summer')
 
 export function DashboardHonorsWidget({ record }: Props) {
-  const rules: SimulatorRules = DEFAULT_SIMULATOR_RULES
   const [expanded, setExpanded] = useState(false)
-  const subjects = record?.subjects || []
+  const subjects = useMemo(() => record?.subjects || [], [record])
 
   const honorItems = useMemo<HonorItem[]>(() => {
-    if (!subjects.length) return []
-
-    const normalizedSubjects = normalizeSubjects(subjects)
-    const termGroups = new Map<string, AcademicSubject[]>()
-    const yearGroups = new Map<number, AcademicSubject[]>()
-
-    normalizedSubjects.forEach((subject) => {
-      const termKey = `${subject.yearLevel}-${subject.semester}`
-      const termItems = termGroups.get(termKey) || []
-      termItems.push(subject)
-      termGroups.set(termKey, termItems)
-
-      const yearItems = yearGroups.get(subject.yearLevel) || []
-      yearItems.push(subject)
-      yearGroups.set(subject.yearLevel, yearItems)
-    })
-
-    const items: HonorItem[] = []
-
-    const pushTopHonor = (scopeTag: HonorItem['scopeTag'], scopeLabel: string, baseId: string, metrics: ReturnType<typeof calculateMetrics>, honorRules: SimulatorRules['honors']['semestral' | 'graduation']) => {
-      const rule = honorRules.find((honorRule) => {
-        const matches = metrics.qpi >= honorRule.minQpi && metrics.totalUnits >= honorRule.minUnits && (!honorRule.disallowFailures || !metrics.hasFailingGrade)
-        return matches
-      })
-
-      if (!rule) return
-
-      items.push({
-        id: `${baseId}-${rule.label}`,
-        scopeTag,
-        scopeLabel,
-        honor: rule.label,
-      })
+    const groups = new Map<string, AcademicSubject[]>()
+    for (const subject of subjects) {
+      const key = `${subject.yearLevel}-${subject.semester}`
+      groups.set(key, [...(groups.get(key) || []), subject])
     }
-
-    Array.from(termGroups.entries())
-      .sort(([leftKey], [rightKey]) => {
-        const [leftYear, leftSem] = leftKey.split('-').map(Number)
-        const [rightYear, rightSem] = rightKey.split('-').map(Number)
-        if (leftYear !== rightYear) return leftYear - rightYear
-        return leftSem - rightSem
-      })
-      .forEach(([key, groupSubjects]) => {
-        const [yearLevel, semester] = key.split('-').map(Number)
-        const metrics = calculateMetrics(groupSubjects, rules)
-        pushTopHonor('Sem', `Y${yearLevel} · ${semesterLabel(semester)}`, `sem-${key}`, metrics, rules.honors.semestral)
-      })
-
-    Array.from(yearGroups.entries())
-      .sort(([leftYear], [rightYear]) => leftYear - rightYear)
-      .forEach(([yearLevel, groupSubjects]) => {
-        const metrics = calculateMetrics(groupSubjects, rules)
-        pushTopHonor('Yr', `Year ${yearLevel}`, `yr-${yearLevel}`, metrics, rules.honors.graduation)
-      })
-
-    const cumulativeMetrics = calculateMetrics(normalizedSubjects, rules)
-    pushTopHonor('Cum', 'Cumulative', 'cum', cumulativeMetrics, rules.honors.graduation)
-
+    const items: HonorItem[] = []
+    for (const [key, entries] of groups) {
+      const metrics = calculateQPI(entries)
+      const honor = getSemestralHonors(metrics.qpi, metrics.hasFailingGrade, metrics.totalUnits)
+      if (honor) {
+        const [year, semester] = key.split('-').map(Number)
+        items.push({ id: key, scopeTag: 'Sem', scopeLabel: `Y${year} · ${semesterLabel(semester)}`, honor })
+      }
+    }
+    const metrics = calculateQPI(subjects)
+    const honor = getGraduationHonors(metrics.qpi, metrics.hasFailingGrade)
+    if (honor) items.push({ id: 'graduation', scopeTag: 'Cum', scopeLabel: 'Graduation estimate', honor })
     return items
-  }, [rules, subjects])
+  }, [subjects])
+  const excludedFailure = calculateQPI(subjects).hasExcludedFailure
 
   return (
     <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="mt-1 text-xl font-black tracking-tight text-foreground">Total honors earned</h2>
+          <h2 className="mt-1 text-xl font-black tracking-tight text-foreground">Honors estimates</h2>
         </div>
         <div className="rounded-full bg-muted/40 px-3 py-1 text-[11px] font-bold text-muted-foreground">
           {honorItems.length} total
         </div>
       </div>
 
+      <p className="mt-3 text-sm text-muted-foreground">Graduation eligibility also depends on AdDU residency and University requirements, which this app does not verify.</p>
+      {excludedFailure && <p role="status" className="mt-2 text-sm text-amber-700">An F or FD in ASF/NSTP might block honors.</p>}
       <div className="mt-4">
         {honorItems.length ? (
           <>
@@ -135,7 +93,7 @@ export function DashboardHonorsWidget({ record }: Props) {
           </>
         ) : (
           <div className="rounded-2xl border border-dashed border-border bg-muted/20 p-6 text-center text-sm text-muted-foreground">
-            No honors earned yet.
+            No qualifying honors estimates yet.
           </div>
         )}
       </div>

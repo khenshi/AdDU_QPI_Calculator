@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from 'react'
 import { CalendarDays, ChevronDown, Eye, GraduationCap, Layers3 } from 'lucide-react'
-import { DEFAULT_SIMULATOR_RULES } from '@/lib/simulator/constants'
-import { calculateMetrics, calculateTargetAnalysis } from '@/lib/simulator/engine'
+import { academicRules } from '@/lib/academic'
+import { calculateMetrics, calculateTargetAnalysis } from '@/lib/academic'
 import { isExcludedFromQPI } from '@/lib/qpi'
-import { computeAvailableYears } from '@/app/simulator/utils/selectors'
+import { computeAvailableYears } from '@/lib/academic'
 import { PredictionPlannerModal } from '@/components/modals/PredictionPlannerModal'
-import type { AcademicRecord, AcademicSubject, SimulatorRules, TargetAnalysis } from '@/lib/simulator/types'
+import type { AcademicRecord, AcademicSubject, AcademicRules, TargetAnalysis } from '@/lib/academic'
 
 type Scope = 'semestral' | 'yearly' | 'cumulative'
 
@@ -31,11 +31,10 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const [activeYear, setActiveYear] = useState<number>(1)
   const [activeSem, setActiveSem] = useState<number>(1)
   const [targetInput, setTargetInput] = useState('3.5')
-  const [remainingUnitsInput, setRemainingUnitsInput] = useState('')
   const [selectedPreset, setSelectedPreset] = useState('')
   const [isWaysOpen, setIsWaysOpen] = useState(false)
 
-  const rules: SimulatorRules = DEFAULT_SIMULATOR_RULES
+  const rules: AcademicRules = academicRules
   const subjects = useMemo(() => record?.subjects || [], [record])
   const availableYears = useMemo(() => computeAvailableYears(subjects), [subjects])
 
@@ -62,24 +61,19 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const yearMetrics = useMemo(() => calculateMetrics(yearSubjects, rules), [rules, yearSubjects])
   const cumulativeMetrics = useMemo(() => calculateMetrics(subjects, rules), [rules, subjects])
 
-  const semTotalUnits = useMemo(() => semSubjects.reduce((total, subject) => total + subject.units, 0), [semSubjects])
-  const yearTotalUnits = useMemo(() => yearSubjects.reduce((total, subject) => total + subject.units, 0), [yearSubjects])
-  const cumulativeTotalUnits = useMemo(() => subjects.reduce((total, subject) => total + subject.units, 0), [subjects])
 
   const targetMetrics = targetScope === 'semestral' ? semMetrics : targetScope === 'yearly' ? yearMetrics : cumulativeMetrics
   const selectedTermMetrics = semMetrics
-  const targetTotalUnits = targetScope === 'semestral' ? semTotalUnits : targetScope === 'yearly' ? yearTotalUnits : cumulativeTotalUnits
   const remainingUnitsByScope = useMemo(
     () => predictionSubjects.reduce((total, subject) => total + subject.units, 0),
     [predictionSubjects]
   )
 
-  const effectiveRemainingUnits = targetScope === 'semestral'
-    ? remainingUnitsByScope
-    : Number(remainingUnitsInput || remainingUnitsByScope) || 0
+  const effectiveRemainingUnits = remainingUnitsByScope
 
   const targetAnalysis: TargetAnalysis | null = useMemo(() => {
-    const targetQpi = Number(targetInput) || 0
+    const targetQpi = targetInput.trim() ? Number(targetInput) : NaN
+    if (!Number.isFinite(targetQpi) || targetQpi < 0 || targetQpi > 4) return null
     const remainingUnits = effectiveRemainingUnits
     return calculateTargetAnalysis(targetMetrics, targetQpi, remainingUnits, rules)
   }, [effectiveRemainingUnits, rules, targetInput, targetMetrics])
@@ -104,7 +98,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
 
   const availableYearLabel = availableYears.length ? `Year ${resolvedActiveYear}` : 'Year 1'
 
-  const remainingUnitsValue = targetScope === 'semestral' ? String(remainingUnitsByScope) : remainingUnitsInput || String(remainingUnitsByScope)
+  const remainingUnitsValue = String(remainingUnitsByScope)
 
   const predictableSubjectsCount = predictionSubjects.length
   const isAchievable = targetAnalysis?.achievable ?? false
@@ -112,19 +106,16 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
   const handleTargetScopeChange = (nextScope: Scope) => {
     setTargetScope(nextScope)
     setSelectedPreset('')
-    setRemainingUnitsInput('')
     setIsWaysOpen(false)
   }
 
   const handleYearChange = (nextYear: number) => {
     setActiveYear(nextYear)
-    setRemainingUnitsInput('')
     setIsWaysOpen(false)
   }
 
   const handleSemChange = (nextSem: number) => {
     setActiveSem(nextSem)
-    setRemainingUnitsInput('')
     setIsWaysOpen(false)
   }
 
@@ -133,7 +124,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
     const preset = presets.find((item) => item.id === presetId)
     if (!preset) return
 
-    setTargetInput(preset.targetQpi.toFixed(2))
+    setTargetInput(preset.targetQpi.toFixed(4))
   }
 
   return (
@@ -205,21 +196,21 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
                 <span>Selected term</span>
                 <CalendarDays className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
               </div>
-              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{selectedTermMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{selectedTermMetrics.qpi.toFixed(4)}</p>
             </div>
             <div className="min-w-0 rounded-[1.15rem] border border-border bg-muted/20 p-2 text-center sm:rounded-[1.5rem] sm:p-4 sm:text-left">
               <div className="flex items-center justify-center gap-1 text-[8px] font-black uppercase tracking-[0.14em] text-muted-foreground sm:justify-between sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
                 <span>Yearly</span>
                 <Layers3 className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
               </div>
-              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{yearMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-2xl">{yearMetrics.qpi.toFixed(4)}</p>
             </div>
             <div className="min-w-0 rounded-[1.15rem] border border-border bg-muted/20 p-2 text-center sm:rounded-[1.5rem] sm:p-4 sm:text-left">
               <div className="flex items-center justify-center gap-1 text-[8px] font-black uppercase tracking-[0.14em] text-muted-foreground sm:justify-between sm:gap-3 sm:text-[11px] sm:tracking-[0.22em]">
                 <span>Cumulative</span>
                 <GraduationCap className="hidden h-3 w-3 text-primary sm:block sm:h-4 sm:w-4" />
               </div>
-              <p className="mt-2 text-xl font-black text-foreground sm:text-3xl">{cumulativeMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-xl font-black text-foreground sm:text-3xl">{cumulativeMetrics.qpi.toFixed(4)}</p>
             </div>
           </div>
         </div>
@@ -291,13 +282,14 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
               min={0}
               step={0.5}
               value={remainingUnitsValue}
-              readOnly={targetScope === 'semestral'}
-              onChange={(event) => setRemainingUnitsInput(event.target.value)}
+              readOnly
               className={`mt-2 w-full rounded-2xl border px-4 py-3 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10 ${targetScope === 'semestral' ? 'cursor-not-allowed border-border/70 bg-muted/40' : 'border-border bg-background'}`}
             />
           </label>
         </div>
 
+        <p className="mt-3 text-xs text-muted-foreground">Remaining units come from blank and No Grade subjects in this scope. Honors presets are QPI targets, not confirmation of eligibility.</p>
+        {!targetAnalysis && <p role="alert" className="mt-2 text-sm text-red-600">Enter a target QPI from 0 to 4.</p>}
         {targetAnalysis && (
           <div className="mt-5 rounded-3xl bg-background/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ring-1 ring-border/70 backdrop-blur-sm">
             <div className="mb-3 flex items-center justify-between mb-5">
@@ -313,7 +305,7 @@ export function DashboardQpiWidget({ record, source, updatedAt }: Props) {
               <div className="flex flex-col items-center justify-center py-1 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Highest possible QPI</p>
                 <p className="mt-1 text-xl font-black text-foreground sm:text-2xl">
-                  {targetAnalysis.bestCaseQpi.toFixed(2)}
+                  {targetAnalysis.bestCaseQpi.toFixed(4)}
                 </p>
               </div>
               <div className="flex flex-col items-center justify-center py-1 text-center">

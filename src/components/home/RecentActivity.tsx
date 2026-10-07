@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Sparkles } from 'lucide-react'
 
 type RecentActivityEntry = {
+  progressId?: string
   id: string
   name: string
   isServer?: boolean
@@ -47,7 +48,7 @@ export function RecentActivity({ serverRecent }: { serverRecent: ServerRecent })
 
   return (
     <Link
-      href={`/calculator?presetId=${recent.id}`}
+      href={recent.progressId ? `/calculator?progressId=${encodeURIComponent(recent.progressId)}` : '/calculator'}
       className="w-full h-16 px-5 bg-muted/20 border border-border rounded-2xl flex items-center justify-between group hover:bg-muted/40 hover:border-primary/30 transition-all cursor-pointer shadow-sm"
     >
       <div className="flex items-center gap-4">

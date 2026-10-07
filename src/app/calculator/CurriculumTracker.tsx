@@ -7,6 +7,7 @@ import { Plus, Trash2, Edit2, Save, Check, Calendar, ChevronDown, Loader2 } from
 import { motion, AnimatePresence } from 'framer-motion'
 import { useSession, signIn } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
+import { progressFingerprint } from '@/lib/progress'
 import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
 
 export type CurriculumTrackerSubject = {
@@ -21,6 +22,9 @@ export type CurriculumTrackerSubject = {
 }
 
 export type CurriculumTrackerInitialData = {
+  progressId?: string | null
+  ownerId?: string | null
+  source?: 'cloud' | 'preset'
   presetId: string | null
   programName: string
   subjects: CurriculumTrackerSubject[]
@@ -28,7 +32,7 @@ export type CurriculumTrackerInitialData = {
 
 export function CurriculumTracker({ initialData }: { initialData: CurriculumTrackerInitialData | null }) {
   const store = useCurriculumStore()
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const searchParams = useSearchParams()
   const router = useRouter()
   const [activeYear, setActiveYear] = useState<number>(1)
@@ -41,6 +45,9 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
   )
   const [pendingDeleteSubject, setPendingDeleteSubject] = useState<{ id: string; name: string } | null>(null)
+  const [conflict, setConflict] = useState<CurriculumTrackerInitialData | null>(null)
+  const [saveStatus, setSaveStatus] = useState('Local changes')
+  const initializedRef = useRef('')
   const yearRef = useRef<HTMLDivElement>(null)
   const autosaveTimeoutRef = useRef<number | null>(null)
   const lastSavedPayloadRef = useRef('')
@@ -57,21 +64,26 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   )
 
   const handleSaveProgress = useCallback(async () => {
-    if (saveInFlightRef.current) return
+    if (saveInFlightRef.current || conflict || !isAutosaveReady) return
 
     if (!session) {
       localStorage.setItem('pending_save', 'true')
-      signIn('google', { callbackUrl: window.location.href + (window.location.search ? '&save=true' : '?save=true') })
+      const callback = new URL(window.location.href)
+      callback.searchParams.delete('new')
+      callback.searchParams.set('save', 'true')
+      signIn('google', { callbackUrl: callback.toString() })
       return
     }
 
     setIsSaving(true)
+    setSaveStatus('Saving…')
     saveInFlightRef.current = true
     try {
       const res = await fetch('/api/progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          progressId: store.progressId,
           presetId: store.presetId,
           programName: store.programName,
           subjects: store.subjects,
@@ -79,18 +91,23 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
       })
 
       if (res.ok) {
+        const saved = await res.json()
+        const current = useCurriculumStore.getState()
+        if (current.ownerId !== session.user.id) return
+        current.setIdentity(saved.id, session.user.id)
         lastSavedPayloadRef.current = savePayload
+        setSaveStatus('Saved to cloud')
       } else {
-        alert('Failed to save progress.')
+        setSaveStatus('Save failed. Your edits remain in this browser; retry Save to Cloud.')
       }
     } catch (e) {
       console.error(e)
-      alert('An error occurred while saving.')
+      setSaveStatus('Save failed. Your edits remain in this browser; retry Save to Cloud.')
     } finally {
       setIsSaving(false)
       saveInFlightRef.current = false
     }
-  }, [savePayload, session, store.programName, store.presetId, store.subjects])
+  }, [conflict, isAutosaveReady, savePayload, session, store.programName, store.presetId, store.progressId, store.subjects])
 
   const handleManualSave = useCallback(() => {
     if (autosaveTimeoutRef.current) {
@@ -109,53 +126,76 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
     return () => mediaQuery.removeEventListener('change', handler)
   }, [])
 
+  const applyRecord = useCallback((record: CurriculumTrackerInitialData) => {
+    const current = useCurriculumStore.getState()
+    current.setPreset(record.presetId, record.programName, record.subjects)
+    current.setIdentity(record.progressId || null, record.ownerId || session?.user.id || null)
+    lastSavedPayloadRef.current = JSON.stringify({ presetId: record.presetId, programName: record.programName, subjects: record.subjects })
+  }, [session?.user.id])
+
   useEffect(() => {
-    const isNew = searchParams.get('new') === 'true'
-
-    if (isNew) {
-      store.reset()
-      // Clean up URL to avoid constant resetting
-      router.replace('/calculator')
-    } else if (initialData?.presetId && store.presetId !== initialData.presetId) {
-      store.setPreset(initialData.presetId, initialData.programName, initialData.subjects)
-      lastSavedPayloadRef.current = JSON.stringify({
-        presetId: initialData.presetId,
-        programName: initialData.programName,
-        subjects: initialData.subjects,
-      })
-    }
-
-    // Handle auto-save after login
-    if (session && searchParams.get('save') === 'true') {
-      const pendingSave = localStorage.getItem('pending_save')
-      if (pendingSave) {
-        queueMicrotask(() => {
-          void handleSaveProgress()
-        })
-        localStorage.removeItem('pending_save')
-        // Clean up URL
-        router.replace('/calculator' + (store.presetId ? `?presetId=${store.presetId}` : ''))
+    if (sessionStatus === 'loading') return
+    const key = JSON.stringify([initialData, searchParams.toString(), session?.user.id])
+    if (initializedRef.current === key) return
+    const timer = window.setTimeout(() => {
+      initializedRef.current = key
+      setIsAutosaveReady(false)
+      const current = useCurriculumStore.getState()
+      if (searchParams.get('new') === 'true') {
+        current.reset()
+        current.setIdentity(null, session?.user.id || null)
+        lastSavedPayloadRef.current = ''
+        setIsAutosaveReady(true)
+        return
       }
-    }
-
-    const readyTimeout = window.setTimeout(() => {
+      const crossAccount = Boolean(current.ownerId && current.ownerId !== session?.user.id && session)
+      const different = initialData && progressFingerprint(current) !== progressFingerprint(initialData)
+      if ((initialData?.source === 'cloud' && current.subjects.length && different) || crossAccount) {
+        setConflict(initialData || { presetId: null, programName: '', subjects: [], ownerId: session?.user.id || null, source: 'cloud' })
+        localStorage.setItem('addu-qpi-conflict-backup', JSON.stringify({ local: current, cloud: initialData }))
+        return
+      }
+      if (initialData && (!current.subjects.length || initialData.source === 'cloud' || current.presetId !== initialData.presetId)) applyRecord(initialData)
+      else current.setIdentity(current.progressId, session?.user.id || current.ownerId)
+      const initialized = useCurriculumStore.getState()
+      lastSavedPayloadRef.current = JSON.stringify({ presetId: initialized.presetId, programName: initialized.programName, subjects: initialized.subjects })
       setIsAutosaveReady(true)
     }, 0)
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (yearRef.current && !yearRef.current.contains(event.target as Node)) {
-        setIsYearOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => {
-      window.clearTimeout(readyTimeout)
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [initialData, session, searchParams, handleSaveProgress, router, store])
+    return () => window.clearTimeout(timer)
+  }, [initialData, searchParams, session, sessionStatus, router, applyRecord])
 
   useEffect(() => {
-    if (!isAutosaveReady) return
+    const close = (event: MouseEvent) => {
+      if (!yearRef.current?.contains(event.target as Node)) setIsYearOpen(false)
+    }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [])
+
+  const chooseRecord = (keepLocal: boolean) => {
+    if (!conflict) return
+    if (keepLocal) {
+      const current = useCurriculumStore.getState()
+      current.setIdentity(current.presetId === conflict.presetId ? conflict.progressId || null : null, session?.user.id || null)
+      lastSavedPayloadRef.current = ''
+    } else applyRecord(conflict)
+    localStorage.removeItem('pending_save')
+    setConflict(null)
+    setIsAutosaveReady(true)
+    setSaveStatus(keepLocal ? 'Local version selected. Use Save to Cloud to confirm upload.' : 'Cloud version selected')
+  }
+
+  useEffect(() => {
+    if (!isAutosaveReady || conflict || !session || searchParams.get('save') !== 'true' || !localStorage.getItem('pending_save')) return
+    const timer = window.setTimeout(() => {
+      localStorage.removeItem('pending_save')
+      void handleSaveProgress()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [isAutosaveReady, conflict, session, searchParams, handleSaveProgress])
+
+  useEffect(() => {
+    if (!isAutosaveReady || conflict || saveStatus.startsWith('Save failed')) return
 
     if (!session || isSaving) {
       if (autosaveTimeoutRef.current) {
@@ -186,9 +226,15 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
         window.clearTimeout(autosaveTimeoutRef.current)
       }
     }
-  }, [handleSaveProgress, isAutosaveReady, isSaving, savePayload, session])
+  }, [conflict, handleSaveProgress, isAutosaveReady, isSaving, savePayload, saveStatus, session])
 
   const subjects = store.subjects
+
+  useEffect(() => {
+    if (!isAutosaveReady || conflict || isSaving || saveStatus.startsWith('Save failed') || !lastSavedPayloadRef.current || savePayload === lastSavedPayloadRef.current) return
+    const timer = window.setTimeout(() => setSaveStatus('Changes pending; saved locally in this browser.'), 0)
+    return () => window.clearTimeout(timer)
+  }, [isAutosaveReady, conflict, isSaving, savePayload, saveStatus])
 
   const years = Array.from(new Set(subjects.map(s => s.yearLevel))).sort((a, b) => a - b)
   if (years.length === 0) years.push(1)
@@ -197,11 +243,11 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
 
   // Calculate specific semester QPI
   const currentSemQpiData = calculateQPI(currentSubjects)
-  const semHonors = getSemestralHonors(currentSemQpiData.qpi, currentSemQpiData.hasFailingGrade)
+  const semHonors = getSemestralHonors(currentSemQpiData.qpi, currentSemQpiData.hasFailingGrade, currentSemQpiData.totalUnits)
 
   // Calculate Cumulative QPI
   const cumulativeQpiData = calculateQPI(subjects)
-  const gradHonors = getGraduationHonors(cumulativeQpiData.qpi)
+  const gradHonors = getGraduationHonors(cumulativeQpiData.qpi, cumulativeQpiData.hasFailingGrade)
 
   const handleGradeChange = (id: string, grade: Grade) => {
     store.updateSubject(id, { grade })
@@ -209,7 +255,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
 
   const handleAddSubject = () => {
     store.addSubject({
-      id: Math.random().toString(36).substring(7),
+      id: crypto.randomUUID(),
       subjectPresetId: null,
       yearLevel: activeYear,
       semester: activeSem,
@@ -231,6 +277,13 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
 
   return (
     <div className="flex-1 flex flex-col w-full relative">
+      {conflict && <section role="dialog" aria-label="Choose saved progress" className="m-4 rounded-xl border border-border bg-background p-6">
+        <h2 className="text-xl font-bold">Choose which progress to keep</h2>
+        <p className="mt-2">Local: {store.programName || 'Custom Program'} ({store.subjects.length} subjects). Cloud: {conflict.programName || 'Custom Program'} ({conflict.subjects.length} subjects).</p>
+        <p className="mt-2 text-sm">Saving is paused until you choose. A backup of both versions remains in this browser.</p>
+        <div className="mt-4 flex gap-4"><button onClick={() => chooseRecord(true)} className="rounded-lg bg-primary px-4 py-2 text-white">Keep local</button><button onClick={() => chooseRecord(false)} className="rounded-lg border px-4 py-2">Keep cloud</button><button onClick={() => router.push('/dashboard')} className="px-4 py-2">Cancel</button></div>
+      </section>}
+      <p role="status" className="px-4 py-2 text-sm">{saveStatus}</p>
       {/* Sticky Header */}
       <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-3 sm:py-6">
         <div className="container mx-auto max-w-4xl">
@@ -341,9 +394,11 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                       <div className="flex items-center gap-1">
                         <input
                           type="number"
+                          min="0"
+                          max="100"
                           step="0.5"
                           value={sub.units}
-                          onChange={(e) => store.updateSubject(sub.id, { units: parseFloat(e.target.value) || 0 })}
+                          onChange={(e) => store.updateSubject(sub.id, { units: Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)) })}
                           className="w-16 p-1 border border-border rounded-lg text-sm max-[390px]:text-xs bg-background font-bold"
                         />
                         <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4" /></button>
@@ -408,6 +463,8 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
         onCancel={() => setPendingDeleteSubject(null)}
       />
 
+      {(currentSemQpiData.hasExcludedFailure || cumulativeQpiData.hasExcludedFailure) && <p role="status" className="px-4 pb-4 text-sm text-amber-700">An F or FD in ASF/NSTP might block honors.</p>}
+      <p className="px-4 pb-4 text-sm text-muted-foreground">Graduation honors are estimates; residency and University requirements are not verified.</p>
       {/* Fixed Bottom Bar Dashboard */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
         <div className="container mx-auto px-4 py-2 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
@@ -415,7 +472,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
-                <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(2)}</p>
+                <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(4)}</p>
                 {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
               </div>
             </div>
@@ -423,14 +480,14 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left border-x border-border sm:border-none px-2">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Yearly</p>
               <p className="text-lg sm:text-3xl font-black text-foreground mt-0.5">
-                {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(2)}
+                {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(4)}
               </p>
             </div>
 
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
-                <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(2)}</p>
+                <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(4)}</p>
                 {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
               </div>
             </div>

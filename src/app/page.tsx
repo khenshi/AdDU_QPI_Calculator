@@ -32,6 +32,7 @@ export default async function Home() {
     if (latest) {
       const legacyData = latest.data as LegacyProgressData | null
       serverRecent = {
+        progressId: latest.id,
         id: latest.coursePresetId || '',
         name: latest.programName || legacyData?.programName || 'Custom Program',
       }

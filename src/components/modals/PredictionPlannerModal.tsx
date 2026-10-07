@@ -3,10 +3,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
-import { useEffect, useMemo, useState } from 'react'
-import { gradeLabel, gradeOptions } from '@/lib/simulator/ui'
-import { calculateTargetAnalysis } from '@/lib/simulator/engine'
-import type { AcademicSubject, GradeScaleEntry, QpiMetrics, SimulatorRules } from '@/lib/simulator/types'
+import { useMemo, useState } from 'react'
+import { gradingScale, isPendingGrade, suggestGrades } from '@/lib/academic'
+import type { AcademicSubject, GradeScaleEntry, QpiMetrics, AcademicRules } from '@/lib/academic'
 import type { Grade } from '@/store/useCurriculumStore'
 
 type Props = {
@@ -15,13 +14,13 @@ type Props = {
   subjects: AcademicSubject[]
   currentMetrics: QpiMetrics
   targetQpi: number
-  rules: SimulatorRules
+  rules: AcademicRules
   scopeLabel: string
 }
 
-const predictionGradeOptions = gradeOptions.filter((grade): grade is Grade => Boolean(grade))
+const predictionGradeOptions = gradingScale.map(entry => entry.grade).filter(grade => grade !== 'No Grade')
 
-const isUngradedSubject = (subject: AcademicSubject) => !subject.grade || subject.grade === 'WP' || subject.grade === 'No Grade'
+const isUngradedSubject = isPendingGrade
 
 const getPoints = (grade: Grade | '', gradingScale: GradeScaleEntry[]) => {
   if (!grade) return 0
@@ -41,26 +40,12 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
     () => ungradedSubjects.reduce((sum, subject) => sum + subject.units, 0),
     [ungradedSubjects]
   )
-  const gradedUnits = useMemo(
-    () => currentMetrics.totalUnits - totalRemainingUnits,
-    [currentMetrics.totalUnits, totalRemainingUnits]
-  )
 
   const predictedUnits = useMemo(
     () => ungradedSubjects.reduce((sum, subject) => (predictions[subject.id] ? sum + subject.units : sum), 0),
     [predictions, ungradedSubjects]
   )
 
-  const gradedPlusPredictedUnits = useMemo(() => gradedUnits + predictedUnits, [gradedUnits, predictedUnits])
-
-  const predictedSubjects = useMemo(
-    () =>
-      subjects.map((subject) => ({
-        ...subject,
-        grade: (predictions[subject.id] ?? subject.grade) as AcademicSubject['grade'],
-      })),
-    [predictions, subjects]
-  )
 
   const projectedMetrics = useMemo(() => {
     const predictedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
@@ -68,7 +53,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
       return sum + (selectedGrade ? subject.units * getPoints(selectedGrade, rules.gradingScale) : 0)
     }, 0)
     const totalUnitsAll = currentMetrics.totalUnits
-    const currentWeightedPoints = totalUnitsAll * currentMetrics.qpi
+    const currentWeightedPoints = currentMetrics.weightedPoints
     const projectedWeightedPoints = currentWeightedPoints + predictedWeightedPoints
 
     return {
@@ -77,7 +62,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
       totalUnits: roundTo(totalUnitsAll, rules.precision),
       weightedPoints: roundTo(projectedWeightedPoints, rules.precision),
     }
-  }, [currentMetrics, predictions, rules.gradingScale, rules.precision, totalRemainingUnits, ungradedSubjects])
+  }, [currentMetrics, predictions, rules.gradingScale, rules.precision, ungradedSubjects])
 
   const bestCaseQpiWithPredictions = useMemo(() => {
     const predictedWeightedPoints = ungradedSubjects.reduce((sum, subject) => {
@@ -86,15 +71,12 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
     }, 0)
     const unpredictedUnits = Math.max(totalRemainingUnits - predictedUnits, 0)
     const totalUnitsAll = currentMetrics.totalUnits
-    const currentWeightedPoints = totalUnitsAll * currentMetrics.qpi
+    const currentWeightedPoints = currentMetrics.weightedPoints
     const bestCaseWeightedPoints = currentWeightedPoints + predictedWeightedPoints + unpredictedUnits * 4
 
     return totalUnitsAll > 0 ? roundTo(bestCaseWeightedPoints / totalUnitsAll, rules.precision) : 0
   }, [currentMetrics, predictedUnits, predictions, rules.gradingScale, rules.precision, totalRemainingUnits, ungradedSubjects])
 
-  const targetAnalysis = useMemo(() => {
-    return calculateTargetAnalysis(projectedMetrics, targetQpi, totalRemainingUnits, rules)
-  }, [projectedMetrics, totalRemainingUnits, rules, targetQpi])
 
   const selectedPredictionCount = useMemo(
     () => ungradedSubjects.filter((subject) => Boolean(predictions[subject.id])).length,
@@ -103,6 +85,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
   const isTargetStillPossible = bestCaseQpiWithPredictions >= targetQpi
   const missingPredictions = Math.max(ungradedSubjects.length - selectedPredictionCount, 0)
   const portalContainer = typeof document === 'undefined' ? null : document.body
+  const suggested = suggestGrades(currentMetrics, subjects, targetQpi)
 
   if (!isOpen || !portalContainer) return null
 
@@ -151,11 +134,11 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Current QPI</p>
-              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{currentMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{currentMetrics.qpi.toFixed(4)}</p>
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Projected QPI</p>
-              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{projectedMetrics.qpi.toFixed(2)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{projectedMetrics.qpi.toFixed(4)}</p>
             </div>
             <div className={`col-span-3 rounded-2xl border p-2.5 sm:col-span-1 sm:p-4 ${isTargetStillPossible ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-red-500/20 bg-red-500/5'}`}>
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Target status</p>
@@ -163,11 +146,13 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
               {missingPredictions > 0 && (
                 <p className="mt-1 text-xs font-medium text-muted-foreground">{missingPredictions} subject{missingPredictions === 1 ? '' : 's'} left to predict</p>
               )}
-              <p className="mt-1 text-xs font-medium text-muted-foreground">Target QPI {targetQpi.toFixed(2)}</p>
+              <p className="mt-1 text-xs font-medium text-muted-foreground">Target QPI {targetQpi.toFixed(4)}</p>
             </div>
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
+            <button type="button" disabled={!suggested} onClick={() => suggested && setPredictions(suggested)} className="mb-4 rounded-xl bg-primary px-4 py-2 text-white disabled:opacity-50">Suggest grades for this target</button>
+            {!suggested && <p role="status" className="mb-4 text-sm">This target cannot be reached with the remaining subjects.</p>}
             {ungradedSubjects.length ? (
               <div className="space-y-3">
                 {ungradedSubjects.map((subject) => {
@@ -178,7 +163,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0">
                           <p className="text-sm font-black text-foreground sm:text-[15px]">{subject.code || subject.id} · {subject.name}</p>
-                          <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">{subject.units.toFixed(2)} units</p>
+                          <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">{subject.units.toFixed(4)} units</p>
                         </div>
 
                         <label className="min-w-[10rem] flex-1 sm:min-w-[12rem] sm:max-w-xs">
@@ -192,7 +177,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
                               <option value="">Predict grade</option>
                               {predictionGradeOptions.map((grade) => (
                                 <option key={grade} value={grade}>
-                                  {gradeLabel(grade)}
+                                  {grade}
                                 </option>
                               ))}
                             </select>
