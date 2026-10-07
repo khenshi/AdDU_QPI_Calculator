@@ -1,16 +1,15 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, X } from 'lucide-react'
-import { createPortal } from 'react-dom'
-import { useMemo, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { useMemo } from 'react'
 import { gradingScale, isPendingGrade, suggestGrades } from '@/lib/academic'
+import { formatQpi } from '@/lib/qpi-display'
 import type { AcademicSubject, GradeScaleEntry, QpiMetrics, AcademicRules } from '@/lib/academic'
 import type { Grade } from '@/store/useCurriculumStore'
+import { usePredictionStore } from '@/store/usePredictionStore'
 
 type Props = {
-  isOpen: boolean
-  onClose: () => void
+  draftKey: string
   subjects: AcademicSubject[]
   currentMetrics: QpiMetrics
   targetQpi: number
@@ -32,8 +31,11 @@ const roundTo = (value: number, precision: number) => {
   return Math.round(value * factor) / factor
 }
 
-export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetrics, targetQpi, rules, scopeLabel }: Props) {
-  const [predictions, setPredictions] = useState<Record<string, Grade | ''>>({})
+export function GradePredictionPlanner({ draftKey, subjects, currentMetrics, targetQpi, rules, scopeLabel }: Props) {
+  const drafts = usePredictionStore(state => state.drafts)
+  const updatePredictions = usePredictionStore(state => state.setPredictions)
+  const predictions = useMemo(() => drafts[draftKey] || {}, [drafts, draftKey])
+  const setPredictions = (next: Record<string, Grade | ''>) => updatePredictions(draftKey, next)
 
   const ungradedSubjects = useMemo(() => subjects.filter(isUngradedSubject), [subjects])
   const totalRemainingUnits = useMemo(
@@ -84,47 +86,18 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
   )
   const isTargetStillPossible = bestCaseQpiWithPredictions >= targetQpi
   const missingPredictions = Math.max(ungradedSubjects.length - selectedPredictionCount, 0)
-  const portalContainer = typeof document === 'undefined' ? null : document.body
   const suggested = suggestGrades(currentMetrics, subjects, targetQpi)
 
-  if (!isOpen || !portalContainer) return null
-
-  return createPortal(
-    <AnimatePresence>
-      <div className="fixed inset-0 z-[999] flex items-stretch justify-center p-0 sm:items-center sm:p-4 lg:p-6">
-        <motion.button
-          type="button"
-          aria-label="Close prediction planner"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm"
-        />
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 18 }}
-          className="relative z-[1000] flex h-[100dvh] w-full max-w-none flex-col overflow-hidden rounded-none border-0 bg-background shadow-2xl sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:max-w-5xl sm:rounded-[2rem] sm:border lg:max-h-[calc(100dvh-3rem)]"
-        >
+  return (
+    <section aria-label="Grade predictions" className="mt-8 border-t border-border pt-6">
           <div className="flex items-start justify-between gap-3 border-b border-border bg-muted/20 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
             <div className="space-y-2">
-              <p className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground">Prediction planner</p>
               <h2 className="text-lg font-black tracking-tight text-foreground sm:text-3xl">{scopeLabel} grade predictions</h2>
               <p className="hidden max-w-2xl text-xs font-medium leading-relaxed text-muted-foreground sm:block sm:text-sm">
-                Choose grades only for subjects that are still blank, then check whether your target goal remains possible.
+                Choose grades for blank or No Grade subjects. Predictions never replace your recorded grades.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-full border border-border bg-background p-2 text-muted-foreground transition-all hover:text-foreground"
-              aria-label="Close"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           <div className="grid grid-cols-3 gap-2 border-b border-border px-4 py-4 sm:grid-cols-4 sm:gap-3 sm:px-6">
@@ -134,11 +107,11 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Current QPI</p>
-              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{currentMetrics.qpi.toFixed(4)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{formatQpi(currentMetrics.qpi)}</p>
             </div>
             <div className="rounded-2xl border border-border bg-muted/20 p-2.5 sm:p-4">
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Projected QPI</p>
-              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{projectedMetrics.qpi.toFixed(4)}</p>
+              <p className="mt-2 text-lg font-black text-foreground sm:text-2xl">{formatQpi(projectedMetrics.qpi)}</p>
             </div>
             <div className={`col-span-3 rounded-2xl border p-2.5 sm:col-span-1 sm:p-4 ${isTargetStillPossible ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-red-500/20 bg-red-500/5'}`}>
               <p className="text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground">Target status</p>
@@ -146,11 +119,11 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
               {missingPredictions > 0 && (
                 <p className="mt-1 text-xs font-medium text-muted-foreground">{missingPredictions} subject{missingPredictions === 1 ? '' : 's'} left to predict</p>
               )}
-              <p className="mt-1 text-xs font-medium text-muted-foreground">Target QPI {targetQpi.toFixed(4)}</p>
+              <p className="mt-1 text-xs font-medium text-muted-foreground">Target QPI {formatQpi(targetQpi)}</p>
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
+          <div className=" px-4 py-4 sm:px-6 sm:py-5">
             <button type="button" disabled={!suggested} onClick={() => suggested && setPredictions(suggested)} className="mb-4 rounded-xl bg-primary px-4 py-2 text-white disabled:opacity-50">Suggest grades for this target</button>
             {!suggested && <p role="status" className="mb-4 text-sm">This target cannot be reached with the remaining subjects.</p>}
             {ungradedSubjects.length ? (
@@ -171,7 +144,7 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
                           <div className="relative">
                             <select
                               value={selectedGrade}
-                              onChange={(event) => setPredictions((current) => ({ ...current, [subject.id]: event.target.value as Grade | '' }))}
+                              onChange={(event) => setPredictions({ ...predictions, [subject.id]: event.target.value as Grade | '' })}
                               className="w-full appearance-none rounded-2xl border border-border bg-background px-4 py-2.5 pr-10 text-sm font-semibold text-foreground outline-none transition-all focus:border-primary/40 focus:ring-2 focus:ring-primary/10 sm:py-3"
                             >
                               <option value="">Predict grade</option>
@@ -196,11 +169,8 @@ export function PredictionPlannerModal({ isOpen, onClose, subjects, currentMetri
               </div>
             )}
           </div>
-        </motion.div>
-      </div>
-    </AnimatePresence>,
-    portalContainer
+    </section>
   )
 }
 
-export default PredictionPlannerModal
+export default GradePredictionPlanner

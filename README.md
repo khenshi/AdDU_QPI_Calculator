@@ -1,8 +1,10 @@
 # AdDU QPI Calculator
 
-An independent academic tracking app for Ateneo de Davao University students. Track curriculum or custom subjects in the calculator; view QPI, honors estimates, and target-grade predictions in the dashboard. Google sign-in enables cloud progress; guest progress stays in browser storage. Targets are temporary, not cloud-saved goals.
+An independent academic tracking app for Ateneo de Davao University students. Track curriculum or custom subjects in Grades (`/calculator`), view QPI and honors estimates in Dashboard, and explore targets and inline grade predictions in Predict (`/predict`). Shared sticky navigation keeps all three pages accessible beneath the main header. Google sign-in enables cloud progress; guest progress stays in browser storage. Targets and predicted grades remain separate from actual grades and survive client-side navigation, but reset on a full reload; they are not cloud-saved goals.
 
 ## Academic rules
+
+Pages truncate QPI to two decimal places without rounding up; calculations and honors comparisons retain four-decimal precision. For example, 3.6950 displays as 3.69 and remains Dean's List.
 
 Blank and No Grade contribute zero points but retain their units. WP, ASF, and NSTP are excluded from QPI and the 15-unit semester honors minimum. Every entered retake attempt counts. QPI is rounded to four decimals; 3.6950 is Dean's List. Included-course F/FD blocks honors estimates; ASF/NSTP F/FD shows a possible-disqualification warning. Graduation honors are estimates: residency and other University disqualifications are not tracked.
 

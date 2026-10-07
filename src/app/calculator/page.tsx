@@ -7,11 +7,11 @@ import { normalizeSubjects, type RawProgressSubject } from '@/lib/progress'
 
 export const dynamic = 'force-dynamic'
 
-export default async function CalculatorPage({ searchParams }: { searchParams: Promise<{ presetId?: string; progressId?: string; new?: string }> }) {
+export default async function CalculatorPage({ searchParams }: { searchParams: Promise<{ presetId?: string; progressId?: string; new?: string; local?: string }> }) {
   const params = await searchParams
   const session = await getServerSession(authOptions)
   let initialData: CurriculumTrackerInitialData | null = null
-  if (params.new !== 'true' && session?.user.id) {
+  if (params.new !== 'true' && params.local !== 'true' && session?.user.id) {
     const saved = await prisma.userProgress.findFirst({
       where: { userId: session.user.id, ...(params.progressId ? { id: params.progressId } : params.presetId ? { coursePresetId: params.presetId } : {}) },
       orderBy: { updatedAt: 'desc' },

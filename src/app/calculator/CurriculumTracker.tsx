@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useSession, signIn } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { progressFingerprint } from '@/lib/progress'
+import { formatQpi } from '@/lib/qpi-display'
 import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
 
 export type CurriculumTrackerSubject = {
@@ -285,7 +286,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
       </section>}
       <p role="status" className="px-4 py-2 text-sm">{saveStatus}</p>
       {/* Sticky Header */}
-      <div className="bg-background/80 backdrop-blur-md sticky top-16 z-40 border-b border-border px-4 py-3 sm:py-6">
+      <div className="bg-background/80 backdrop-blur-md sticky top-28 z-30 border-b border-border px-4 py-3 sm:py-6">
         <div className="container mx-auto max-w-4xl">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-4 sm:gap-6">
             <div className="text-center md:text-left flex-1 min-w-0 w-full">
@@ -472,7 +473,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Semester</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
-                <p className="text-lg sm:text-3xl font-black text-foreground">{currentSemQpiData.qpi.toFixed(4)}</p>
+                <p className="text-lg sm:text-3xl font-black text-foreground">{formatQpi(currentSemQpiData.qpi)}</p>
                 {semHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{semHonors}</span>}
               </div>
             </div>
@@ -480,14 +481,14 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left border-x border-border sm:border-none px-2">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Yearly</p>
               <p className="text-lg sm:text-3xl font-black text-foreground mt-0.5">
-                {(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0).toFixed(4)}
+                {formatQpi(calculateAnnualQPI(store.subjects)[activeYear]?.qpi || 0)}
               </p>
             </div>
 
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
               <p className="text-[8px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Cumulative</p>
               <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0.5 sm:gap-1 mt-0.5">
-                <p className="text-lg sm:text-3xl font-black text-foreground">{cumulativeQpiData.qpi.toFixed(4)}</p>
+                <p className="text-lg sm:text-3xl font-black text-foreground">{formatQpi(cumulativeQpiData.qpi)}</p>
                 {gradHonors && <span className="text-[8px] sm:text-[10px] font-bold bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded-full">{gradHonors}</span>}
               </div>
             </div>

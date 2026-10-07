@@ -34,7 +34,7 @@ Resolve policy-dependent items before implementing their final behavior. Indepen
 | --- | --- | --- |
 | Do WP units count toward the 15 units taken for semester honors? | Resolved by the user: exclude WP units, like ASF/NSTP units. | Implemented and covered by calculation tests. |
 | How should retakes across different academic years count? | Preserve and count every entered attempt unless another handbook rule says otherwise. | Avoids silently dropping historical grades; only same-year behavior is explicitly established. |
-| Should honors compare the four-decimal rounded QPI? | Compare the four-decimal result and display four decimals wherever honors are shown. | Avoids displaying 3.70 alongside Dean's List for 3.6950. |
+| Should honors compare the four-decimal rounded QPI? | Compare the four-decimal result. Subsequent user decision: truncate displayed QPI to two decimals without rounding up. | 3.6950 displays as 3.69 and still qualifies as Dean's List. |
 | What happens to existing saved simulation data? | Remove application access but retain database tables and browser storage initially; destructive cleanup requires a separate approved step. | Enables rollback and avoids unrequested deletion of saved scenarios. |
 
 The existing annual grouping assigns summer to the following academic year. Preserve that behavior during consolidation; it has not been independently confirmed by the supplied handbook excerpts. Do not introduce annual honors tiers without a source rule.
@@ -186,6 +186,14 @@ Acceptance: agreed academic fixtures pass; save/seed identity proof passes; surv
 ## Delivery and rollback
 
 ### Implementation evidence (2026-10-07)
+
+Subsequent display refinement: calculator, dashboard, and prediction-modal QPI values truncate to two decimal places without rounding up. Calculation precision and honors comparisons remain four decimals.
+
+Subsequent navigation/prediction refactor: `/predict` owns target scopes, honors presets, target analysis, suggested grades, manual predictions, and projected QPI. The former modal is now an inline planner; Dashboard retains QPI/honors overviews only. Root-layout navigation remains sticky below the header across Dashboard, Grades, and Predict, with `aria-current` and a subtle active underline. Temporary prediction drafts and target settings survive client-side navigation without modifying actual grades. Both pages share local/cloud record loading; current unsaved local edits remain visible. Existing cloud record links still use identity-based loading and conflict selection. Grades' sticky toolbar sits below the shared navigation.
+
+Verified in Safari at 393px and 1440px: inline planner, suggestion generation, unchanged actual QPI, and retained predictions through Predict → Dashboard → Grades → Predict. All three routes returned HTTP 200 with navigation present. Authenticated cross-device flow remains unverified; no cloud writes or schema changes were needed for this refactor. Finish review was performed inline because no subagent is available; captured viewport observations support the responsive check, not a claim of exhaustive accessibility testing.
+
+Refactor checks: 12 unit tests passed (disposable-database test skipped without its environment), lint and TypeScript passed, and the UI detector reported no findings. Existing missing-Upstash configuration warnings remain separate from the refactor.
 
 - Phases 1–6 implemented: shared calculations and normalization, corrected dashboard predictions, four-decimal displays and honors warnings, validated owner-scoped stable saves, non-destructive catalog seeding, conflict selection and save states, and simulator removal with a dashboard redirect.
 - WP units are excluded from the honors minimum. Adopted defaults: count every entered retake across years, compare four-decimal QPI for honors, retain scenario data, and preserve summer's next-academic-year grouping. Zero-unit courses are supported. Pending units are derived from records rather than manually overridden.

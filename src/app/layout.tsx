@@ -2,6 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/layout/Providers";
 import { Navbar } from "@/components/layout/Navbar";
+import { AcademicNavigation } from '@/components/layout/AcademicNavigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
@@ -23,6 +24,7 @@ export default async function RootLayout({
       <body className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col selection:bg-primary/10 selection:text-primary`}>
         <Providers session={session}>
           <Navbar />
+          <AcademicNavigation />
           <main className="flex-1 flex flex-col">
             {children}
           </main>
