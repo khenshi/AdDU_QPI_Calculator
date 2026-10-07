@@ -24,7 +24,7 @@ async function normalize() {
     
     console.log(`Processing ${file}...`)
 
-    const normalizedSubjects = content.subjects.map((s: any) => {
+    const normalizedSubjects = content.subjects.map((s: { code: string; name?: string; units?: number; yearLevel: number; semester: number }) => {
       // Only update/add to master list if new info is actually provided
       if (s.code && s.name !== undefined && s.units !== undefined) {
         masterSubjects[s.code] = {

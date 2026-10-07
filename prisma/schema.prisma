@@ -82,6 +82,9 @@ model SubjectPreset {
   coursePreset   CoursePreset @relation(fields: [coursePresetId], references: [id], onDelete: Cascade)
   subject        Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   progressSubjects UserProgressSubject[]
+
+  @@index([coursePresetId])
+  @@index([subjectId])
 }
 
 model UserProgress {
@@ -112,7 +115,7 @@ model UserProgressSubject {
   semester         Int?
   grade            String
   createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+  updatedAt        DateTime        @default(now()) @updatedAt
 
   progress         UserProgress    @relation(fields: [progressId], references: [id], onDelete: Cascade)
   subjectPreset    SubjectPreset?   @relation(fields: [subjectPresetId], references: [id], onDelete: SetNull)

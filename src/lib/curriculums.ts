@@ -29,6 +29,7 @@ export interface CurriculumPreset {
 
 const DATA_DIR = path.join(process.cwd(), 'src/data/curriculums')
 const SUBJECTS_FILE = path.join(process.cwd(), 'src/data/subjects.json')
+const normalizeSemester = (value: unknown) => typeof value === 'string' && /summer/i.test(value) ? 3 : Number(value) || 1
 
 const getMasterSubjects = cache((): SubjectsMaster => {
   if (!fs.existsSync(SUBJECTS_FILE)) return {}
@@ -50,6 +51,7 @@ export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
       const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
       return {
         ...s,
+        semester: normalizeSemester(s.semester),
         name: details.name,
         units: details.units
       }
@@ -67,6 +69,7 @@ export const getAllPresets = cache(async (): Promise<CurriculumPreset[]> => {
 })
 
 export const getPresetById = cache(async (id: string): Promise<CurriculumPreset | null> => {
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) return null
   const filePath = path.join(DATA_DIR, `${id}.json`)
   
   if (!fs.existsSync(filePath)) return null
@@ -79,6 +82,7 @@ export const getPresetById = cache(async (id: string): Promise<CurriculumPreset 
     const details = subjectsMaster[s.code] || { name: 'Unknown Subject', units: 0 }
     return {
       ...s,
+      semester: normalizeSemester(s.semester),
       name: details.name,
       units: details.units
     }
