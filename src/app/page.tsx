@@ -1,9 +1,8 @@
-import Link from 'next/link'
-import { Edit3 } from 'lucide-react'
 import { ProgramSelector } from '@/components/home/ProgramSelector'
 import { RecentActivity } from '@/components/home/RecentActivity'
 import { LandingFooter } from '@/components/home/LandingFooter'
 import { ImportFeatureButton } from '@/components/home/ImportFeatureButton'
+import { CustomProgramLink } from '@/components/home/CustomProgramLink'
 import { getAllPresets } from '@/lib/curriculums'
 
 import { getServerSession } from 'next-auth'
@@ -63,16 +62,13 @@ export default async function Home() {
 
         {/* Program Selector */}
         <div className="w-full">
-          <ProgramSelector presets={presets} />
+          <ProgramSelector presets={presets} hasServerProgress={Boolean(serverRecent)} />
         </div>
 
         {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
           <ImportFeatureButton />
-          <Link href="/calculator?new=true" className="flex items-center justify-center gap-2 h-14 bg-muted/20 border border-border rounded-xl text-sm font-semibold text-foreground hover:bg-muted/30 hover:border-primary/30 transition-all">
-            <Edit3 className="h-4 w-4 text-primary" />
-            Custom Program
-          </Link>
+          <CustomProgramLink hasServerProgress={Boolean(serverRecent)} />
         </div>
       </div>
 

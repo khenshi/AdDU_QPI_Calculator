@@ -471,11 +471,10 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
 
       <ConfirmationModal
         isOpen={showCloudSavePrompt}
-        title="Save to Cloud?"
-        message="Your changes are saved automatically in this browser. Log in to save a cloud copy and access your progress on other devices."
-        confirmText="Continue to Log In"
+        title="Continue with Google?"
+        message="Your changes are saved automatically in this browser. Continue with Google to save a cloud copy and access your progress on other devices."
+        confirmText="Continue"
         cancelText="Cancel"
-        messageBelow={true}
         onConfirm={continueToCloudSave}
         onCancel={() => setShowCloudSavePrompt(false)}
       />

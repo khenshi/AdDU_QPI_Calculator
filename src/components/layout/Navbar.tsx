@@ -16,6 +16,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isMobileView, setIsMobileView] = useState(false)
   const [showSignOutConfirm, setShowSignOutConfirm] = useState(false)
+  const [showLoginConfirm, setShowLoginConfirm] = useState(false)
 
   useEffect(() => setMounted(true), [])
 
@@ -43,6 +44,12 @@ export function Navbar() {
     setShowSignOutConfirm(false)
     setMobileMenuOpen(false)
     signOut()
+  }
+
+  const confirmLogin = () => {
+    setShowLoginConfirm(false)
+    setMobileMenuOpen(false)
+    signIn('google')
   }
 
   return (
@@ -124,7 +131,7 @@ export function Navbar() {
                     </button>
 
                     <button
-                      onClick={() => signIn('google')}
+                      onClick={() => setShowLoginConfirm(true)}
                       className="flex items-center gap-2 px-5 py-2 bg-primary text-white text-sm font-bold rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/20"
                     >
                       <LogIn className="h-4 w-4" />
@@ -156,7 +163,7 @@ export function Navbar() {
                           <button
                             onClick={() => {
                               setMobileMenuOpen(false)
-                              signIn('google')
+                              setShowLoginConfirm(true)
                             }}
                             className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors whitespace-nowrap overflow-hidden"
                           >
@@ -174,7 +181,7 @@ export function Navbar() {
         </div>
       </div>
     </nav>
-    <ConfirmationModal
+      <ConfirmationModal
         isOpen={showSignOutConfirm}
         title="Sign Out?"
         message="Are you sure you want to sign out? You'll need to log in again to access your progress."
@@ -183,6 +190,15 @@ export function Navbar() {
         isDangerous={true}
         onConfirm={confirmSignOut}
         onCancel={() => setShowSignOutConfirm(false)}
+      />
+      <ConfirmationModal
+        isOpen={showLoginConfirm}
+        title="Continue with Google?"
+        message="You will be redirected to Google to log in and access your progress."
+        confirmText="Continue"
+        cancelText="Cancel"
+        onConfirm={confirmLogin}
+        onCancel={() => setShowLoginConfirm(false)}
       />
       </>
   )

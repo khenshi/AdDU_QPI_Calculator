@@ -11,7 +11,6 @@ interface ConfirmationModalProps {
   confirmText?: string
   cancelText?: string
   isDangerous?: boolean
-  messageBelow?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
@@ -23,7 +22,6 @@ export function ConfirmationModal({
   confirmText = 'Confirm',
   cancelText = 'Cancel',
   isDangerous = false,
-  messageBelow = false,
   onConfirm,
   onCancel,
 }: ConfirmationModalProps) {
@@ -64,27 +62,13 @@ export function ConfirmationModal({
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="relative bg-background border border-border rounded-2xl shadow-2xl w-full max-w-md p-6 z-[101]"
           >
-            {messageBelow ? (
-              <>
-                <div className="flex items-center gap-4">
-                  <div className={`p-2 rounded-lg shrink-0 ${isDangerous ? 'bg-red-500/10' : 'bg-primary/10'}`}>
-                    <AlertCircle className={`h-6 w-6 ${isDangerous ? 'text-red-500' : 'text-primary'}`} />
-                  </div>
-                  <h2 className="text-lg font-bold text-foreground">{title}</h2>
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{message}</p>
-              </>
-            ) : (
-              <div className="flex items-start gap-4">
-                <div className={`p-2 rounded-lg shrink-0 ${isDangerous ? 'bg-red-500/10' : 'bg-primary/10'}`}>
-                  <AlertCircle className={`h-6 w-6 ${isDangerous ? 'text-red-500' : 'text-primary'}`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h2 className="text-lg font-bold text-foreground mb-1">{title}</h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{message}</p>
-                </div>
+            <div className="flex items-center gap-4">
+              <div className={`p-2 rounded-lg shrink-0 ${isDangerous ? 'bg-red-500/10' : 'bg-primary/10'}`}>
+                <AlertCircle className={`h-6 w-6 ${isDangerous ? 'text-red-500' : 'text-primary'}`} />
               </div>
-            )}
+              <h2 className="text-lg font-bold text-foreground">{title}</h2>
+            </div>
+            <p className="mt-4 text-left text-sm text-muted-foreground leading-relaxed">{message}</p>
 
             <div className="flex gap-3 mt-8 justify-end">
               <button

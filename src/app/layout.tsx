@@ -5,8 +5,16 @@ import { Navbar } from "@/components/layout/Navbar";
 import { AcademicNavigation } from '@/components/layout/AcademicNavigation'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import type { Viewport } from 'next'
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+}
 
 export default async function RootLayout({
   children,

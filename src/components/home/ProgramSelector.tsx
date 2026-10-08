@@ -3,6 +3,8 @@
 import { useState, useRef, useMemo, useEffect } from 'react'
 import { Search, ChevronDown, Check, GraduationCap } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useCurriculumStore } from '@/store/useCurriculumStore'
+import { ProgressReplacementModal } from './ProgressReplacementModal'
 
 interface Preset {
   id: string
@@ -10,13 +12,16 @@ interface Preset {
   yearVersion: string
 }
 
-export function ProgramSelector({ presets }: { presets: Preset[] }) {
+export function ProgramSelector({ presets, hasServerProgress = false }: { presets: Preset[]; hasServerProgress?: boolean }) {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [selectedId, setSelectedId] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
+  const subjectCount = useCurriculumStore(state => state.subjects.length)
+  const [pendingPreset, setPendingPreset] = useState<Preset | null>(null)
+  const hasSavedProgress = hasServerProgress || subjectCount > 0
 
   // Close on outside click (faster event)
   useEffect(() => {
@@ -38,10 +43,9 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
     )
   }, [search, presets])
 
-  const handleSelect = (preset: Preset) => {
+  const navigateToPreset = (preset: Preset) => {
     setSelectedId(preset.id)
-    setIsOpen(false)
-    setSearch('')
+    setPendingPreset(null)
 
     localStorage.setItem(
       'recent_program',
@@ -51,10 +55,21 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
     router.push(`/calculator?presetId=${preset.id}`)
   }
 
+  const handleSelect = (preset: Preset) => {
+    setIsOpen(false)
+    setSearch('')
+    if (hasSavedProgress) {
+      setPendingPreset(preset)
+      return
+    }
+    navigateToPreset(preset)
+  }
+
   const selectedPreset = presets.find(p => p.id === selectedId)
 
   return (
-    <div className="w-full relative" ref={containerRef}>
+    <>
+      <div className="w-full relative" ref={containerRef}>
 
       {/* Trigger */}
       <button
@@ -149,6 +164,8 @@ export function ProgramSelector({ presets }: { presets: Preset[] }) {
 
         </div>
       </div>
-    </div>
+      </div>
+      <ProgressReplacementModal isOpen={pendingPreset !== null} onConfirm={() => pendingPreset && navigateToPreset(pendingPreset)} onCancel={() => setPendingPreset(null)} />
+    </>
   )
 }

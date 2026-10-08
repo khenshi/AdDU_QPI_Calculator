@@ -8,7 +8,7 @@ import { getPredictionProjection } from '@/lib/prediction-projection'
 import { usePredictionStore, type PredictionScope, type PredictionStage } from '@/store/usePredictionStore'
 import { GradePredictionPlanner } from './GradePredictionPlanner'
 import { PredictDropdown } from './PredictDropdown'
-import { ProjectionSummary, projectionProgress } from './ProjectionSummary'
+import { ProjectionSummary } from './ProjectionSummary'
 
 type Props = { record: AcademicRecord | null; source: 'cloud' | 'local' | null; updatedAt: string | null }
 const stages: { id: PredictionStage; label: string }[] = [{ id: 'goal', label: 'Set Goal' }, { id: 'grades', label: 'Assign Grades' }]
@@ -110,7 +110,9 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
         </div>
         {!validTarget && <p id="target-error" role="alert" className="mt-2 text-xs text-red-600">Enter a target QPI from 0 to 4.</p>}
       </div>
-      <button type="button" onClick={() => goTo('grades')} disabled={!validTarget} className={`${actionClass} mt-5 w-full sm:w-auto`}>Continue to grades<ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
+      <div className="mt-5 flex sm:justify-end">
+        <button type="button" onClick={() => goTo('grades')} disabled={!validTarget} className={`${actionClass} w-full sm:w-auto`}>Continue to grades<ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
+      </div>
     </section>}
 
     {stage === 'grades' && <section aria-label="Assign predicted grades">
@@ -126,13 +128,12 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
     </section>}
 
     {stage === 'grades' && <section aria-label="Live projection" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <div className="mx-auto max-w-5xl px-4 pt-3 sm:px-6">
+      <div className="mx-auto max-w-5xl px-5 pt-3 sm:px-8">
         <div className="flex items-center justify-between gap-3">
-          <dl className="flex gap-6"><div><dt className="text-xs text-muted-foreground">Projected QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{formatQpi(projection.projectedQpi)}</dd></div><div><dt className="text-xs text-muted-foreground">Target QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{validTarget ? formatQpi(target) : '—'}</dd></div></dl>
-          <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="projection-details" aria-label={expanded ? 'Collapse projection details' : 'Expand projection details'} className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary">{expanded ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}</button>
+          <dl className="flex items-stretch"><div className="border-r border-border pr-5 sm:pr-6"><dt className="text-xs text-muted-foreground">Projected QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{formatQpi(projection.projectedQpi)}</dd></div><div className="pl-5 sm:pl-6"><dt className="text-xs text-muted-foreground">Target QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{validTarget ? formatQpi(target) : '—'}</dd></div></dl>
+          <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="projection-details" aria-label={expanded ? 'Hide details' : 'View details'} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-primary"><span>{expanded ? 'Hide details' : 'View details'}</span>{expanded ? <ChevronDown aria-hidden="true" className="h-4 w-4" /> : <ChevronUp aria-hidden="true" className="h-4 w-4" />}</button>
         </div>
         {expanded && <div id="projection-details" className="mt-3 max-h-[40dvh] overflow-y-auto border-t border-border py-4"><ProjectionSummary currentQpi={current.qpi} targetQpi={validTarget ? target : 0} projection={projection} /></div>}
-        <div className="mt-2"><p role="status" className="text-sm font-medium text-foreground">{projectionProgress(projection)} · {projection.assigned}/{projection.total} assigned</p></div>
       </div>
     </section>}
     <p className="mt-4 text-xs text-muted-foreground flex justify-center">{source === 'cloud' ? 'Cloud progress' : 'Local browser data'}{updatedAt ? ` · Updated ${new Date(updatedAt).toLocaleDateString()}` : ''} · Predictions do not change your grades.</p>
