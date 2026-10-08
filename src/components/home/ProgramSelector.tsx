@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useMemo, useEffect } from 'react'
-import { Search, ChevronDown, Check, GraduationCap } from 'lucide-react'
+import { Search, ChevronDown, Check } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCurriculumStore } from '@/store/useCurriculumStore'
 import { ProgressReplacementModal } from './ProgressReplacementModal'
@@ -85,13 +85,7 @@ export function ProgramSelector({ presets, hasServerProgress = false }: { preset
           ${isOpen ? 'border-primary ring-2 ring-primary/20' : ''}
         `}
       >
-        <div className="flex items-center gap-4">
-          <div className={`p-2 rounded-lg transition-all duration-300 ${isOpen ? 'bg-primary text-white' : 'bg-primary/5 text-primary'
-            }`}>
-            <GraduationCap className="h-5 w-5" />
-          </div>
-
-          <div className="text-left">
+        <div className="text-left">
             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
               Select Program
             </p>
@@ -100,7 +94,6 @@ export function ProgramSelector({ presets, hasServerProgress = false }: { preset
                 ? `${selectedPreset.programName} · ${selectedPreset.yearVersion}`
                 : 'Choose your curriculum'}
             </p>
-          </div>
         </div>
 
         <ChevronDown
