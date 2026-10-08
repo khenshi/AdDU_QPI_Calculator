@@ -48,7 +48,7 @@ export function ConfirmationModal({
           
           {/* Backdrop with Blur */}
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onCancel}
@@ -57,7 +57,7 @@ export function ConfirmationModal({
 
           {/* Modal Content - Use relative to stay inside the flex center */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="relative bg-background border border-border rounded-2xl shadow-2xl w-full max-w-md p-6 z-[101]"
