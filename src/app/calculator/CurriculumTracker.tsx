@@ -33,7 +33,7 @@ export type CurriculumTrackerInitialData = {
 }
 
 const gradeOptions = [
-  { value: '', label: 'Grade...' },
+  { value: '', label: 'Grade...', mobileLabel: '-' },
   { value: 'A', label: 'A (4.0)' },
   { value: 'B+', label: 'B+ (3.5)' },
   { value: 'B', label: 'B (3.0)' },
@@ -449,6 +449,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                     onChange={(value) => handleGradeChange(sub.id, value as Grade)}
                     className="w-20 shrink-0 sm:w-32"
                     triggerClassName="!min-h-9 sm:!min-h-11"
+                    menuClassName="!left-auto min-w-[9rem]"
                     showLabel={false}
                   />
                   <button

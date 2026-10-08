@@ -12,7 +12,7 @@ type Props = {
   onChange: (id: string, grade: Grade | '') => void
 }
 
-const gradeOptions = [{ value: '', label: '—' }, ...gradingScale.filter(entry => entry.grade !== 'No Grade').map(entry => ({ value: entry.grade, label: entry.grade }))]
+const gradeOptions = [{ value: '', label: '—' }, ...gradingScale.filter(entry => entry.grade !== 'No Grade').map(entry => ({ value: entry.grade, label: `${entry.grade} (${entry.points.toFixed(1)})` }))]
 
 export function GradePredictionPlanner({ subjects, predictions, scope, onChange }: Props) {
   const groups = new Map<string, AcademicSubject[]>()
@@ -31,7 +31,7 @@ export function GradePredictionPlanner({ subjects, predictions, scope, onChange 
         <p className="mt-0.5 flex min-w-0 items-center text-xs leading-5 text-muted-foreground sm:text-sm"><span>{subject.units} units</span></p>
       </div>
       <div className="flex shrink-0 items-center">
-        <PredictDropdown label={`Predicted grade for ${subject.code} ${subject.name}`} ariaLabel={`Predicted grade for ${subject.code} ${subject.name}`} value={predictions[subject.id] || ''} options={gradeOptions} onChange={value => onChange(subject.id, value as Grade | '')} className="w-20 shrink-0 sm:w-32" triggerClassName="!min-h-9 sm:!min-h-11" showLabel={false} />
+        <PredictDropdown label={`Predicted grade for ${subject.code} ${subject.name}`} ariaLabel={`Predicted grade for ${subject.code} ${subject.name}`} value={predictions[subject.id] || ''} options={gradeOptions} onChange={value => onChange(subject.id, value as Grade | '')} className="w-20 shrink-0 sm:w-32" triggerClassName="!min-h-9 sm:!min-h-11" menuClassName="!left-auto min-w-[9rem]" showLabel={false} />
       </div>
     </div>)}
   </div>

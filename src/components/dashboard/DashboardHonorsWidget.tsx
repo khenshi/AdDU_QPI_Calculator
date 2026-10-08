@@ -45,7 +45,7 @@ export function DashboardHonorsWidget({ record }: Props) {
   const excludedFailure = calculateQPI(subjects).hasExcludedFailure
 
   return (
-    <section className="rounded-[2rem] border border-border bg-background/90 p-5 sm:p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)]">
+    <section className="rounded-2xl border border-border bg-background p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="mt-1 text-xl font-black tracking-tight text-foreground">Honors estimates</h2>
