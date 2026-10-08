@@ -26,5 +26,5 @@ export default async function CalculatorPage({ searchParams }: { searchParams: P
     const preset = await getPresetById(params.presetId)
     if (preset) initialData = { presetId: preset.id, programName: preset.programName, source: 'preset', subjects: preset.subjects.map((subject, index) => ({ id: `${preset.id}-${index}`, subjectPresetId: null, code: subject.code, name: String(subject.name || 'Subject'), units: Number(subject.units) || 0, yearLevel: Number(subject.yearLevel) || 1, semester: Number(subject.semester) || 1, grade: '' })) }
   }
-  return <div className="flex-1 flex flex-col bg-background pb-32"><CurriculumTracker initialData={initialData} /></div>
+  return <div className="flex-1 flex flex-col bg-background pb-32 font-sans"><CurriculumTracker initialData={initialData} /></div>
 }

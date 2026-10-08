@@ -19,7 +19,6 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
   const { stage, targetScope, activeYear, activeSem, targetInput, selectedPreset, drafts, setView, setPredictions } = usePredictionStore()
   const [expanded, setExpanded] = useState(false)
   const [isYearOpen, setIsYearOpen] = useState(false)
-  const heading = useRef<HTMLHeadingElement>(null)
   const yearRef = useRef<HTMLDivElement>(null)
   const subjects = record?.subjects || []
   const years = computeAvailableYears(subjects)
@@ -43,11 +42,6 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
     if (next !== 'goal' && !validTarget) return
     setView({ stage: next })
     setExpanded(false)
-    if (next === 'grades') return
-    window.requestAnimationFrame(() => {
-      heading.current?.scrollIntoView({ block: 'start' })
-      heading.current?.focus({ preventScroll: true })
-    })
   }
 
   useEffect(() => {
@@ -92,7 +86,7 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
       </div>
     </div>
 
-    <h2 ref={heading} tabIndex={-1} className="mb-3 scroll-mt-32 text-xl font-bold tracking-tight text-foreground outline-none">{stage === 'goal' ? 'Your Goal' : 'Assign Grades'}</h2>
+    <h2 className="mb-3 text-xl font-bold tracking-tight text-foreground">{stage === 'goal' ? 'Your Goal' : 'Assign Grades'}</h2>
 
     {stage === 'goal' && <section aria-label="Your Goal" className="rounded-2xl border border-border bg-background p-4 sm:p-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -130,8 +124,8 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
     {stage === 'grades' && <section aria-label="Live projection" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-5xl px-5 pt-3 sm:px-8">
         <div className="flex items-center justify-between gap-3">
-          <dl className="flex items-stretch"><div className="border-r border-border pr-5 sm:pr-6"><dt className="text-xs text-muted-foreground">Projected QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{formatQpi(projection.projectedQpi)}</dd></div><div className="pl-5 sm:pl-6"><dt className="text-xs text-muted-foreground">Target QPI</dt><dd className="mt-0.5 text-lg font-bold tabular-nums text-foreground">{validTarget ? formatQpi(target) : '—'}</dd></div></dl>
-          <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="projection-details" aria-label={expanded ? 'Hide details' : 'View details'} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-primary"><span>{expanded ? 'Hide details' : 'View details'}</span>{expanded ? <ChevronDown aria-hidden="true" className="h-4 w-4" /> : <ChevronUp aria-hidden="true" className="h-4 w-4" />}</button>
+          <dl className="flex items-stretch"><div className="border-r border-border pr-5 sm:pr-6"><dt className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[10px]">Projected QPI</dt><dd className="mt-0.5 text-lg font-black tabular-nums text-foreground">{formatQpi(projection.projectedQpi)}</dd></div><div className="pl-5 sm:pl-6"><dt className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground sm:text-[10px]">Target QPI</dt><dd className="mt-0.5 text-lg font-black tabular-nums text-foreground">{validTarget ? formatQpi(target) : '—'}</dd></div></dl>
+          <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="projection-details" aria-label={expanded ? 'Hide details' : 'View details'} className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-primary"><span>{expanded ? 'Hide details' : 'View details'}</span>{expanded ? <ChevronDown aria-hidden="true" className="h-4 w-4" /> : <ChevronUp aria-hidden="true" className="h-4 w-4" />}</button>
         </div>
         {expanded && <div id="projection-details" className="mt-3 max-h-[40dvh] overflow-y-auto border-t border-border py-4"><ProjectionSummary currentQpi={current.qpi} targetQpi={validTarget ? target : 0} projection={projection} /></div>}
       </div>
