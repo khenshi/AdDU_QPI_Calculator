@@ -10,6 +10,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { progressFingerprint } from '@/lib/progress'
 import { formatQpi } from '@/lib/qpi-display'
 import { ConfirmationModal } from '@/components/modals/ConfirmationModal'
+import { PredictDropdown } from '@/components/predict/PredictDropdown'
 
 export type CurriculumTrackerSubject = {
   id: string
@@ -30,6 +31,20 @@ export type CurriculumTrackerInitialData = {
   programName: string
   subjects: CurriculumTrackerSubject[]
 }
+
+const gradeOptions = [
+  { value: '', label: 'Grade...' },
+  { value: 'A', label: 'A (4.0)' },
+  { value: 'B+', label: 'B+ (3.5)' },
+  { value: 'B', label: 'B (3.0)' },
+  { value: 'C+', label: 'C+ (2.5)' },
+  { value: 'C', label: 'C (2.0)' },
+  { value: 'D', label: 'D (1.0)' },
+  { value: 'F', label: 'F (0.0)' },
+  { value: 'FD', label: 'FD (0.0)' },
+  { value: 'WP', label: 'WP' },
+  { value: 'No Grade', label: 'No Grade' },
+]
 
 export function CurriculumTracker({ initialData }: { initialData: CurriculumTrackerInitialData | null }) {
   const store = useCurriculumStore()
@@ -419,23 +434,15 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                 </div>
 
                 <div className="flex items-center gap-3 max-[390px]:gap-2 justify-between sm:justify-end">
-                  <select
+                  <PredictDropdown
+                    label={`Grade for ${sub.code || 'subject'} ${sub.name}`}
+                    ariaLabel={`Grade for ${sub.code || 'subject'} ${sub.name}`}
                     value={sub.grade}
-                    onChange={(e) => handleGradeChange(sub.id, e.target.value as Grade)}
-                    className={`p-2 max-[390px]:p-1.5 rounded-xl border-2 ${sub.grade ? 'bg-background border-primary text-primary font-bold shadow-sm shadow-primary/10' : 'bg-muted border-transparent text-muted-foreground hover:bg-muted/80'} focus:ring-0 focus:border-primary outline-none transition-all w-32 max-[390px]:w-28 text-sm max-[390px]:text-xs`}
-                  >
-                    <option value="">Grade...</option>
-                    <option value="A">A (4.0)</option>
-                    <option value="B+">B+ (3.5)</option>
-                    <option value="B">B (3.0)</option>
-                    <option value="C+">C+ (2.5)</option>
-                    <option value="C">C (2.0)</option>
-                    <option value="D">D (1.0)</option>
-                    <option value="F">F (0.0)</option>
-                    <option value="FD">FD (0.0)</option> 
-                    <option value="WP">WP</option>
-                    <option value="No Grade">No Grade</option>
-                  </select>
+                    options={gradeOptions}
+                    onChange={(value) => handleGradeChange(sub.id, value as Grade)}
+                    className="w-32 shrink-0 max-[390px]:w-28"
+                    showLabel={false}
+                  />
 
                   <button
                     onClick={() => setPendingDeleteSubject({ id: sub.id, name: sub.name || 'this subject' })}

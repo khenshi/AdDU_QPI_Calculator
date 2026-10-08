@@ -40,7 +40,7 @@ export function PredictDropdown({ label, value, options, onChange, placeholder =
 
   return <div ref={root} className={`relative ${className}`}>
     <span className={showLabel ? 'block text-xs font-medium text-muted-foreground' : 'sr-only'}>{label}</span>
-    <button type="button" aria-label={ariaLabel || label} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(current => !current)} className={`${showLabel ? 'mt-1.5' : ''} flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/40 ${triggerClassName}`}>
+    <button type="button" aria-label={ariaLabel || label} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(current => !current)} className={`${showLabel ? 'mt-1.5' : ''} flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border bg-muted px-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted/80 hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/40 ${triggerClassName}`}>
       <span className="min-w-0 truncate">{selected?.label || placeholder}</span>
       <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} />
     </button>

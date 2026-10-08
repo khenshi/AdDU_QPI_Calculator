@@ -12,7 +12,7 @@ import { ProjectionSummary } from './ProjectionSummary'
 
 type Props = { record: AcademicRecord | null; source: 'cloud' | 'local' | null; updatedAt: string | null }
 const stages: { id: PredictionStage; label: string }[] = [{ id: 'goal', label: 'Set Goal' }, { id: 'grades', label: 'Assign Grades' }]
-const fieldClass = 'mt-1.5 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40'
+const fieldClass = 'mt-1.5 min-h-11 w-full rounded-lg border border-border bg-muted px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40'
 const actionClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50'
 
 export function PredictWorkspace({ record, source, updatedAt }: Props) {
@@ -114,7 +114,7 @@ export function PredictWorkspace({ record, source, updatedAt }: Props) {
         <p role="status" className="text-sm font-semibold tabular-nums text-foreground">{projection.assigned} / {projection.total} set</p>
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button type="button" onClick={() => setPredictions(draftKey, {})} disabled={!projection.assigned} className="min-h-10 shrink-0 rounded-lg px-3 text-sm font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40">Clear all</button>
-          <button type="button" onClick={() => suggested && setPredictions(draftKey, suggested)} disabled={!suggested || !pending.length} className={`${actionClass} min-h-10 shrink-0 px-3 sm:px-4`}><span className="sm:hidden">Suggest</span><span className="hidden sm:inline">Suggest grades for this target</span></button>
+          <button type="button" onClick={() => suggested && setPredictions(draftKey, suggested)} disabled={!suggested || !pending.length} className={`${actionClass} min-h-10 shrink-0 px-3 sm:px-4`}><span className="sm:hidden">Suggest</span><span className="hidden sm:inline">Suggest grades</span></button>
         </div>
       </div>
       {!suggested && <p className="mb-3 text-xs leading-5 text-muted-foreground">No grade combination reaches this target. You can still assign grades to explore alternatives.</p>}
