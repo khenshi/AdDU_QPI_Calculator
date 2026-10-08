@@ -40,6 +40,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   const [activeSem, setActiveSem] = useState<number>(1)
   const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
+  const [showCloudSavePrompt, setShowCloudSavePrompt] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [isAutosaveReady, setIsAutosaveReady] = useState(false)
   const [isMobileView, setIsMobileView] = useState(() =>
@@ -68,11 +69,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
     if (saveInFlightRef.current || conflict || !isAutosaveReady) return
 
     if (!session) {
-      localStorage.setItem('pending_save', 'true')
-      const callback = new URL(window.location.href)
-      callback.searchParams.delete('new')
-      callback.searchParams.set('save', 'true')
-      signIn('google', { callbackUrl: callback.toString() })
+      setShowCloudSavePrompt(true)
       return
     }
 
@@ -118,6 +115,15 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
 
     void handleSaveProgress()
   }, [handleSaveProgress])
+
+  const continueToCloudSave = useCallback(() => {
+    setShowCloudSavePrompt(false)
+    localStorage.setItem('pending_save', 'true')
+    const callback = new URL(window.location.href)
+    callback.searchParams.delete('new')
+    callback.searchParams.set('save', 'true')
+    signIn('google', { callbackUrl: callback.toString() })
+  }, [])
 
   useEffect(() => {
     // Viewport detection for responsive text rendering
@@ -284,9 +290,8 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
         <p className="mt-2 text-sm">Saving is paused until you choose. A backup of both versions remains in this browser.</p>
         <div className="mt-4 flex gap-4"><button onClick={() => chooseRecord(true)} className="rounded-lg bg-primary px-4 py-2 text-white">Keep local</button><button onClick={() => chooseRecord(false)} className="rounded-lg border px-4 py-2">Keep cloud</button><button onClick={() => router.push('/dashboard')} className="px-4 py-2">Cancel</button></div>
       </section>}
-      <p role="status" className="px-4 py-2 text-sm">{saveStatus}</p>
       {/* Sticky Header */}
-      <div className="bg-background/80 backdrop-blur-md sticky top-28 z-30 border-b border-border px-4 py-3 sm:py-6">
+      <div className="bg-background/80 backdrop-blur-md top-28 z-30 border-b border-border px-4 py-3 sm:py-6">
         <div className="container mx-auto max-w-4xl">
           <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-4 sm:gap-6">
             <div className="text-center md:text-left flex-1 min-w-0 w-full">
@@ -464,8 +469,19 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
         onCancel={() => setPendingDeleteSubject(null)}
       />
 
+      <ConfirmationModal
+        isOpen={showCloudSavePrompt}
+        title="Save to Cloud?"
+        message="Your changes are saved automatically in this browser. Log in to save a cloud copy and access your progress on other devices."
+        confirmText="Continue to Log In"
+        cancelText="Cancel"
+        messageBelow={true}
+        onConfirm={continueToCloudSave}
+        onCancel={() => setShowCloudSavePrompt(false)}
+      />
+
       {(currentSemQpiData.hasExcludedFailure || cumulativeQpiData.hasExcludedFailure) && <p role="status" className="px-4 pb-4 text-sm text-amber-700">An F or FD in ASF/NSTP might block honors.</p>}
-      <p className="px-4 pb-4 text-sm text-muted-foreground">Graduation honors are estimates; residency and University requirements are not verified.</p>
+      <p className="px-4 pb-4 text-sm text-muted-foreground flex justify-center">Graduation honors are estimates; residency and University requirements are not verified.</p>
       {/* Fixed Bottom Bar Dashboard */}
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border z-50 shadow-2xl backdrop-blur-lg bg-background/90">
         <div className="container mx-auto px-4 py-2 sm:py-4 max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
