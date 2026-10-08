@@ -187,6 +187,10 @@ Acceptance: agreed academic fixtures pass; save/seed identity proof passes; surv
 
 ### Implementation evidence (2026-10-07)
 
+Predict workflow refinement: Set Goal → Assign Grades. The separate projection page was removed because the expandable fixed bottom projection panel already provides the same details while assigning grades. One compact goal card replaces nested results cards; remaining subjects and units are read-only. Compact grade rows include assignment progress, suggestions, and Clear all. Cumulative predictions use collapsible year/semester sections. Stage transitions retain drafts; actual records and academic rules remain unchanged. QPI displays continue truncating to two decimals.
+
+Verified in Safari at 393px and 1440px: goal CTA, compact rows, cumulative grouping, suggestions, clearing drafts, live/expanded projection, and responsive layout. Inline finish review was used because no subagent is available. Fourteen tests passed, one database integration test skipped without its environment; lint, TypeScript, and production build passed. Existing missing-Upstash configuration warnings remain. Authenticated cloud writes were not exercised.
+
 Subsequent display refinement: calculator, dashboard, and prediction-modal QPI values truncate to two decimal places without rounding up. Calculation precision and honors comparisons remain four decimals.
 
 Subsequent navigation/prediction refactor: `/predict` owns target scopes, honors presets, target analysis, suggested grades, manual predictions, and projected QPI. The former modal is now an inline planner; Dashboard retains QPI/honors overviews only. Root-layout navigation remains sticky below the header across Dashboard, Grades, and Predict, with `aria-current` and a subtle active underline. Temporary prediction drafts and target settings survive client-side navigation without modifying actual grades. Both pages share local/cloud record loading; current unsaved local edits remain visible. Existing cloud record links still use identity-based loading and conflict selection. Grades' sticky toolbar sits below the shared navigation.
