@@ -53,7 +53,7 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
   const router = useRouter()
   const [activeYear, setActiveYear] = useState<number>(1)
   const [activeSem, setActiveSem] = useState<number>(1)
-  const [isEditingUnits, setIsEditingUnits] = useState<string | null>(null)
+  const [editingSubjectId, setEditingSubjectId] = useState<string | null>(null)
   const [isYearOpen, setIsYearOpen] = useState(false)
   const [showCloudSavePrompt, setShowCloudSavePrompt] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
@@ -389,29 +389,37 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
+                className="bg-background p-6 max-[390px]:p-4 rounded-xl border border-border flex flex-row items-center gap-4 max-[390px]:gap-3 hover:border-primary/30 transition-colors group relative"
               >
                 <div className="absolute -top-3 left-6 flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 shadow-sm">
                   <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Code</span>
-                  <input
-                    type="text"
-                    value={sub.code || ''}
-                    onChange={(e) => store.updateSubject(sub.id, { code: e.target.value })}
-                    placeholder="ASF 1102"
-                    className="w-24 max-[390px]:w-20 bg-transparent text-[10px] max-[390px]:text-[9px] font-bold text-primary border-none p-0 focus:ring-0 outline-none"
-                  />
+                  {editingSubjectId === sub.id ? (
+                    <input
+                      type="text"
+                      value={sub.code || ''}
+                      onChange={(e) => store.updateSubject(sub.id, { code: e.target.value })}
+                      placeholder="ASF 1102"
+                      className="w-24 max-[390px]:w-20 rounded-md border border-border bg-background px-1 py-0.5 text-[10px] font-bold text-primary outline-none focus:ring-2 focus:ring-primary/40 max-[390px]:text-[9px]"
+                    />
+                  ) : (
+                    <span className="w-24 truncate text-[10px] font-bold text-primary max-[390px]:w-20 max-[390px]:text-[9px]">{sub.code || 'No code'}</span>
+                  )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 max-[390px]:mb-0.5">
-                    <input
-                      type="text"
-                      value={sub.name}
-                      onChange={(e) => store.updateSubject(sub.id, { name: e.target.value })}
-                      className="font-bold text-foreground bg-transparent border-none p-0 focus:ring-0 w-full hover:bg-muted/50 rounded-lg px-2 -ml-2 truncate"
-                    />
+                    {editingSubjectId === sub.id ? (
+                      <input
+                        type="text"
+                        value={sub.name}
+                        onChange={(e) => store.updateSubject(sub.id, { name: e.target.value })}
+                        className="w-full min-w-0 rounded-lg border border-border bg-background px-2 py-1 text-xs font-bold text-foreground outline-none focus:ring-2 focus:ring-primary/40 sm:text-base"
+                      />
+                    ) : (
+                      <p className="w-full truncate text-xs font-bold text-foreground sm:text-base">{sub.name}</p>
+                    )}
                   </div>
-                  <div className="flex items-center gap-2 text-sm max-[390px]:text-xs text-muted-foreground">
-                    {isEditingUnits === sub.id ? (
+                  <div className="flex items-center gap-2 text-xs leading-5 text-muted-foreground sm:text-sm">
+                    {editingSubjectId === sub.id ? (
                       <div className="flex items-center gap-1">
                         <input
                           type="number"
@@ -420,30 +428,38 @@ export function CurriculumTracker({ initialData }: { initialData: CurriculumTrac
                           step="0.5"
                           value={sub.units}
                           onChange={(e) => store.updateSubject(sub.id, { units: Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)) })}
-                          className="w-16 p-1 border border-border rounded-lg text-sm max-[390px]:text-xs bg-background font-bold"
+                          className="w-16 rounded-lg border border-border bg-background p-1 text-xs font-bold outline-none focus:ring-2 focus:ring-primary/40 sm:text-sm"
                         />
-                        <button onClick={() => setIsEditingUnits(null)} className="text-neutral-900"><Check className="h-4 w-4" /></button>
+                        <span>Units</span>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors px-2 -ml-2" onClick={() => setIsEditingUnits(sub.id)}>
+                      <div className="flex items-center gap-1 px-2 -ml-2">
                         <span>{sub.units} Units</span>
-                        <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 max-[390px]:gap-2 justify-between sm:justify-end">
+                <div className="flex shrink-0 items-center gap-3 max-[390px]:gap-2">
                   <PredictDropdown
                     label={`Grade for ${sub.code || 'subject'} ${sub.name}`}
                     ariaLabel={`Grade for ${sub.code || 'subject'} ${sub.name}`}
                     value={sub.grade}
                     options={gradeOptions}
                     onChange={(value) => handleGradeChange(sub.id, value as Grade)}
-                    className="w-32 shrink-0 max-[390px]:w-28"
+                    className="w-20 shrink-0 sm:w-32"
+                    triggerClassName="!min-h-9 sm:!min-h-11"
                     showLabel={false}
                   />
-
+                  <button
+                    type="button"
+                    onClick={() => setEditingSubjectId(editingSubjectId === sub.id ? null : sub.id)}
+                    aria-label={editingSubjectId === sub.id ? `Save ${sub.name}` : `Edit ${sub.name}`}
+                    title={editingSubjectId === sub.id ? 'Save subject details' : 'Edit subject details'}
+                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                  >
+                    {editingSubjectId === sub.id ? <Check className="h-4 w-4" /> : <Edit2 className="h-4 w-4" />}
+                  </button>
                   <button
                     onClick={() => setPendingDeleteSubject({ id: sub.id, name: sub.name || 'this subject' })}
                     className="text-red-400 text-red-600 p-2 opacity-0 opacity-100 focus:opacity-100"
