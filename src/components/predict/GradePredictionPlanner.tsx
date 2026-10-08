@@ -20,13 +20,19 @@ export function GradePredictionPlanner({ subjects, predictions, scope, onChange 
     const key = `${subject.yearLevel}-${subject.semester}`
     groups.set(key, [...(groups.get(key) || []), subject])
   }
-  const rows = (entries: AcademicSubject[]) => <div className="divide-y divide-border">
-    {entries.map(subject => <div key={subject.id} className="flex items-center justify-between gap-4 py-4 sm:py-5">
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-bold text-foreground">{subject.code || 'Custom subject'}</p>
-        <p className="mt-0.5 flex min-w-0 items-center text-xs leading-5 text-muted-foreground"><span className="min-w-0 truncate">{subject.name}</span><span className="shrink-0"> · {subject.units} units</span></p>
+  const rows = (entries: AcademicSubject[]) => <div className="space-y-4">
+    {entries.map(subject => <div key={subject.id} className="relative flex items-center gap-3 rounded-xl border border-border bg-background p-4 transition-colors hover:border-primary/30 max-[390px]:gap-2 max-[390px]:p-3">
+      <div className="absolute -top-3 left-6 flex max-w-[calc(100%-3rem)] items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 shadow-sm">
+        <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Code</span>
+        <span className="truncate text-[10px] font-bold text-primary max-[390px]:text-[9px]">{subject.code || 'Custom subject'}</span>
       </div>
-      <PredictDropdown label={`Predicted grade for ${subject.code} ${subject.name}`} ariaLabel={`Predicted grade for ${subject.code} ${subject.name}`} value={predictions[subject.id] || ''} options={gradeOptions} onChange={value => onChange(subject.id, value as Grade | '')} className="w-20 shrink-0" showLabel={false} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xs font-bold text-foreground">{subject.name}</p>
+        <p className="mt-0.5 flex min-w-0 items-center text-xs leading-5 text-muted-foreground"><span>{subject.units} units</span></p>
+      </div>
+      <div className="flex shrink-0 items-center">
+        <PredictDropdown label={`Predicted grade for ${subject.code} ${subject.name}`} ariaLabel={`Predicted grade for ${subject.code} ${subject.name}`} value={predictions[subject.id] || ''} options={gradeOptions} onChange={value => onChange(subject.id, value as Grade | '')} className="w-20 shrink-0 sm:w-32" triggerClassName="!min-h-9 sm:!min-h-11" showLabel={false} />
+      </div>
     </div>)}
   </div>
   if (!subjects.length) return <p className="py-6 text-sm text-muted-foreground">No blank or No Grade subjects in this scope. You can still review the current projection.</p>
